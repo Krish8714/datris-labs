@@ -4,7 +4,7 @@ import hashlib
 
 ROOT = Path(__file__).parent
 LINKEDIN = "https://www.linkedin.com/in/karthik-ithakota-5a1188149/"
-EMAIL = "ithakotakarthik72@gmail.com"
+EMAIL = "datrislabs@gmail.com"
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
