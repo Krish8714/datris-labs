@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://datris.tech/sitemap.xml

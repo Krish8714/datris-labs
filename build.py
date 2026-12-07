@@ -7,6 +7,7 @@ EMAIL = "ithakotakarthik72@gmail.com"
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
+FORM_TO = "https://formsubmit.co/" + EMAIL
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("training.html", "Training"),
        ("about.html", "About"), ("contact.html", "Contact")]
 
@@ -55,6 +56,8 @@ def page(file, title, description, body):
 <meta property="og:image" content="https://datris.tech/assets/og.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script>window.goatcounter = {{ path: function(p) {{ return 'datris.tech' + p; }} }};</script>
+<script data-goatcounter="https://krish8714.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -339,6 +342,32 @@ page("contact.html", "Contact",
 <li>Your country and preferred days or times</li>
 </ol>
 <p class="note">Please describe projects in general terms. Don't send client names, client documents or code.</p>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<h2>Send a message</h2>
+<p class="section-intro">Fill this in and it comes straight to my inbox. I usually reply within a day.</p>
+<form class="contact-form card" action="{FORM_TO}" method="POST">
+<input type="hidden" name="_subject" value="New enquiry from datris.tech">
+<input type="hidden" name="_next" value="https://datris.tech/thanks.html">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="row"><label>Your name<input name="name" required></label>
+<label>Email<input type="email" name="email" required></label></div>
+<div class="row"><label>I'm interested in
+<select name="interest"><option>Consulting or a project</option><option>AI for CRM pilot</option><option>Training program</option><option>Mentoring or interview prep</option><option>Something else</option></select></label>
+<label>Country<input name="country" placeholder="e.g. India, Singapore, UK"></label></div>
+<label>Message<textarea name="message" rows="6" required placeholder="Your role or company, what you need, and your timeline. Please keep client details general."></textarea></label>
+<button class="btn" type="submit">Send message</button>
+</form>
+</div></section>""")
+
+page("thanks.html", "Thank you", "Message received.",
+     """<section class="page-head"><div class="wrap">
+<p class="eyebrow">Message sent</p>
+<h1>Thanks, your message is on its way</h1>
+<p class="lead">I usually reply within a day. Meanwhile, you can read the free series or look at the training programs.</p>
+<p class="btn-row"><a class="btn" href="index.html">Back to home</a> <a class="btn ghost" href="training.html">Training programs</a></p>
 </div></section>""")
 
 print("built", [p for p, _ in NAV])
