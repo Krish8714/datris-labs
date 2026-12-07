@@ -167,9 +167,9 @@ page("training.html", "Training",
 <div class="grid two">
 <div class="card accent"><h3>Architect integration track</h3>
 <p>1:1 &middot; for senior consultants moving to Solution Architect roles</p>
-<p class="price">&#8377;32,999 <small>/ 16 sessions</small></p>
+<p class="price">Fee on request</p>
 <ul><li>16 live 1:1 sessions, 60 minutes each</li><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>4 coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
-<p class="note">Technical track only (12 sessions): &#8377;29,999</p></div>
+<p class="note">A technical-only option (12 sessions, no coaching) is also available.</p></div>
 
 <div class="card accent"><h3>Job-ready CRM program</h3>
 <p>Small group &middot; for developers with 0 to 4 years</p>
