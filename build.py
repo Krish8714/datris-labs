@@ -61,15 +61,19 @@ def page(file, title, description, body):
 <a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><b>DATRIS</b><span>LABS</span></a>
 <nav class="nav">
 {nav}
+<a class="nav-cta" href="contact.html">Get in touch</a>
 </nav>
 </div></header>
 <main>
 {body}
 </main>
-<footer class="site-footer"><div class="wrap">
-<span>&copy; 2026 DATRIS Labs. CRM, Data and AI, built for real projects.</span>
-<span><a href="{BLOG}">Blog</a> &middot; <a href="{LINKEDIN}">LinkedIn</a> &middot; <a href="mailto:{EMAIL}">Email</a></span>
-</div></footer>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><b>DATRIS</b><span>LABS</span></a>
+<p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots from Hyderabad, India.</p></div>
+<div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
+</div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved.</div></footer>
 </body>
 </html>
 """
@@ -83,55 +87,87 @@ CTA = f"""<section class="block"><div class="wrap">
 </div></section>"""
 
 # ---------------- Home ----------------
+def svc_icon(k): return f'<div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
-     "Dynamics 365, Power Platform, Azure integration and data: consulting, hands-on training and mentoring from a certified Solution Architect.",
+     "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration and AI for CRM. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
 <div>
-<p class="eyebrow">DATRIS Labs &middot; Hyderabad, India</p>
-<h1>CRM, Data and AI, built the way real projects need it</h1>
-<p class="lead">Dynamics 365, Power Platform, Azure integration and data migration. Consulting, hands-on training and mentoring from a Microsoft-certified Solution Architect.</p>
-<p class="btn-row"><a class="btn" href="contact.html">Talk about your project</a> <a class="btn ghost" href="training.html">See training programs</a></p>
+<p class="eyebrow">Dynamics 365 &middot; Power Platform &middot; Azure &middot; AI</p>
+<h1>CRM, Data and AI solutions, built for real projects</h1>
+<p class="lead">DATRIS Labs helps teams design, build and fix Dynamics 365 solutions, connect them to Azure and their data, and take the first safe steps with AI. We also train the people who run them.</p>
+<p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
-<img class="hero-mark" src="assets/mark.svg" alt="DATRIS Labs logo">
+<div class="hero-panel">
+<div class="hp-head"><img src="assets/mark.svg" alt=""><div><b>What we do</b><span>Remote, from Hyderabad, India</span></div></div>
+<a href="services.html">{svc_icon("crm")}<div><b>Consulting</b><span>Design, reviews and build support</span></div></a>
+<a href="services.html">{svc_icon("data")}<div><b>Data migration</b><span>Legacy to Dataverse, at volume</span></div></a>
+<a href="services.html" class="ai">{svc_icon("ai")}<div><b>AI for CRM</b><span>Copilot and agent pilots</span></div></a>
+<a href="training.html">{svc_icon("code")}<div><b>Training</b><span>Hands-on programs and mentoring</span></div></a>
+</div>
+</div></section>
+
+<section class="trust"><div class="wrap stats">
+<div><b>8.5</b><span>years in IT</span></div>
+<div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
+<div><b>PL-600</b><span>Microsoft Certified Solution Architect Expert</span></div>
+<div><b>6</b><span>long-form series published from real projects</span></div>
 </div></section>
 
 <section class="block"><div class="wrap">
-<h2>What DATRIS Labs does</h2>
-<p class="section-intro">One focus: the Microsoft business stack, from the CRM screen to the data behind it.</p>
+<p class="eyebrow">Services</p>
+<h2>How we help</h2>
+<p class="section-intro">One focus: the Microsoft business stack, from the CRM screen to the data and AI behind it.</p>
 <div class="grid three">
-<div class="card accent"><div class="icon">1</div><h3>Consulting and architecture</h3>
-<p>Solution design and reviews for Dynamics 365 and Power Platform: data model, security, plugins, integrations with Azure, and data migration.</p>
+<div class="card svc">{svc_icon("crm")}<h3>Consulting and architecture</h3>
+<p>Solution design and reviews for Dynamics 365 and Power Platform: data model, security, plugins, Azure integrations and data migration.</p>
 <a href="services.html">See services &rarr;</a></div>
-<div class="card accent"><div class="icon">2</div><h3>Hands-on training</h3>
-<p>Live programs built around one realistic project. You build every piece yourself, break it on purpose, and learn to explain it in an interview.</p>
+<div class="card svc">{svc_icon("ai")}<h3>AI for CRM</h3>
+<p>Copilot Studio agents and Azure OpenAI grounded on your Dataverse data, starting with a small, safe pilot with clear success measures.</p>
+<a href="services.html">See AI pilots &rarr;</a></div>
+<div class="card svc">{svc_icon("code")}<h3>Training and mentoring</h3>
+<p>Live, hands-on programs built around one realistic project, plus mock interviews and career coaching for consultants and developers.</p>
 <a href="training.html">See programs &rarr;</a></div>
-<div class="card accent"><div class="icon">3</div><h3>Mentoring and interview prep</h3>
-<p>One-to-one sessions for consultants and developers: project-round practice, mock interviews and career direction.</p>
-<a href="{TOPMATE}">Book a session &rarr;</a></div>
 </div>
 </div></section>
 
 <section class="block soft"><div class="wrap">
+<p class="eyebrow">Capabilities</p>
 <h2>Technology we work with</h2>
-<p class="section-intro">Deep on Dynamics 365 and Power Platform, connected to Azure and the data world. Each group below is work done on real projects, not a list of buzzwords.</p>
+<p class="section-intro">Each group below is work done on real projects, not a list of buzzwords.</p>
 {TECH_GRID}
 </div></section>
 
 <section class="block"><div class="wrap">
-<h2>How we work</h2>
-<p class="section-intro">The same approach in every engagement and every training session.</p>
-<ol class="steps">
-<li><b>Understand the problem</b>The business need first, then the technology.</li>
-<li><b>Design it properly</b>Where the logic lives, how data flows, what can fail.</li>
-<li><b>Build it hands-on</b>Real code and configuration, not slides.</li>
-<li><b>Plan for day 2</b>Monitoring, errors, deployment and handover.</li>
-</ol>
+<p class="eyebrow">Problems we solve</p>
+<h2>Where teams usually call us</h2>
+<div class="grid two problems">
+<div class="card"><h3>"Our plugins are slow or run twice"</h3><p>We find the cause, fix the design, and add tracing so it doesn't come back.</p></div>
+<div class="card"><h3>"The integration drops messages"</h3><p>We rebuild it with Service Bus, retries and dead-letter handling, and add monitoring.</p></div>
+<div class="card"><h3>"Go-live is close and the migration isn't ready"</h3><p>Mapping, load order, parallel loads and reconciliation, planned for cutover weekend.</p></div>
+<div class="card"><h3>"We want AI, but don't know where to start"</h3><p>One small Copilot or agent pilot on your Dataverse data, with security and measures agreed first.</p></div>
+</div>
 </div></section>
 
 <section class="block soft"><div class="wrap">
-<h2>Learn from the free series first</h2>
-<p class="section-intro">Long-form guides written from real Dynamics 365 projects: Dataverse plugins for production, Azure Functions with Dynamics 365, CRM data migration and more.</p>
-<p class="btn-row"><a class="btn ghost" href="{BLOG}">Read the series</a></p>
+<p class="eyebrow">Process</p>
+<h2>How an engagement works</h2>
+<ol class="steps">
+<li><b>Free 30-minute call</b>Describe the problem in general terms. No client documents needed.</li>
+<li><b>Written scope and estimate</b>What we'll do, timeline and fee, on one page.</li>
+<li><b>Delivery with weekly check-ins</b>Working sessions, reviews or build work you can see progress on.</li>
+<li><b>Handover</b>Notes, diagrams and a walkthrough, so your team owns the result.</li>
+</ol>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">Insights</p>
+<h2>Learn from our free series</h2>
+<p class="section-intro">Long-form guides written from real Dynamics 365 projects.</p>
+<div class="grid three">
+<a class="card insight" href="{BLOG}series/"><span>Series</span><h3>Dataverse Plugins, Built for Production</h3><p>From your first plugin to Custom APIs and AI agents.</p></a>
+<a class="card insight" href="{BLOG}series/"><span>Series</span><h3>Azure Functions with Dynamics 365</h3><p>Webhooks, Service Bus, Durable Functions and security.</p></a>
+<a class="card insight" href="{BLOG}series/"><span>Series</span><h3>CRM Data Migration</h3><p>From the first meeting to go-live weekend.</p></a>
+</div>
 </div></section>
 
 {CTA}""")
