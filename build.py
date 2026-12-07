@@ -270,11 +270,11 @@ page("index.html", "Home",
 
 # ---------------- Services ----------------
 page("services.html", "Services",
-     "Dynamics 365 and Power Platform consulting: solution design, plugins and integrations, Azure, data migration and reviews.",
+     "Dynamics 365 and Power Platform consulting, plus data engineering and AI built from scratch: lakehouses, pipelines, Power BI, AI agents and Azure OpenAI apps.",
      f"""<section class="page-head"><div class="wrap">
 <p class="eyebrow">Services</p>
-<h1>Help where Dynamics 365 projects usually get stuck</h1>
-<p class="lead">Remote engagements, sized to what you need: a one-off review, a design, or hands-on help with the build.</p>
+<h1>Dynamics 365, data engineering and AI, from design to production</h1>
+<p class="lead">Remote engagements, sized to what you need: a one-off review, hands-on help with a build, or a data or AI platform built from scratch.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -299,7 +299,7 @@ page("services.html", "Services",
 <p>A second pair of eyes on an existing implementation.</p>
 <ul><li>Architecture and design review</li><li>Plugin, flow and security checks</li><li>A written list of risks and fixes, in priority order</li></ul></div>
 
-<div class="card accent"><h3>Copilot and AI agents for CRM</h3>
+<div class="card"><h3>Copilot and AI agents for Dynamics 365</h3>
 <p>Practical AI on top of Dynamics 365, starting small and safe.</p>
 <ul><li>Copilot Studio agents grounded on your Dataverse data</li><li>Azure OpenAI with retrieval over CRM records and documents</li><li>Agents that act through Custom APIs, with approval steps</li><li>Pilots and proofs of concept with clear success measures</li></ul></div>
 
@@ -307,6 +307,34 @@ page("services.html", "Services",
 <p>Getting changes from development to production safely.</p>
 <ul><li>Solutions, environments and pipelines in Azure DevOps</li><li>Deployment of solutions and migration packages</li><li>Release checklists</li></ul></div>
 </div>
+
+<h2 style="margin-top:64px" id="from-scratch">Data engineering and AI, built from scratch</h2>
+<p class="section-intro">No platform yet? We design and build one end to end, then hand it over with documentation and training so your team can run it.</p>
+<div class="grid two">
+<div class="card accent"><h3>Data engineering platform</h3>
+<p>From scattered sources to trusted numbers the business can use.</p>
+<ul><li>Source assessment: CRM, ERP, databases, files and APIs, and the questions the data must answer</li>
+<li>Lakehouse on Microsoft Fabric or Azure Databricks, with bronze, silver and gold layers on Delta tables</li>
+<li>Ingestion pipelines in Data Factory or Fabric, incremental loads, and Dataverse through Fabric Link</li>
+<li>Transformations in PySpark and SQL, with data quality checks at every layer</li>
+<li>Power BI semantic models and dashboards on governed data</li>
+<li>Access control, cataloguing, monitoring and CI/CD for pipelines</li></ul></div>
+
+<div class="card accent"><h3>AI development</h3>
+<p>AI that solves a named business problem and is safe on your data.</p>
+<ul><li>Use-case selection: business value, data readiness and risk, before any build</li>
+<li>Agents in Copilot Studio and Azure AI Foundry, grounded on your data (RAG)</li>
+<li>Azure OpenAI apps: document extraction, summarisation, classification and search</li>
+<li>Agents that take actions through APIs, with human approval where it matters</li>
+<li>Evaluation sets, guardrails, content safety and cost tracking</li>
+<li>Deployment, monitoring and ALM, like any other production system</li></ul></div>
+</div>
+<ol class="steps" style="margin-top:24px">
+<li><b>Discover</b>Goals, sources, users and constraints. A short written scope.</li>
+<li><b>Design</b>Architecture, security and cost estimate, agreed before the build.</li>
+<li><b>Build</b>Delivered in short sprints, with a working demo at the end of each.</li>
+<li><b>Hand over</b>Documentation, knowledge transfer and optional support.</li>
+</ol>
 <h2 style="margin-top:56px">Technology we work with</h2>
 <p class="section-intro">Each group below is work done on real projects, not a list of buzzwords.</p>
 {TECH_GRID}
