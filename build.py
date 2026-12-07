@@ -93,6 +93,26 @@ CTA = f"""<section class="block"><div class="wrap">
 <a class="btn" href="contact.html">Get in touch</a></div>
 </div></section>"""
 
+
+LOGOS_A = [("dynamics-365","Dynamics 365"),("d365-sales","D365 Sales"),("d365-customer-service","D365 Customer Service"),("dataverse","Dataverse"),
+ ("power-apps","Power Apps"),("power-automate","Power Automate"),("power-pages","Power Pages"),("copilot-studio","Copilot Studio"),
+ ("ai-builder","AI Builder"),("azure-openai","Azure OpenAI"),("ai-foundry","Azure AI Foundry")]
+LOGOS_B = [("azure-functions","Azure Functions"),("service-bus","Service Bus"),("logic-apps","Logic Apps"),("api-management","API Management"),
+ ("key-vault","Key Vault"),("managed-identity","Managed Identity"),("data-factory","Azure Data Factory"),("storage","Azure Storage"),
+ ("azure-devops","Azure DevOps"),("app-insights","Application Insights"),
+ ("code:C# plugins",""),("code:JavaScript & TypeScript",""),("code:PCF controls","")]
+def _tile(key, name):
+    if key.startswith("code:"):
+        label = key[5:]
+        return f'<div class="logo-box"><span class="logo-gen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span><span>{label}</span></div>'
+    return f'<div class="logo-box"><img src="assets/tools/{key}.svg" alt="" width="40" height="40" loading="lazy"><span>{name}</span></div>'
+def logo_marquee():
+    def row(items, cls):
+        tiles = "".join(_tile(k, n) for k, n in items)
+        return f'<div class="marquee {cls}"><div class="marquee-track">{tiles}<div class="dup" aria-hidden="true" style="display:contents">{tiles}</div></div></div>'
+    return '<div class="logo-wall" role="list" aria-label="Tools and services covered">' + row(LOGOS_A, "left") + row(LOGOS_B, "right") + '</div><p class="note" style="margin-top:14px">Product icons are trademarks of Microsoft, shown to indicate the technologies covered in training.</p>'
+
+
 # ---------------- Home ----------------
 def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
@@ -118,6 +138,12 @@ page("index.html", "Home",
 <div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
 <div><b>PL-600</b><span>Microsoft Certified Solution Architect Expert</span></div>
 <div><b>6</b><span>long-form series published from real projects</span></div>
+</div></section>
+
+<section class="block logos-home"><div class="wrap">
+<p class="eyebrow">Tools and services</p>
+<h2>The Microsoft stack we design, build and teach</h2>
+{logo_marquee()}
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -223,6 +249,7 @@ page("services.html", "Services",
 
 {CTA}""")
 
+
 # ---------------- Training ----------------
 TOOLS = [
  ("crm","Dataverse"),("crm","Model-driven apps"),("ops","Power Automate"),("crm","Canvas apps"),
@@ -295,7 +322,7 @@ page("training.html", "Training",
 <p class="eyebrow">Tools and technologies</p>
 <h2>What you will work with</h2>
 <p class="section-intro">Everything you touch in the program is what Dynamics 365 projects use today.</p>
-{tool_tiles()}
+{logo_marquee()}
 </div></section>
 
 <section class="block soft"><div class="wrap">
