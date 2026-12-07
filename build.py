@@ -82,6 +82,7 @@ def page(file, title, description, body):
 <div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
 </div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="assets/site.js?v={CSS_V}" defer></script>
 </body>
 </html>
 """
@@ -442,6 +443,28 @@ page("training.html", "Training",
 <h2>What you will work with</h2>
 <p class="section-intro">Everything you touch in the program is what Dynamics 365 projects use today.</p>
 {logo_marquee()}
+</div></section>
+
+<section class="block" id="finder-sec"><div class="wrap">
+<div class="finder-wrap">
+<div><p class="eyebrow">Program finder</p><h2>Not sure which program fits?</h2>
+<p class="section-intro">Answer two quick questions and we'll point you to the right one.</p>
+<form id="finder" class="finder" onsubmit="return false">
+<fieldset><legend>Your Dynamics 365 experience</legend>
+<label><input type="radio" name="exp" value="0-2"><span>0–2 years</span></label>
+<label><input type="radio" name="exp" value="2-4"><span>2–4 years</span></label>
+<label><input type="radio" name="exp" value="5-8"><span>5–8 years</span></label>
+<label><input type="radio" name="exp" value="8+"><span>8+ years</span></label>
+</fieldset>
+<fieldset><legend>Your main goal</legend>
+<label><input type="radio" name="goal" value="job"><span>Get my first or next CRM job</span></label>
+<label><input type="radio" name="goal" value="developer"><span>Become a stronger developer</span></label>
+<label><input type="radio" name="goal" value="integration"><span>Master Azure integration</span></label>
+<label><input type="radio" name="goal" value="architect"><span>Move to a Solution Architect role</span></label>
+</fieldset>
+</form></div>
+<div class="finder-result card" id="finder-result" hidden></div>
+</div>
 </div></section>
 
 <section class="block soft" id="roadmap"><div class="wrap">

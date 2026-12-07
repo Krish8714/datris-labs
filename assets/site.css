@@ -241,7 +241,7 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .arch .band-t { font: 700 12px Inter, system-ui, sans-serif; letter-spacing: .14em; fill: var(--orange); }
 .arch .node rect { fill: #fff; stroke: #d5dfe9; stroke-width: 1.2; }
 .arch .node.core rect { stroke: var(--navy); stroke-width: 2; fill: #eef4fa; }
-.arch .node text { font: 600 16px Inter, system-ui, sans-serif; fill: var(--ink); }
+.arch .node text { font: 600 15px Inter, system-ui, sans-serif; fill: var(--ink); }
 .arch .edge { fill: none; stroke: #b9c9da; stroke-width: 2; }
 .arch .flow { fill: none; stroke: var(--orange); stroke-width: 2.4; stroke-dasharray: 6 14; stroke-linecap: round; animation: flow 1.6s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -40; } }
@@ -317,3 +317,27 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
   .rm-end { margin-left: 46px; }
 }
 @media (max-width: 640px) { .rm-tabs { display: grid; grid-template-columns: 1fr; border-radius: 14px; width: 100%; } .rm-tabs button { border-radius: 10px; } }
+/* reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+/* interactive diagram */
+.arch .node { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+.arch .node.active rect { stroke: var(--orange); stroke-width: 2.5; fill: #fff7ee; }
+.arch .node:focus { outline: none; }
+.hv-cap { min-height: 40px; transition: background .2s; border-radius: 10px; padding: 6px 10px; }
+.hv-cap.on { background: #fff7ee; text-align: left; color: var(--ink); }
+.hv-cap b { color: var(--navy-deep); margin-right: 4px; }
+/* finder */
+.finder-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
+.finder fieldset { border: 0; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.finder legend { font-weight: 700; color: var(--ink); margin-bottom: 10px; width: 100%; }
+.finder label { cursor: pointer; }
+.finder input { position: absolute; opacity: 0; pointer-events: none; }
+.finder label span { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; font-size: 14.5px; color: var(--ink-soft); transition: all .15s; }
+.finder input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.finder input:focus-visible + span { outline: 2px solid var(--orange); }
+.finder-result { border-top: 4px solid var(--orange); }
+.finder-result.pop { animation: pop .35s ease; }
+@keyframes pop { from { transform: scale(.97); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (max-width: 860px) { .finder-wrap { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
