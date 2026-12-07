@@ -80,7 +80,7 @@ def page(file, title, description, body):
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
 <div><h4>Company</h4><a href="about.html">About</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
-</div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved.</div></footer>
+</div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
 </body>
 </html>
 """
@@ -93,6 +93,45 @@ CTA = f"""<section class="block"><div class="wrap">
 <a class="btn" href="contact.html">Get in touch</a></div>
 </div></section>"""
 
+
+def arch_diagram():
+    W, H = 600, 470
+    NW, NH = 180, 64
+    nodes = {
+        "cs": (30, 50, "copilot-studio", "Copilot Studio"),
+        "oai": (390, 50, "azure-openai", "Azure OpenAI"),
+        "d365": (6, 208, "dynamics-365", "Dynamics 365"),
+        "dv": (210, 208, "dataverse", "Dataverse"),
+        "pa": (414, 208, "power-automate", "Power Automate"),
+        "sb": (6, 368, "service-bus", "Service Bus"),
+        "fn": (210, 368, "azure-functions", "Azure Functions"),
+        "adf": (414, 368, "data-factory", "Data Factory"),
+    }
+    def c(k, side):
+        x, y = nodes[k][0], nodes[k][1]
+        return {"t": (x+NW/2, y), "b": (x+NW/2, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
+    edges = [("cs","b","dv","t"),("oai","b","dv","t"),("d365","r","dv","l"),("pa","l","dv","r"),
+             ("dv","b","fn","t"),("fn","l","sb","r"),("dv","b","adf","t")]
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: Dynamics 365 and Dataverse at the centre, connected to Copilot Studio and Azure OpenAI for AI, Power Automate, Service Bus and Azure Functions for integration, and Data Factory for data.">']
+    bands = [(20,"AI & AGENTS",14,126),(178,"CRM CORE",14,126),(338,"INTEGRATION & DATA",14,126)]
+    for y,label,_,h in bands:
+        out.append(f'<rect x="2" y="{y}" width="{W-4}" height="{h}" rx="16" class="band"/>')
+        out.append(f'<text x="18" y="{y+20}" class="band-t">{label}</text>')
+    for a,sa,b,sb in edges:
+        x1,y1 = c(a,sa); x2,y2 = c(b,sb)
+        if sa in ("b","t") and abs(x1-x2) > 2:
+            my = (y1+y2)/2
+            d = f"M{x1},{y1} C{x1},{my} {x2},{my} {x2},{y2}"
+        else:
+            d = f"M{x1},{y1} L{x2},{y2}"
+        out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
+    for k,(x,y,icon,label) in nodes.items():
+        cls = "node core" if k == "dv" else "node"
+        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="12"/>'
+                   f'<image href="assets/tools/{icon}.svg" x="{x+12}" y="{y+14}" width="36" height="36"/>'
+                   f'<text x="{x+56}" y="{y+38}">{label}</text></g>')
+    out.append('</svg>')
+    return "".join(out)
 
 LOGOS_A = [("dynamics-365","Dynamics 365"),("d365-sales","D365 Sales"),("d365-customer-service","D365 Customer Service"),("dataverse","Dataverse"),
  ("power-apps","Power Apps"),("power-automate","Power Automate"),("power-pages","Power Pages"),("copilot-studio","Copilot Studio"),
@@ -124,24 +163,18 @@ page("index.html", "Home",
 <p class="lead">DATRIS Labs helps teams design, build and fix Dynamics 365 solutions, connect them to Azure and their data, and take the first safe steps with AI. We also train the people who run them.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
-<div class="hero-panel">
-<div class="hp-head"><img src="assets/mark.svg" alt="" width="40" height="40"><div><b>What we do</b><span>Remote, from Hyderabad, India</span></div></div>
-<a href="services.html">{svc_icon("crm")}<div><b>Consulting</b><span>Design, reviews and build support</span></div></a>
-<a href="services.html">{svc_icon("data")}<div><b>Data migration</b><span>Legacy to Dataverse, at volume</span></div></a>
-<a href="services.html" class="ai">{svc_icon("ai")}<div><b>AI for CRM</b><span>Copilot and agent pilots</span></div></a>
-<a href="training.html">{svc_icon("code")}<div><b>Training</b><span>Hands-on programs and mentoring</span></div></a>
-</div>
+<div class="hero-visual">{arch_diagram()}<p class="hv-cap">How we connect Dynamics 365 to Azure, data and AI</p></div>
 </div></section>
 
 <section class="trust"><div class="wrap stats">
-<div><b>8.5</b><span>years in IT</span></div>
-<div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
-<div><b>PL-600</b><span>Microsoft Certified Solution Architect Expert</span></div>
-<div><b>6</b><span>long-form series published from real projects</span></div>
+<div><b>8.5 yrs</b><span>in IT delivery</span></div>
+<div><b>7 yrs</b><span>on Dynamics 365</span></div>
+<div><b>PL-600</b><span>Solution Architect Expert</span></div>
+<div><b>6</b><span>published series</span></div>
 </div></section>
 
 <section class="block logos-home"><div class="wrap">
-<p class="eyebrow">Tools and services</p>
+<p class="eyebrow">Capabilities</p>
 <h2>The Microsoft stack we design, build and teach</h2>
 {logo_marquee()}
 </div></section>
@@ -164,10 +197,21 @@ page("index.html", "Home",
 </div></section>
 
 <section class="block soft"><div class="wrap">
-<p class="eyebrow">Capabilities</p>
-<h2>Technology we work with</h2>
-<p class="section-intro">Each group below is work done on real projects, not a list of buzzwords.</p>
-{TECH_GRID}
+<p class="eyebrow">From real projects</p>
+<h2>Case studies</h2>
+<p class="section-intro">Work from enterprise Dynamics 365 programs. Client names and figures stay confidential.</p>
+<div class="grid two cases">
+<div class="card case"><span class="case-tag">Data migration</span>
+<h3>Moving a very large legacy CRM dataset into Dataverse</h3>
+<p><b>Challenge:</b> A volume of legacy records too large to load sequentially in the cutover window, with complex transformation rules.</p>
+<p><b>Approach:</b> SSIS packages split by entity and key range and run in parallel; C# inside SSIS for the transformations that standard components could not express; load order planned around lookups.</p>
+<p><b>Delivery:</b> Packages promoted from one environment to the next with the same configuration, so every mock run tested exactly what would run at go-live.</p></div>
+<div class="card case"><span class="case-tag">Platform build</span>
+<h3>Business logic that holds up in production</h3>
+<p><b>Challenge:</b> Business rules spread across forms, flows and code, making behaviour hard to predict and support.</p>
+<p><b>Approach:</b> A clear rule for where logic lives, with C# plugins and Custom APIs for server-side rules, JavaScript only for the form experience, and Power Automate for long-running processes.</p>
+<p><b>Delivery:</b> Solutions moved through environments with ALM discipline, with tracing and error handling so issues could be found quickly.</p></div>
+</div>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -244,6 +288,9 @@ page("services.html", "Services",
 <p>Getting changes from development to production safely.</p>
 <ul><li>Solutions, environments and pipelines in Azure DevOps</li><li>Deployment of solutions and migration packages</li><li>Release checklists</li></ul></div>
 </div>
+<h2 style="margin-top:56px">Technology we work with</h2>
+<p class="section-intro">Each group below is work done on real projects, not a list of buzzwords.</p>
+{TECH_GRID}
 <p class="note" style="margin-top:24px">Engagements are remote. Share projects in general terms first; no client documents or code until we agree how to work together.</p>
 </div></section>
 
@@ -496,6 +543,32 @@ page("thanks.html", "Thank you", "Message received.",
 <h1>Thanks, your message is on its way</h1>
 <p class="lead">I usually reply within a day. Meanwhile, you can read the free series or look at the training programs.</p>
 <p class="btn-row"><a class="btn" href="index.html">Back to home</a> <a class="btn ghost" href="training.html">Training programs</a></p>
+</div></section>""")
+
+page("privacy.html", "Privacy policy", "How DATRIS Labs handles information from this website.",
+     f"""<section class="page-head"><div class="wrap">
+<p class="eyebrow">Privacy</p>
+<h1>Privacy policy</h1>
+<p class="lead">Last updated: 7 December 2026</p>
+</div></section>
+<section class="block"><div class="wrap prose">
+<p>This website, datris.tech, is run by Karthik Ithakota, trading as DATRIS Labs, Hyderabad, India. This page explains what information the site collects and how it is used. Questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>Contact form:</b> your name, email, country, area of interest and message. The form is processed by Web3Forms and delivered to our email inbox.</li>
+<li><b>Visitor statistics:</b> we use GoatCounter to count page views. It does not use cookies or track you across other sites, and it does not store your IP address in a way that identifies you.</li>
+<li><b>Hosting:</b> the site is hosted on GitHub Pages. GitHub may log technical data such as IP addresses for security and operation, under its own privacy statement.</li>
+</ul>
+<h2>How we use it</h2>
+<p>Only to reply to your enquiry, discuss training or project work you asked about, and understand which pages are useful. We do not sell or share your information for marketing, and we do not send newsletters unless you ask.</p>
+<h2>How long we keep it</h2>
+<p>Enquiries are kept in our email for up to 24 months, then deleted, unless we are working together and need the history for that work.</p>
+<h2>Your choices</h2>
+<p>You can ask us to show, correct or delete the information you sent us. Email <a href="mailto:{EMAIL}">{EMAIL}</a> and we will act within 30 days.</p>
+<h2>Client information</h2>
+<p>Please do not send client names, documents or code through this website. When we work together, confidentiality terms are agreed separately.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top of this page will change too.</p>
 </div></section>""")
 
 print("built", [p for p, _ in NAV])
