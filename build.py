@@ -25,13 +25,13 @@ def page(file, title, description, body):
 <meta name="description" content="{description}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://datris.tech/assets/logo-mark.png">
-<link rel="icon" href="assets/favicon.png">
+<meta property="og:image" content="https://datris.tech/assets/og.png">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="index.html"><img src="assets/logo-mark.png" alt=""><b>DATRIS</b><span>LABS</span></a>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><b>DATRIS</b><span>LABS</span></a>
 <nav class="nav">
 {nav}
 </nav>
@@ -65,7 +65,7 @@ page("index.html", "Home",
 <p class="lead">Dynamics 365, Power Platform, Azure integration and data migration. Consulting, hands-on training and mentoring from a Microsoft-certified Solution Architect.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Talk about your project</a> <a class="btn ghost" href="training.html">See training programs</a></p>
 </div>
-<img class="hero-mark" src="assets/logo-mark.png" alt="DATRIS Labs logo">
+<img class="hero-mark" src="assets/mark.svg" alt="DATRIS Labs logo">
 </div></section>
 
 <section class="block"><div class="wrap">
