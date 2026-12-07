@@ -224,42 +224,138 @@ page("services.html", "Services",
 {CTA}""")
 
 # ---------------- Training ----------------
+TOOLS = [
+ ("crm","Dataverse"),("crm","Model-driven apps"),("ops","Power Automate"),("crm","Canvas apps"),
+ ("crm","Power Pages"),("ai","Copilot Studio"),("code","C# plugins"),("code","Custom APIs"),
+ ("code","JavaScript & TypeScript"),("code","PCF controls"),("cloud","Dataverse Web API"),("cloud","Azure Functions"),
+ ("cloud","Service Bus"),("cloud","Key Vault"),("data","Azure Data Factory"),("ops","Azure DevOps ALM"),
+]
+def tool_tiles():
+    return '<div class="tool-grid">' + "".join(
+        f'<div class="tool">{svc_icon(k) if k!="ai" else svc_icon(k).replace("tech-icon","tech-icon ai-icon")}<span>{n}</span></div>' for k,n in TOOLS) + '</div>'
+
+def phase(n, title, weeks, items, open_=False):
+    lis = "".join(f"<li>{i}</li>" for i in items)
+    return f'<details class="phase"{" open" if open_ else ""}><summary><span class="ph-n">{n}</span><span class="ph-t">{title}</span><span class="ph-w">{weeks}</span></summary><ul class="ticks">{lis}</ul></details>'
+
+CRM_PHASES = "".join([
+ phase("1","Dataverse foundations","Sessions 1–4",["What a CRM project looks like, and the sample lending project","Tables, columns, relationships and choices","Security roles, business units and teams","Model-driven apps, forms, views and FetchXML"], True),
+ phase("2","Client-side development","Sessions 5–7",["JavaScript on forms: events, validation, ribbons","TypeScript setup and debugging in the browser","An introduction to PCF controls"]),
+ phase("3","Server-side development","Sessions 8–11",["C# plugins: pipeline, stages, Target and images","Custom workflow activities and Custom APIs","Error handling, tracing and performance","Unit testing plugins"]),
+ phase("4","Power Platform and AI","Sessions 12–14",["Power Automate cloud flows for real processes","Canvas apps and Power Pages basics","Copilot Studio: your first agent on Dataverse data"]),
+ phase("5","Integration and ALM","Sessions 15–17",["Dataverse Web API from code and Postman","Azure basics: Functions and Service Bus with Dataverse","Solutions, environments and Azure DevOps pipelines"]),
+ phase("6","Capstone and interviews","Sessions 18–20",["Build and present the lending project end to end","Your project story for interviews","Mock technical and project-round interviews with feedback"]),
+])
+ARCH_PHASES = "".join([
+ phase("1","Dataverse extensibility in depth","Sessions 1–3",["Web API patterns, batching and throttling","Plugins and Custom APIs designed for scale","Where logic belongs: config, flows, plugins or Azure"], True),
+ phase("2","Azure integration","Sessions 4–7",["Webhooks and Service Bus from Dataverse","Azure Functions and Durable Functions","Retries, dead-letter queues and idempotency","Managed identity and Key Vault"]),
+ phase("3","Data and delivery","Sessions 8–12",["Data migration with Azure Data Factory","ALM with Azure DevOps across environments","Monitoring with Application Insights","AI agents on Dataverse: security and approvals"]),
+ phase("4","Architect coaching","Sessions 13–16",["Solution design walkthroughs","Your architect project story","Resume and LinkedIn review","Mock Solution Architect interview"]),
+])
+
 page("training.html", "Training",
-     "Live, hands-on Dynamics 365 training: an architect integration track and a job-ready CRM program for 0 to 4 years of experience.",
-     f"""<section class="page-head"><div class="wrap">
+     "Live, hands-on Dynamics 365 training: a job-ready CRM program for 0 to 4 years and an architect integration track. Free guidance call.",
+     f"""<div class="announce"><div class="wrap">Next Job-ready CRM batch: <b>March 2027</b> &middot; Weekends, IST &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
+<section class="page-head"><div class="wrap">
 <p class="eyebrow">Training programs</p>
-<h1>Learn Dynamics 365 the way real projects need it</h1>
-<p class="lead">Live, hands-on sessions built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn how to explain it in an interview.</p>
+<h1>Become job-ready in Dynamics 365, the way real projects work</h1>
+<p class="lead">Live, small-group and 1:1 programs built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
+<p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
 </div></section>
 
 <section class="block"><div class="wrap">
-<div class="grid two">
-<div class="card accent"><h3>Architect integration track</h3>
-<p>1:1 &middot; for senior consultants moving to Solution Architect roles</p>
-<p class="price">Fee on request</p>
-<ul><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>4 coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
-<p class="note">A technical-only option (12 sessions, no coaching) is also available.</p></div>
+<div class="highlights">
+<div><b>Live</b><span>Every session is taught live, not pre-recorded videos</span></div>
+<div><b>Hands-on</b><span>You build in your own Power Platform environment</span></div>
+<div><b>1 project</b><span>One realistic lending project from start to finish</span></div>
+<div><b>Interview prep</b><span>Project story and mock interviews included</span></div>
+</div>
+</div></section>
 
+<section class="block soft" id="programs"><div class="wrap">
+<p class="eyebrow">Programs</p>
+<h2>Choose your program</h2>
+<div class="grid two">
 <div class="card accent"><h3>Job-ready CRM program</h3>
 <p>Small group &middot; for developers with 0 to 4 years</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
-<p class="note">Next batch planned for March 2027.</p></div>
+<p class="note">Next batch planned for March 2027.</p>
+<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
+<div class="card accent"><h3>Architect integration track</h3>
+<p>1:1 &middot; for senior consultants moving to Solution Architect roles</p>
+<p class="price">Fee on request</p>
+<ul><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>Coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
+<p class="note">A technical-only option (no coaching) is also available.</p>
+<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the track</a></p></div>
 </div>
 </div></section>
 
-<section class="block soft"><div class="wrap prose">
-<h2>How every session works</h2>
-<ul>
-<li><b>Design first:</b> the business problem and why one approach beats another.</li>
-<li><b>You build it:</b> hands-on in your own environment, not watching a screen.</li>
-<li><b>Day-2 problems:</b> what breaks in production and how to find the cause.</li>
-<li><b>Using AI:</b> where AI helps with the topic, and where it gets it wrong.</li>
-<li><b>Interview practice:</b> the questions real panels ask, answered out loud.</li>
-</ul>
-<h2 style="margin-top:32px">Before you join</h2>
-<p>Sessions are live online, on weekends, in India time (IST). You practise on a sample project, never on your client's systems, data or code. International learners are welcome; ask for USD pricing.</p>
-<p class="btn-row"><a class="btn" href="contact.html">Ask about a program</a> <a class="btn ghost" href="{TOPMATE}">Single mentoring sessions</a></p>
+<section class="block"><div class="wrap">
+<p class="eyebrow">Tools and technologies</p>
+<h2>What you will work with</h2>
+<p class="section-intro">Everything you touch in the program is what Dynamics 365 projects use today.</p>
+{tool_tiles()}
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">Curriculum</p>
+<h2>Job-ready CRM program: session by session</h2>
+<p class="section-intro">Six phases, 20 live sessions of 60 minutes. Tap a phase to see what it covers.</p>
+<div class="phases">{CRM_PHASES}</div>
+<h2 style="margin-top:48px">Architect integration track</h2>
+<p class="section-intro">Four phases, built around the integration work senior consultants are asked about.</p>
+<div class="phases">{ARCH_PHASES}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="split">
+<div>
+<p class="eyebrow">How every session works</p>
+<h2>Designed for real work, not demos</h2>
+<ul class="ticks big">
+<li><b>Design first:</b> the business problem and why one approach beats another</li>
+<li><b>You build it:</b> hands-on in your own environment, not watching a screen</li>
+<li><b>Day-2 problems:</b> what breaks in production and how to find the cause</li>
+<li><b>Using AI:</b> where AI helps with the topic, and where it gets it wrong</li>
+<li><b>Interview practice:</b> the questions real panels ask, answered out loud</li>
+</ul></div>
+<div>
+<p class="eyebrow">Certificate</p>
+<h2>Finish with a certificate</h2>
+<p class="section-intro" style="margin-bottom:16px">Complete the program and the capstone to receive a DATRIS Labs certificate you can add to LinkedIn.</p>
+<img class="cert" src="assets/certificate-sample.jpg" alt="Sample DATRIS Labs certificate of completion" width="900" height="636">
+</div>
+</div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<div class="grid two">
+<div class="card"><h3>Who should join</h3>
+<ul class="ticks"><li>Developers with 0 to 4 years who want a Dynamics 365 CRM job</li><li>.NET or web developers moving into Dynamics 365</li><li>Functional consultants who want to add technical skills</li><li>Senior consultants preparing for Solution Architect roles</li></ul></div>
+<div class="card"><h3>Know your mentor</h3>
+<p>Karthik Ithakota is a Microsoft Certified Power Platform Solution Architect Expert (PL-600) and Developer Associate (PL-400) with 7 years on Dynamics 365 Customer Engagement projects: plugins, Azure integrations and large data migrations.</p>
+<p><a href="about.html">Read more about Karthik &rarr;</a></p></div>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">FAQs</p>
+<h2>Questions people ask</h2>
+<div class="faq">
+<details><summary>Do I need prior Dynamics 365 experience?</summary><p>No for the Job-ready program; basic programming (C# or JavaScript) helps. The Architect track expects real project experience.</p></details>
+<details><summary>When are the sessions?</summary><p>Live online on weekends, in India time (IST). Exact times are agreed with each batch or 1:1 learner.</p></details>
+<details><summary>What do I need to practise?</summary><p>A laptop and a work or school account for a free Power Apps Developer environment. We help you set it up in the first session. Azure topics use the Azure free tier where possible.</p></details>
+<details><summary>What is the fee, and can I pay in parts?</summary><p>The fee depends on the program and format; ask for a quote. Payment can be split: 50% to confirm your seat, 50% midway.</p></details>
+<details><summary>Do you guarantee a job?</summary><p>No. We prepare you with a real project, a clear project story and mock interviews, which is what interview panels test.</p></details>
+<details><summary>Can international learners join?</summary><p>Yes. Sessions are in IST; ask for USD pricing and a time that suits your country.</p></details>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="cta"><div><h2>Not sure which program fits?</h2>
+<p>Book a free 20-minute guidance call. Tell us your background and goal, and we will suggest the right path.</p></div>
+<a class="btn" href="contact.html">Book a free guidance call</a></div>
 </div></section>""")
 
 # ---------------- About ----------------
