@@ -8,7 +8,8 @@ EMAIL = "datrislabs@gmail.com"
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
-FORM_TO = "https://formsubmit.co/" + EMAIL
+FORM_TO = "https://api.web3forms.com/submit"
+W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("training.html", "Training"),
        ("about.html", "About"), ("contact.html", "Contact")]
 
@@ -351,10 +352,11 @@ page("contact.html", "Contact",
 <h2>Send a message</h2>
 <p class="section-intro">Fill this in and it comes straight to my inbox. I usually reply within a day.</p>
 <form class="contact-form card" action="{FORM_TO}" method="POST">
-<input type="hidden" name="_subject" value="New enquiry from datris.tech">
-<input type="hidden" name="_next" value="https://datris.tech/thanks.html">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="access_key" value="{W3F_KEY}">
+<input type="hidden" name="subject" value="New enquiry from datris.tech">
+<input type="hidden" name="from_name" value="DATRIS Labs website">
+<input type="hidden" name="redirect" value="https://datris.tech/thanks.html">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><label>Your name<input name="name" required></label>
 <label>Email<input type="email" name="email" required></label></div>
 <div class="row"><label>I'm interested in
