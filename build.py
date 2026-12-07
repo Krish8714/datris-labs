@@ -194,13 +194,13 @@ page("training.html", "Training",
 <div class="card accent"><h3>Architect integration track</h3>
 <p>1:1 &middot; for senior consultants moving to Solution Architect roles</p>
 <p class="price">Fee on request</p>
-<ul><li>16 live 1:1 sessions, 60 minutes each</li><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>4 coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
+<ul><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>4 coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
 <p class="note">A technical-only option (12 sessions, no coaching) is also available.</p></div>
 
 <div class="card accent"><h3>Job-ready CRM program</h3>
 <p>Small group &middot; for developers with 0 to 4 years</p>
 <p class="price">Fee on request</p>
-<ul><li>20 live sessions, 60 minutes each, 4 to 6 people</li><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
+<ul><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
 <p class="note">Next batch planned for March 2027.</p></div>
 </div>
 </div></section>

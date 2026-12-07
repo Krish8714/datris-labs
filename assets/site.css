@@ -63,7 +63,7 @@ section.block.soft { background: var(--bg-soft); border-top: 1px solid var(--lin
 .card p { margin: 0 0 10px; color: var(--ink-soft); }
 .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink-soft); }
 .card li { margin-bottom: 4px; }
-.price { font-size: 30px; font-weight: 800; color: var(--navy); margin: 8px 0 4px; }
+.price { font-size: 24px; font-weight: 800; color: var(--navy); margin: 8px 0 4px; }
 .price small { font-size: 15px; font-weight: 500; color: var(--ink-soft); }
 .note { font-size: 14px; color: var(--ink-soft); }
 
@@ -112,8 +112,8 @@ section.block.soft { background: var(--bg-soft); border-top: 1px solid var(--lin
 .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .tech-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .15s, box-shadow .15s, border-color .15s; }
 .tech-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(19,56,85,.10); border-color: #c7d6e5; }
-.tech-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy), #2d6aa0); margin-bottom: 16px; }
-.tech-icon svg { width: 26px; height: 26px; }
+.tech-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy), #2d6aa0); margin-bottom: 16px; }
+.tech-icon svg { width: 18px; height: 18px; }
 .tech-card:last-child .tech-icon { background: linear-gradient(135deg, var(--orange), #f0a85a); }
 .tech-card h3 { font-size: 19px; margin-bottom: 4px; }
 .tech-card p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
