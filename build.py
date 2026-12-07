@@ -1,5 +1,6 @@
 """Builds the DATRIS Labs static site. Run: python3 build.py  (writes the .html files next to this script)."""
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).parent
 LINKEDIN = "https://www.linkedin.com/in/karthik-ithakota-5a1188149/"
@@ -33,11 +34,13 @@ def tech_grid():
     cards=[]
     for icon,title,line,items in TECH:
         lis="".join(f"<li>{i}</li>" for i in items)
-        cards.append(f'''<div class="tech-card"><div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[icon]}</svg></div>
+        cards.append(f'''<div class="tech-card"><div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[icon]}</svg></div>
 <h3>{title}</h3><p>{line}</p><ul class="ticks">{lis}</ul></div>''')
     return '<div class="tech-grid">'+"".join(cards)+"</div>"
 TECH_GRID = tech_grid()
 
+
+CSS_V = hashlib.md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 
 def page(file, title, description, body):
     nav = "\n".join(
@@ -55,13 +58,13 @@ def page(file, title, description, body):
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="https://datris.tech/assets/og.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={CSS_V}">
 <script>window.goatcounter = {{ path: function(p) {{ return 'datris.tech' + p; }} }};</script>
 <script data-goatcounter="https://krish8714.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><b>DATRIS</b><span>LABS</span></a>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
 <nav class="nav">
 {nav}
 <a class="nav-cta" href="contact.html">Get in touch</a>
@@ -71,7 +74,7 @@ def page(file, title, description, body):
 {body}
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
-<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt=""><b>DATRIS</b><span>LABS</span></a>
+<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
 <p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots from Hyderabad, India.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
 <div><h4>Company</h4><a href="about.html">About</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
@@ -90,7 +93,7 @@ CTA = f"""<section class="block"><div class="wrap">
 </div></section>"""
 
 # ---------------- Home ----------------
-def svc_icon(k): return f'<div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
+def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
      "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration and AI for CRM. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
@@ -101,7 +104,7 @@ page("index.html", "Home",
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
 <div class="hero-panel">
-<div class="hp-head"><img src="assets/mark.svg" alt=""><div><b>What we do</b><span>Remote, from Hyderabad, India</span></div></div>
+<div class="hp-head"><img src="assets/mark.svg" alt="" width="40" height="40"><div><b>What we do</b><span>Remote, from Hyderabad, India</span></div></div>
 <a href="services.html">{svc_icon("crm")}<div><b>Consulting</b><span>Design, reviews and build support</span></div></a>
 <a href="services.html">{svc_icon("data")}<div><b>Data migration</b><span>Legacy to Dataverse, at volume</span></div></a>
 <a href="services.html" class="ai">{svc_icon("ai")}<div><b>AI for CRM</b><span>Copilot and agent pilots</span></div></a>
@@ -287,7 +290,7 @@ page("about.html", "About",
 <div class="card"><h3>Client-side development</h3><p>JavaScript and TypeScript for forms, ribbons and validation, built to be debuggable and maintainable.</p></div>
 <div class="card"><h3>ALM and go-live</h3><p>Solution layering, deployments across environments, and the checklists that make a go-live weekend calm.</p></div>
 </div>
-<div class="focus"><div class="tech-icon" style="background:linear-gradient(135deg,#e08a2c,#f0a85a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON["ai"]}</svg></div>
+<div class="focus"><div class="tech-icon" style="background:linear-gradient(135deg,#e08a2c,#f0a85a)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON["ai"]}</svg></div>
 <div><h3>Current focus: AI for CRM</h3><p>Copilot Studio agents grounded on Dataverse, Azure OpenAI with retrieval over CRM data, and agents that act through Custom APIs with human approval. If you want to try AI on your Dynamics 365 data, a small, safe pilot is the best place to start.</p></div></div>
 </div></section>
 
