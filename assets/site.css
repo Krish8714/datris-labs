@@ -344,3 +344,6 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .arch .node.active rect.gi { fill: #e08a2c; }
 
 .arch .edge-t { font: 600 12px Inter, system-ui, sans-serif; fill: #5b7088; }
+
+.prog-code .soon { background: #fdf0e1; color: #a85d12; border-radius: 999px; padding: 2px 8px; font-size: 11px; margin-left: 6px; letter-spacing: .04em; }
+.more-progs .card h3 { font-size: 18px; }

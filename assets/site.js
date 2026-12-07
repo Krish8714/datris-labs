@@ -79,11 +79,20 @@
       var goal = (f.querySelector('input[name=goal]:checked') || {}).value;
       var out = document.getElementById('finder-result');
       if (!exp || !goal) return;
-      var adv = (exp === '5-8' || exp === '8+') || goal === 'architect' || goal === 'integration';
-      if (exp === '0-2' && goal === 'job') adv = false;
-      var p = adv
-        ? ['DL-301', 'Dynamics 365 Advanced Integration Program', 'You already know the platform. DL-301 takes you into Azure integration, data, AI agents and architect-level design, with coaching for architect interviews.']
-        : ['DL-101', 'Dynamics 365 CE Developer Program', 'DL-101 builds the full developer skill set on one realistic project, then gets you interview-ready with your project story and mock interviews.'];
+      var P = {
+        '101': ['DL-101', 'Dynamics 365 CE Developer Program', 'DL-101 builds the full developer skill set on one realistic project, then gets you interview-ready with your project story and mock interviews.'],
+        '201': ['DL-201', 'Power Platform and Copilot Studio Program', 'DL-201 teaches you to deliver with low code: Dataverse, Power Automate, Power Pages and Copilot Studio agents, aligned to PL-200.'],
+        '211': ['DL-211', 'CRM Data Migration Program', 'DL-211 takes you through a full legacy-to-Dataverse migration at volume: mapping, SSIS with KingswaySoft, ADF and reconciliation.'],
+        '301': ['DL-301', 'Dynamics 365 Advanced Integration Program', 'You already know the platform. DL-301 takes you into Azure integration in both directions, security and monitoring.'],
+        '401': ['DL-401', 'CRM + Data + AI Architect Program (opens 2027)', 'DL-401 is built for architect moves. Until it opens, DL-301 is the best step, and we can talk through an architect plan on a free call.']
+      };
+      var k;
+      if (goal === 'consultant') k = '201';
+      else if (goal === 'migration') k = '211';
+      else if (goal === 'architect') k = (exp === '5-8' || exp === '8+') ? '401' : '301';
+      else if (goal === 'integration') k = '301';
+      else k = (exp === '0-2' || exp === '2-4') ? '101' : '301';
+      var p = P[k];
       out.innerHTML = '<span class="prog-code">Recommended: ' + p[0] + '</span><h3>' + p[1] + '</h3><p>' + p[2] + '</p>'
         + '<p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#roadmap">See the roadmap</a></p>';
       out.hidden = false;
