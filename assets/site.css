@@ -341,3 +341,5 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 @keyframes pop { from { transform: scale(.97); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (max-width: 860px) { .finder-wrap { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+.arch .node rect.gi { fill: #1d4f7a; stroke: none; }
+.arch .node.active rect.gi { fill: #e08a2c; }

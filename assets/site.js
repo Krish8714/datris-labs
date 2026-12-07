@@ -43,7 +43,11 @@
     'Power Automate': ['Process automation', 'Long-running business processes that do not belong in code.', 'services.html'],
     'Service Bus': ['Reliable messaging', 'No lost messages: retries and dead-letter queues between Dynamics 365 and other systems.', 'use-cases.html'],
     'Azure Functions': ['Integration logic in Azure', 'Heavy or long-running work moved out of plugins, secured with managed identity.', 'use-cases.html'],
-    'Data Factory': ['Data migration and pipelines', 'Legacy data into Dataverse at volume, reconciled record by record.', 'use-cases.html']
+    'Data Factory': ['Data pipelines', 'Moves Dataverse and legacy data into the lake and back, at volume, reconciled record by record.', 'use-cases.html'],
+    'AI Foundry': ['Build and govern AI', 'Models, agents and evaluations managed in one place, with security built in.', 'services.html'],
+    'Data Lake': ['One copy of the truth', 'CRM history stored in open formats, ready for analytics and AI.', 'services.html'],
+    'Lakehouse': ['Analytics-ready data', 'Bronze, silver and gold layers (Fabric or Databricks) that turn raw CRM data into trusted tables.', 'services.html'],
+    'Power BI': ['Insight for the business', 'Dashboards and KPIs on governed CRM data, not on exports.', 'services.html']
   };
   var svg = document.querySelector('.arch');
   var cap = document.querySelector('.hv-cap');

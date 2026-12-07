@@ -97,27 +97,34 @@ CTA = f"""<section class="block"><div class="wrap">
 
 
 def arch_diagram():
-    W, H = 600, 470
-    NW, NH = 180, 64
+    W, H = 680, 590
+    NW, NH = 154, 58
+    GEN = '<rect class="gi" x="{x}" y="{y}" width="32" height="32" rx="8"/><path d="M{a} {b}h16M{a} {c}h16M{a} {d}h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
     nodes = {
-        "cs": (30, 50, "copilot-studio", "Copilot Studio"),
-        "oai": (390, 50, "azure-openai", "Azure OpenAI"),
-        "d365": (6, 208, "dynamics-365", "Dynamics 365"),
-        "dv": (210, 208, "dataverse", "Dataverse"),
-        "pa": (414, 208, "power-automate", "Power Automate"),
-        "sb": (6, 368, "service-bus", "Service Bus"),
-        "fn": (210, 368, "azure-functions", "Azure Functions"),
-        "adf": (414, 368, "data-factory", "Data Factory"),
+        "cs":  (40, 46, "copilot-studio", "Copilot Studio"),
+        "oai": (263, 46, "azure-openai", "Azure OpenAI"),
+        "aif": (486, 46, "ai-foundry", "AI Foundry"),
+        "d365":(40, 186, "dynamics-365", "Dynamics 365"),
+        "dv":  (263, 186, "dataverse", "Dataverse"),
+        "pa":  (486, 186, "power-automate", "Power Automate"),
+        "sb":  (152, 326, "service-bus", "Service Bus"),
+        "fn":  (375, 326, "azure-functions", "Azure Functions"),
+        "adf": (8, 466, "data-factory", "Data Factory"),
+        "lake":(178, 466, "storage", "Data Lake"),
+        "lh":  (348, 466, "gen", "Lakehouse"),
+        "pbi": (518, 466, "gen", "Power BI"),
     }
     def c(k, side):
         x, y = nodes[k][0], nodes[k][1]
         return {"t": (x+NW/2, y), "b": (x+NW/2, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
-    edges = [("cs","b","dv","t"),("oai","b","dv","t"),("d365","r","dv","l"),("pa","l","dv","r"),
-             ("dv","b","fn","t"),("fn","l","sb","r"),("dv","b","adf","t")]
-    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: Dynamics 365 and Dataverse at the centre, connected to Copilot Studio and Azure OpenAI for AI, Power Automate, Service Bus and Azure Functions for integration, and Data Factory for data.">']
-    bands = [(20,"AI & AGENTS",14,126),(178,"CRM CORE",14,126),(338,"INTEGRATION & DATA",14,126)]
-    for y,label,_,h in bands:
-        out.append(f'<rect x="2" y="{y}" width="{W-4}" height="{h}" rx="16" class="band"/>')
+    edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),
+             ("d365","r","dv","l"),("pa","l","dv","r"),
+             ("dv","b","sb","t"),("dv","b","fn","t"),
+             ("dv","b","adf","t"),("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus and Azure Functions; data engineering from Data Factory to a data lake, a lakehouse and Power BI.">']
+    bands = [(14,"AI & AGENTS"),(154,"CRM CORE"),(294,"INTEGRATION"),(434,"DATA ENGINEERING")]
+    for y,label in bands:
+        out.append(f'<rect x="2" y="{y}" width="{W-4}" height="124" rx="16" class="band"/>')
         out.append(f'<text x="18" y="{y+20}" class="band-t">{label}</text>')
     for a,sa,b,sb in edges:
         x1,y1 = c(a,sa); x2,y2 = c(b,sb)
@@ -129,9 +136,13 @@ def arch_diagram():
         out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
-        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="12"/>'
-                   f'<image href="assets/tools/{icon}.svg" x="{x+12}" y="{y+14}" width="36" height="36"/>'
-                   f'<text x="{x+56}" y="{y+38}">{label}</text></g>')
+        if icon == "gen":
+            ix, iy = x+12, y+13
+            ic = GEN.format(x=ix, y=iy, a=ix+8, b=iy+10, c=iy+16, d=iy+22)
+        else:
+            ic = f'<image href="assets/tools/{icon}.svg" x="{x+12}" y="{y+13}" width="32" height="32"/>'
+        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="12"/>{ic}'
+                   f'<text x="{x+52}" y="{y+35}">{label}</text></g>')
     out.append('</svg>')
     return "".join(out)
 
@@ -160,12 +171,12 @@ page("index.html", "Home",
      "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration and AI for CRM. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
 <div>
-<p class="eyebrow">Dynamics 365 &middot; Power Platform &middot; Azure &middot; AI</p>
-<h1>CRM, Data and AI solutions, built for real projects</h1>
-<p class="lead">DATRIS Labs helps teams design, build and fix Dynamics 365 solutions, connect them to Azure and their data, and take the first safe steps with AI. We also train the people who run them.</p>
+<p class="eyebrow">Dynamics 365 &middot; Data Engineering &middot; AI</p>
+<h1>CRM, Data Engineering and AI, built for real projects</h1>
+<p class="lead">DATRIS Labs builds Dynamics 365 solutions, connects them to Azure, turns CRM data into a governed lakehouse for analytics, and adds AI agents that are safe on your data. We also train the people who run them.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
-<div class="hero-visual">{arch_diagram()}<p class="hv-cap">How we connect Dynamics 365 to Azure, data and AI</p></div>
+<div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Tap a box to learn more.</p></div>
 </div></section>
 
 <section class="trust"><div class="wrap stats">
