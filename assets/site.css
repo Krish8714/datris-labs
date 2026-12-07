@@ -179,7 +179,6 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 }
 @media (max-width: 640px) {
   .footer-grid { grid-template-columns: 1fr; }
-  .nav-cta { display: none; }
 }
 .contact-form { max-width: 760px; display: grid; gap: 16px; }
 .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

@@ -11,7 +11,7 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Training"),
-       ("about.html", "About"), ("contact.html", "Contact")]
+       ("about.html", "About")]
 
 
 
@@ -69,7 +69,7 @@ def page(file, title, description, body):
 <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
 <nav class="nav">
 {nav}
-<a class="nav-cta" href="contact.html">Get in touch</a>
+<a class="nav-cta" href="contact.html"{' aria-current="page"' if file == "contact.html" else ""}>Get in touch</a>
 </nav>
 </div></header>
 <main>
