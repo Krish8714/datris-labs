@@ -298,6 +298,77 @@ page("services.html", "Services",
 {CTA}""")
 
 
+
+# ---------------- Milestone roadmaps ----------------
+def ms(num, title, when, modules, outcome, career):
+    mods = "".join('<li><b>' + m[0] + '</b><span>' + m[1] + '</span></li>' for m in modules)
+    return ('<div class="ms"><div class="ms-dot">' + num + '</div><div class="ms-body">'
+            '<div class="ms-head"><span class="ms-kicker">Milestone ' + num + '</span><span class="ms-when">' + when + '</span></div>'
+            '<h3>' + title + '</h3><ul class="ms-mods">' + mods + '</ul>'
+            '<div class="ms-out"><div class="ms-outcome"><span>You can now</span>' + outcome + '</div>'
+            '<div class="ms-career"><span>Career step unlocked</span>' + career + '</div></div></div></div>')
+
+RM_101 = "".join([
+ ms("1","Dataverse foundations","Weeks 1–3 · Sessions 1–6",[
+   ("Module 1 · Dataverse and the data model","Tables, columns, relationships, choices, the sample lending project"),
+   ("Module 2 · Security","Business units, teams, security roles, field security"),
+   ("Module 3 · Model-driven apps","Forms, views, FetchXML, business rules, business process flows")],
+   "Design, build and secure a model-driven app from a business requirement.",
+   "LinkedIn profile makeover: headline, About, skills and your first project post."),
+ ms("2","Developer core","Weeks 4–7 · Sessions 7–13",[
+   ("Module 4 · Client-side development","JavaScript and TypeScript on forms, ribbons, debugging, an intro to PCF"),
+   ("Module 5 · C# plugins","Pipeline, stages, Target and images, loops and depth"),
+   ("Module 6 · Custom APIs and quality","Custom APIs, error handling, tracing, unit tests")],
+   "Write plugins and form scripts that hold up in production.",
+   "Resume rebuilt around the lending project; start applying to Dynamics 365 developer roles."),
+ ms("3","Power Platform, integration and AI","Weeks 8–9 · Sessions 14–17",[
+   ("Module 7 · Power Platform","Power Automate cloud flows, canvas apps, Power Pages basics"),
+   ("Module 8 · AI","Copilot Studio: your first agent on Dataverse data"),
+   ("Module 9 · Integration and ALM","Dataverse Web API, Azure Functions and Service Bus basics, solutions and Azure DevOps pipelines")],
+   "Connect Dynamics 365 to Azure and ship changes the ALM way.",
+   "Interview practice with the question bank from our Interview Prep series, topic by topic."),
+ ms("4","Capstone and job readiness","Week 10 · Sessions 18–20",[
+   ("Module 10 · Capstone","Build and present the lending solution end to end"),
+   ("Module 11 · Your project story","Explain the design, trade-offs and production issues like a working developer"),
+   ("Module 12 · Mock interviews","A technical round and a project round, with written feedback")],
+   "Present a complete Dynamics 365 solution and defend your choices.",
+   "Interview-ready: mock interviews done, certificate issued, LinkedIn recommendation from your trainer."),
+])
+RM_301 = "".join([
+ ms("1","Dataverse extensibility in depth","Sessions 1–3",[
+   ("Module 1 · Web API at scale","Batching, throttling, change tracking"),
+   ("Module 2 · Plugins and Custom APIs for scale","Design for volume, idempotency, security context"),
+   ("Module 3 · Where logic belongs","Configuration, flows, plugins or Azure: the architect's decision")],
+   "Make and justify platform-level design decisions.",
+   "LinkedIn repositioning: from developer to architect, with a headline and About that show it."),
+ ms("2","Azure integration","Sessions 4–7",[
+   ("Module 4 · Event-driven Dataverse","Webhooks vs Service Bus, message design"),
+   ("Module 5 · Azure Functions and Durable Functions","Heavy and long-running workloads"),
+   ("Module 6 · Reliability and security","Retries, dead-letter queues, managed identity, Key Vault")],
+   "Design integrations that don't lose data and have no secrets in code.",
+   "Architecture portfolio: two integration diagrams you can walk through in interviews."),
+ ms("3","Data, delivery and AI","Sessions 8–12",[
+   ("Module 7 · Data migration","Azure Data Factory, load order, reconciliation"),
+   ("Module 8 · ALM and operations","Azure DevOps pipelines, Application Insights monitoring"),
+   ("Module 9 · AI agents on Dataverse","Identity, approvals and safe actions through Custom APIs")],
+   "Own delivery end to end, including AI, safely.",
+   "Resume rewritten for Solution Architect roles, with measurable project impact."),
+ ms("4","Architect coaching","Sessions 13–16",[
+   ("Module 10 · Solution design walkthroughs","Requirements to architecture, out loud"),
+   ("Module 11 · Your architect story","The projects, decisions and trade-offs that prove you're ready"),
+   ("Module 12 · Mock architect interview","A full design scenario with feedback")],
+   "Lead a solution design discussion with confidence.",
+   "Interview-ready for architect roles: mock interview done, certificate issued, trainer recommendation."),
+])
+def roadmaps():
+    return ('<div class="rm-tabs" role="tablist"><button type="button" class="on" data-rm="rm101">DL-101 · CE Developer</button>'
+            '<button type="button" data-rm="rm301">DL-301 · Advanced Integration</button></div>'
+            '<div class="rm" id="rm101">' + RM_101 + '<div class="rm-end">Interview-ready</div></div>'
+            '<div class="rm" id="rm301" hidden>' + RM_301 + '<div class="rm-end">Architect-ready</div></div>'
+            '<script>document.querySelectorAll(".rm-tabs button").forEach(function(b){b.addEventListener("click",function(){'
+            'document.querySelectorAll(".rm-tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
+            'document.querySelectorAll(".rm").forEach(function(r){r.hidden=(r.id!==b.dataset.rm)});});});</script>')
+
 # ---------------- Training ----------------
 TOOLS = [
  ("crm","Dataverse"),("crm","Model-driven apps"),("ops","Power Automate"),("crm","Canvas apps"),
@@ -355,13 +426,13 @@ page("training.html", "Training",
 <p>For developers with 0 to 4 years</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
-<p class="note">Next batch planned for March 2027.</p>
+<p class="note">4 milestones · 12 modules · 20 live sessions · Next batch planned for March 2027. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
 <div class="card accent"><p class="prog-code">DL-301</p><h3>Dynamics 365 Advanced Integration Program</h3>
 <p>For senior consultants moving to Solution Architect roles</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>Coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
-<p class="note">A technical-only option (no coaching) is also available.</p>
+<p class="note">4 milestones · 12 modules · 16 sessions. A technical-only option (no coaching) is also available. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the program</a></p></div>
 </div>
 </div></section>
@@ -373,14 +444,11 @@ page("training.html", "Training",
 {logo_marquee()}
 </div></section>
 
-<section class="block soft"><div class="wrap">
-<p class="eyebrow">Syllabus</p>
-<h2>DL-101 · Dynamics 365 CE Developer Program: syllabus</h2>
-<p class="section-intro">Six phases, 20 live sessions of 60 minutes. Tap a phase to see what it covers.</p>
-<div class="phases">{CRM_PHASES}</div>
-<h2 style="margin-top:48px">DL-301 · Dynamics 365 Advanced Integration Program: syllabus</h2>
-<p class="section-intro">Four phases, built around the integration work senior consultants are asked about.</p>
-<div class="phases">{ARCH_PHASES}</div>
+<section class="block soft" id="roadmap"><div class="wrap">
+<p class="eyebrow">Roadmap</p>
+<h2>Modules, milestones and your career, step by step</h2>
+<p class="section-intro">Each program is split into milestones. Finish a milestone and you can do something new at work, and a career step opens up: LinkedIn, resume, interview practice, and finally mock interviews.</p>
+{roadmaps()}
 </div></section>
 
 <section class="block"><div class="wrap">
