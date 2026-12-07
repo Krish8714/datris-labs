@@ -342,3 +342,5 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 .arch .node rect.gi { fill: #1d4f7a; stroke: none; }
 .arch .node.active rect.gi { fill: #e08a2c; }
+
+.arch .edge-t { font: 600 12px Inter, system-ui, sans-serif; fill: #5b7088; }

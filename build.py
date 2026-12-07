@@ -107,8 +107,8 @@ def arch_diagram():
         "d365":(40, 186, "dynamics-365", "Dynamics 365"),
         "dv":  (263, 186, "dataverse", "Dataverse"),
         "pa":  (486, 186, "power-automate", "Power Automate"),
-        "sb":  (152, 326, "service-bus", "Service Bus"),
-        "fn":  (375, 326, "azure-functions", "Azure Functions"),
+        "sb":  (30, 326, "service-bus", "Service Bus"),
+        "fn":  (212, 326, "azure-functions", "Azure Functions"),
         "adf": (8, 466, "data-factory", "Data Factory"),
         "lake":(178, 466, "storage", "Data Lake"),
         "lh":  (348, 466, "gen", "Lakehouse"),
@@ -116,12 +116,17 @@ def arch_diagram():
     }
     def c(k, side):
         x, y = nodes[k][0], nodes[k][1]
-        return {"t": (x+NW/2, y), "b": (x+NW/2, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
+        off = 0
+        if side[-1] in "-+":
+            off = -50 if side[-1] == "-" else 50
+            side = side[:-1]
+        return {"t": (x+NW/2+off, y), "b": (x+NW/2+off, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
     edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),
              ("d365","r","dv","l"),("pa","l","dv","r"),
-             ("dv","b","sb","t"),("dv","b","fn","t"),
-             ("dv","b","adf","t"),("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
-    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus and Azure Functions; data engineering from Data Factory to a data lake, a lakehouse and Power BI.">']
+             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),
+             ("dv","b+","lh","t"),("dv","b+","pbi","t"),
+             ("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus and Azure Functions; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
     bands = [(14,"AI & AGENTS"),(154,"CRM CORE"),(294,"INTEGRATION"),(434,"DATA ENGINEERING")]
     for y,label in bands:
         out.append(f'<rect x="2" y="{y}" width="{W-4}" height="124" rx="16" class="band"/>')
@@ -134,6 +139,7 @@ def arch_diagram():
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
         out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
+    out.append('<text x="412" y="392" class="edge-t">Fabric Link</text><text x="560" y="392" class="edge-t">Direct</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
         if icon == "gen":
