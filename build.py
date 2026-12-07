@@ -254,11 +254,11 @@ ARCH_PHASES = "".join([
 ])
 
 page("training.html", "Training",
-     "Live, hands-on Dynamics 365 training: a job-ready CRM program for 0 to 4 years and an architect integration track. Free guidance call.",
-     f"""<div class="announce"><div class="wrap">Next Job-ready CRM batch: <b>March 2027</b> &middot; Weekends, IST &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
+     "Live, hands-on Dynamics 365 training: the Dynamics 365 CE Developer Program (0 to 4 years) and the Dynamics 365 Integration Architect Program. Free guidance call.",
+     f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
 <p class="eyebrow">Training programs</p>
-<h1>Become job-ready in Dynamics 365, the way real projects work</h1>
+<h1>Dynamics 365 training, the way real projects work</h1>
 <p class="lead">Live, small-group and 1:1 programs built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
 </div></section>
@@ -276,18 +276,18 @@ page("training.html", "Training",
 <p class="eyebrow">Programs</p>
 <h2>Choose your program</h2>
 <div class="grid two">
-<div class="card accent"><h3>Job-ready CRM program</h3>
+<div class="card accent"><p class="prog-code">DL-101</p><h3>Dynamics 365 CE Developer Program</h3>
 <p>Small group &middot; for developers with 0 to 4 years</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
 <p class="note">Next batch planned for March 2027.</p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
-<div class="card accent"><h3>Architect integration track</h3>
+<div class="card accent"><p class="prog-code">DL-301</p><h3>Dynamics 365 Integration Architect Program</h3>
 <p>1:1 &middot; for senior consultants moving to Solution Architect roles</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse Web API, plugins and Custom APIs</li><li>Azure Functions, Durable Functions, Service Bus</li><li>Security with managed identity and Key Vault</li><li>Data migration with ADF, ALM with Azure DevOps, monitoring</li><li>Coaching sessions: solution design, project story, resume, mock architect interview</li></ul>
 <p class="note">A technical-only option (no coaching) is also available.</p>
-<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the track</a></p></div>
+<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the program</a></p></div>
 </div>
 </div></section>
 
@@ -299,11 +299,11 @@ page("training.html", "Training",
 </div></section>
 
 <section class="block soft"><div class="wrap">
-<p class="eyebrow">Curriculum</p>
-<h2>Job-ready CRM program: session by session</h2>
+<p class="eyebrow">Syllabus</p>
+<h2>DL-101 · Dynamics 365 CE Developer Program: syllabus</h2>
 <p class="section-intro">Six phases, 20 live sessions of 60 minutes. Tap a phase to see what it covers.</p>
 <div class="phases">{CRM_PHASES}</div>
-<h2 style="margin-top:48px">Architect integration track</h2>
+<h2 style="margin-top:48px">DL-301 · Dynamics 365 Integration Architect Program: syllabus</h2>
 <p class="section-intro">Four phases, built around the integration work senior consultants are asked about.</p>
 <div class="phases">{ARCH_PHASES}</div>
 </div></section>
@@ -343,7 +343,7 @@ page("training.html", "Training",
 <p class="eyebrow">FAQs</p>
 <h2>Questions people ask</h2>
 <div class="faq">
-<details><summary>Do I need prior Dynamics 365 experience?</summary><p>No for the Job-ready program; basic programming (C# or JavaScript) helps. The Architect track expects real project experience.</p></details>
+<details><summary>Do I need prior Dynamics 365 experience?</summary><p>No for the CE Developer Program; basic programming (C# or JavaScript) helps. The Integration Architect Program expects real project experience.</p></details>
 <details><summary>When are the sessions?</summary><p>Live online on weekends, in India time (IST). Exact times are agreed with each batch or 1:1 learner.</p></details>
 <details><summary>What do I need to practise?</summary><p>A laptop and a work or school account for a free Power Apps Developer environment. We help you set it up in the first session. Azure topics use the Azure free tier where possible.</p></details>
 <details><summary>What is the fee, and can I pay in parts?</summary><p>The fee depends on the program and format; ask for a quote. Payment can be split: 50% to confirm your seat, 50% midway.</p></details>

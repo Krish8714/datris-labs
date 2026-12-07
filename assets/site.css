@@ -220,3 +220,4 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
   .split { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) { .ph-w { display: none; } }
+.prog-code { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--orange); margin: 0 0 6px !important; }
