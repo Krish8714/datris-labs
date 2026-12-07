@@ -107,3 +107,35 @@ section.block.soft { background: var(--bg-soft); border-top: 1px solid var(--lin
   section.block { padding: 48px 0; }
   .cta { padding: 28px; }
 }
+
+/* technology grid */
+.tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tech-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.tech-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(19,56,85,.10); border-color: #c7d6e5; }
+.tech-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy), #2d6aa0); margin-bottom: 16px; }
+.tech-icon svg { width: 26px; height: 26px; }
+.tech-card:last-child .tech-icon { background: linear-gradient(135deg, var(--orange), #f0a85a); }
+.tech-card h3 { font-size: 19px; margin-bottom: 4px; }
+.tech-card p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
+ul.ticks { list-style: none; padding: 0; margin: 0; }
+ul.ticks li { position: relative; padding-left: 26px; margin-bottom: 7px; font-size: 15px; color: var(--ink); }
+ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 12px; height: 7px; border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg); }
+ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.stats div { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 24px; }
+.stats b { display: block; font-size: 44px; line-height: 1; color: var(--navy-deep); margin-bottom: 8px; }
+.stats span { color: var(--ink-soft); font-size: 15px; }
+
+@media (max-width: 860px) {
+  .tech-grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .tech-grid { grid-template-columns: 1fr; }
+}
+.focus { display: flex; gap: 20px; align-items: flex-start; margin-top: 24px; background: #fff7ee; border: 1px solid #f3d2ad; border-radius: var(--radius); padding: 24px; }
+.focus .tech-icon { flex: none; margin: 0; }
+.focus h3 { margin: 0 0 6px; }
+.focus p { margin: 0; color: var(--ink-soft); }

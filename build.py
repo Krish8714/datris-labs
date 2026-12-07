@@ -11,6 +11,33 @@ NAV = [("index.html", "Home"), ("services.html", "Services"), ("training.html", 
        ("about.html", "About"), ("contact.html", "Contact")]
 
 
+
+ICON = {
+ "crm": '<path d="M4 6h16v12H4z"/><path d="M4 10h16M9 10v8"/>',
+ "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+ "cloud": '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/>',
+ "data": '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ "ops": '<path d="M5 7h9M5 12h14M5 17h9"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+ "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
+}
+TECH = [
+ ("crm","Dynamics 365 and Power Platform","The core of every engagement.",["Dynamics 365 Customer Engagement","Dataverse data model and security","Model-driven apps and business process flows","Power Automate","Power Pages"]),
+ ("code","Code and extensions","Business logic that holds up in production.",["C# plugins","Custom APIs","JavaScript and TypeScript on forms","Testing and performance tuning"]),
+ ("cloud","Azure integration","Connecting Dataverse to other systems reliably.",["Azure Functions and Durable Functions","Service Bus and webhooks","Logic Apps","Managed identity and Key Vault"]),
+ ("data","Data and migration","Getting legacy data in, and keeping it right.",["SSIS with KingswaySoft","Azure Data Factory","SQL Server","High-volume parallel loads and reconciliation"]),
+ ("ops","ALM and delivery","Moving changes safely from dev to production.",["Solutions and environment strategy","Azure DevOps pipelines","Deploying packages across environments","Release checklists"]),
+ ("ai","AI for CRM","Bringing AI into Dynamics 365 safely: grounded, secured and measured.",["Copilot Studio agents on Dataverse","Azure OpenAI and Azure AI Foundry","RAG over CRM data and documents","Agents that act through Custom APIs, with human approval","Power BI on Dataverse data"]),
+]
+def tech_grid():
+    cards=[]
+    for icon,title,line,items in TECH:
+        lis="".join(f"<li>{i}</li>" for i in items)
+        cards.append(f'''<div class="tech-card"><div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[icon]}</svg></div>
+<h3>{title}</h3><p>{line}</p><ul class="ticks">{lis}</ul></div>''')
+    return '<div class="tech-grid">'+"".join(cards)+"</div>"
+TECH_GRID = tech_grid()
+
+
 def page(file, title, description, body):
     nav = "\n".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{label}</a>' for href, label in NAV
@@ -86,13 +113,8 @@ page("index.html", "Home",
 
 <section class="block soft"><div class="wrap">
 <h2>Technology we work with</h2>
-<p class="section-intro">Deep on Dynamics 365 and Power Platform, connected to Azure and the data world.</p>
-<ul class="tags">
-<li>Dynamics 365 CE</li><li>Dataverse</li><li>Model-driven apps</li><li>Power Automate</li><li>Power Pages</li>
-<li>C# plugins</li><li>Custom APIs</li><li>JavaScript / TypeScript</li><li>Azure Functions</li><li>Service Bus</li>
-<li>Logic Apps</li><li>Azure Data Factory</li><li>SSIS and KingswaySoft</li><li>SQL Server</li><li>Azure DevOps ALM</li>
-<li>Copilot Studio</li><li>Power BI</li>
-</ul>
+<p class="section-intro">Deep on Dynamics 365 and Power Platform, connected to Azure and the data world. Each group below is work done on real projects, not a list of buzzwords.</p>
+{TECH_GRID}
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -145,6 +167,10 @@ page("services.html", "Services",
 <p>A second pair of eyes on an existing implementation.</p>
 <ul><li>Architecture and design review</li><li>Plugin, flow and security checks</li><li>A written list of risks and fixes, in priority order</li></ul></div>
 
+<div class="card accent"><h3>Copilot and AI agents for CRM</h3>
+<p>Practical AI on top of Dynamics 365, starting small and safe.</p>
+<ul><li>Copilot Studio agents grounded on your Dataverse data</li><li>Azure OpenAI with retrieval over CRM records and documents</li><li>Agents that act through Custom APIs, with approval steps</li><li>Pilots and proofs of concept with clear success measures</li></ul></div>
+
 <div class="card"><h3>ALM and deployment</h3>
 <p>Getting changes from development to production safely.</p>
 <ul><li>Solutions, environments and pipelines in Azure DevOps</li><li>Deployment of solutions and migration packages</li><li>Release checklists</li></ul></div>
@@ -195,24 +221,65 @@ page("training.html", "Training",
 
 # ---------------- About ----------------
 page("about.html", "About",
-     "DATRIS Labs is led by Karthik Ithakota, a Microsoft-certified Power Platform Solution Architect with 7 years in Dynamics 365.",
+     "DATRIS Labs is led by Karthik Ithakota, a Microsoft-certified Power Platform Solution Architect with 7 years on Dynamics 365 projects.",
      f"""<section class="page-head"><div class="wrap">
 <p class="eyebrow">About</p>
 <h1>Built by a practitioner, not a training factory</h1>
+<p class="lead">DATRIS Labs is led by Karthik Ithakota, a Dynamics 365 and Power Platform Solution Architect in Hyderabad, India. Teams bring him in to design, review and rescue Dynamics 365 work; learners come to build real skills.</p>
 </div></section>
 
-<section class="block"><div class="wrap prose">
-<p>DATRIS Labs is led by <b>Karthik Ithakota</b>, a Dynamics 365 and Power Platform architect based in Hyderabad, India. He has 8.5 years in IT, 7 of them on Dynamics 365 Customer Engagement and Power Platform projects.</p>
-<p>His work covers the full path of a CRM project: data model and security, C# plugins and client scripts, integrations with Azure, and large data migrations with SSIS and Azure Data Factory, including parallel loads for high volumes and deployments across environments.</p>
-<h2 style="margin-top:32px">Certifications</h2>
-<ul>
-<li>Microsoft Certified: Power Platform Solution Architect Expert (PL-600)</li>
-<li>Microsoft Certified: Power Platform Developer Associate (PL-400)</li>
-</ul>
-<h2 style="margin-top:32px">Why "DATRIS"</h2>
-<p>DATRIS started as a learning project: one realistic system that connects Dynamics 365 to Azure, a data platform and AI. The same project now runs through the training programs, so learners build something end to end instead of collecting disconnected demos.</p>
-<h2 style="margin-top:32px">Writing</h2>
-<p>Karthik publishes long-form series from real projects on <a href="{BLOG}">his blog</a> and on <a href="{LINKEDIN}">LinkedIn</a>.</p>
+<section class="block"><div class="wrap">
+<div class="stats">
+<div><b>8.5</b><span>years in IT</span></div>
+<div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
+<div><b>2</b><span>Microsoft certifications: PL-600 and PL-400</span></div>
+<div><b>6</b><span>long-form series published from real projects</span></div>
+</div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<h2>What I have done on projects</h2>
+<p class="section-intro">Client names stay confidential. This is the kind of work I have delivered on enterprise Dynamics 365 programs.</p>
+<div class="grid two">
+<div class="card"><h3>Solution design</h3><p>Data models, security roles and business units, and the call on what belongs in configuration, Power Automate or code.</p></div>
+<div class="card"><h3>Plugins and Custom APIs</h3><p>C# plugins and Custom APIs written for production: correct stages and images, no infinite loops, proper error handling and tracing.</p></div>
+<div class="card"><h3>Azure integrations</h3><p>Dataverse connected to other systems through webhooks, Service Bus and Azure Functions, with retries and dead-letter handling.</p></div>
+<div class="card"><h3>Large data migrations</h3><p>SSIS packages running in parallel for very high volumes, C# inside SSIS for complex transformations, and packages deployed from one environment to the next.</p></div>
+<div class="card"><h3>Client-side development</h3><p>JavaScript and TypeScript for forms, ribbons and validation, built to be debuggable and maintainable.</p></div>
+<div class="card"><h3>ALM and go-live</h3><p>Solution layering, deployments across environments, and the checklists that make a go-live weekend calm.</p></div>
+</div>
+<div class="focus"><div class="tech-icon" style="background:linear-gradient(135deg,#e08a2c,#f0a85a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON["ai"]}</svg></div>
+<div><h3>Current focus: AI for CRM</h3><p>Copilot Studio agents grounded on Dataverse, Azure OpenAI with retrieval over CRM data, and agents that act through Custom APIs with human approval. If you want to try AI on your Dynamics 365 data, a small, safe pilot is the best place to start.</p></div></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<h2>How a project engagement works</h2>
+<p class="section-intro">Small, clear steps, so you always know what you are paying for.</p>
+<ol class="steps">
+<li><b>Free 30-minute call</b>You describe the problem in general terms. No client documents needed.</li>
+<li><b>Written scope and estimate</b>What I will do, what I need from you, timeline and fee, in one page.</li>
+<li><b>Delivery with weekly check-ins</b>Working sessions, reviews or build work, with progress you can see.</li>
+<li><b>Handover</b>Notes, diagrams and a walkthrough, so your team owns the result.</li>
+</ol>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<div class="grid two">
+<div class="card"><h3>Ways to work together</h3>
+<ul><li>Architecture or solution review (fixed scope)</li><li>Hands-on build support for plugins, integrations or migrations</li><li>Part-time remote support alongside your team</li><li>Coaching for your in-house developers</li><li>AI pilot: a Copilot or agent on your Dataverse data</li></ul></div>
+<div class="card"><h3>Practical details</h3>
+<ul><li>Remote, based in Hyderabad (IST, UTC+5:30)</li><li>Overlap with Singapore, Gulf, UK and Europe working hours</li><li>Evening and weekend availability for part-time work</li><li>Confidentiality respected; NDA on request</li></ul></div>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="grid two">
+<div><h2>Certifications</h2>
+<ul class="ticks big"><li>Microsoft Certified: Power Platform Solution Architect Expert (PL-600)</li><li>Microsoft Certified: Power Platform Developer Associate (PL-400)</li></ul></div>
+<div><h2>Why "DATRIS"</h2>
+<p class="section-intro" style="margin:0">DATRIS started as a learning project: one realistic system that connects Dynamics 365 to Azure, a data platform and AI. The same project runs through the training programs, so learners build something end to end instead of collecting demos.</p></div>
+</div>
+<p class="btn-row" style="margin-top:32px"><a class="btn" href="contact.html">Discuss a project</a> <a class="btn ghost" href="{BLOG}">Read the series</a> <a class="btn ghost" href="{LINKEDIN}">LinkedIn profile</a></p>
 </div></section>
 
 {CTA}""")
