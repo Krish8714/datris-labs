@@ -21,15 +21,21 @@ ICON = {
  "cloud": '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/>',
  "data": '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
  "ops": '<path d="M5 7h9M5 12h14M5 17h9"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+ "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ "pulse": '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+ "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
  "ai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
 }
 TECH = [
  ("crm","Dynamics 365 and Power Platform","The core of every engagement.",["Dynamics 365 Customer Engagement","Dataverse data model and security","Model-driven apps and business process flows","Power Automate","Power Pages"]),
  ("code","Code and extensions","Business logic that holds up in production.",["C# plugins","Custom APIs","JavaScript and TypeScript on forms","Testing and performance tuning"]),
  ("cloud","Azure integration","Connecting Dataverse to other systems reliably.",["Azure Functions and Durable Functions","Service Bus and webhooks","Logic Apps","Managed identity and Key Vault"]),
- ("data","Data and migration","Getting legacy data in, and keeping it right.",["SSIS with KingswaySoft","Azure Data Factory","SQL Server","High-volume parallel loads and reconciliation"]),
+ ("data","Data migration","Getting legacy data in, and keeping it right.",["SSIS with KingswaySoft","Azure Data Factory","SQL Server","High-volume parallel loads and reconciliation"]),
+ ("layers","Data engineering","From raw sources to trusted, analytics-ready data.",["Microsoft Fabric and OneLake","Azure Databricks and Delta Lake","PySpark and Spark SQL","Medallion architecture (bronze, silver, gold)","Azure Data Factory and Fabric pipelines","Dataverse to Fabric Link"]),
+ ("chart","Analytics and reporting","Numbers the business trusts, in one place.",["Power BI semantic models and DAX","Dashboards on Dataverse and the lakehouse","Row-level security","Paginated and operational reports"]),
+ ("ai","AI and agents","AI on your data: grounded, secured and measured.",["Copilot Studio agents on Dataverse","Azure OpenAI and Azure AI Foundry","RAG with Azure AI Search","Agents that act through APIs, with human approval","Evaluation, guardrails and content safety"]),
  ("ops","ALM and delivery","Moving changes safely from dev to production.",["Solutions and environment strategy","Azure DevOps pipelines","Deploying packages across environments","Release checklists"]),
- ("ai","AI for CRM","Bringing AI into Dynamics 365 safely: grounded, secured and measured.",["Copilot Studio agents on Dataverse","Azure OpenAI and Azure AI Foundry","RAG over CRM data and documents","Agents that act through Custom APIs, with human approval","Power BI on Dataverse data"]),
+ ("pulse","Monitoring and operations","Seeing problems before users report them.",["Application Insights and Azure Monitor","Log Analytics and KQL","Alerts on failures and dead-letter queues","Run books and support handover"]),
 ]
 def tech_grid():
     cards=[]
@@ -336,7 +342,7 @@ page("services.html", "Services",
 <li><b>Hand over</b>Documentation, knowledge transfer and optional support.</li>
 </ol>
 <h2 style="margin-top:56px">Technology we work with</h2>
-<p class="section-intro">Each group below is work done on real projects, not a list of buzzwords.</p>
+<p class="section-intro">The platforms and tools behind each service above, from CRM to data to AI.</p>
 {TECH_GRID}
 <p class="note" style="margin-top:24px">Engagements are remote. Share projects in general terms first; no client documents or code until we agree how to work together.</p>
 </div></section>
