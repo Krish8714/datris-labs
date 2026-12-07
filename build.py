@@ -10,7 +10,7 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("training.html", "Training"),
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Training"),
        ("about.html", "About"), ("contact.html", "Contact")]
 
 
@@ -79,7 +79,7 @@ def page(file, title, description, body):
 <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
 <p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots from Hyderabad, India.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
-<div><h4>Company</h4><a href="about.html">About</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
 </div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
 </body>
@@ -571,5 +571,97 @@ page("privacy.html", "Privacy policy", "How DATRIS Labs handles information from
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top of this page will change too.</p>
 </div></section>""")
+
+# ---------------- Use cases ----------------
+B = BLOG + "posts/"
+ICON_NAME = {"dataverse":"Dataverse","service-bus":"Service Bus","azure-functions":"Azure Functions","data-factory":"Data Factory",
+  "key-vault":"Key Vault","managed-identity":"Managed Identity","copilot-studio":"Copilot Studio","azure-openai":"Azure OpenAI",
+  "app-insights":"App Insights","dynamics-365":"Dynamics 365","power-automate":"Power Automate","logic-apps":"Logic Apps","storage":"Storage","azure-devops":"Azure DevOps"}
+GEN_SVG = '<span class="logo-gen sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16"/></svg></span>'
+def chain(steps):
+    parts = []
+    for i, st in enumerate(steps):
+        if st.startswith("txt:"):
+            parts.append('<div class="ch-node txt">' + GEN_SVG + '<span>' + st[4:] + '</span></div>')
+        else:
+            parts.append('<div class="ch-node"><img src="assets/tools/' + st + '.svg" alt="" width="26" height="26"><span>' + ICON_NAME[st] + '</span></div>')
+        if i < len(steps) - 1:
+            parts.append('<span class="ch-arrow" aria-hidden="true">&rarr;</span>')
+    return '<div class="chain">' + "".join(parts) + '</div>'
+USE_CASES = [
+ ("integration","Integration","Real-time sync to an ERP, without losing a message",
+  "When a loan is approved in Dynamics 365, the core banking system must know within seconds, even if it is down for maintenance.",
+  "Dataverse posts the event to Service Bus; an Azure Function delivers it, retries on failure, and parks bad messages in a dead-letter queue for review.",
+  ["dataverse","service-bus","azure-functions","txt:ERP / core system"],
+  [("Webhooks vs Service Bus", B+"azure-functions-dynamics-365/04-webhooks-vs-service-bus/"),("Retries and dead-letter queues", B+"azure-functions-dynamics-365/05-retries-dead-letter-queues/")]),
+ ("integration","Integration","Processing heavy workloads without timeouts",
+  "Checking hundreds of documents for a loan takes minutes, far beyond what a plugin can run.",
+  "The plugin only queues the work; Durable Functions fan out the checks, wait for results and write the outcome back to Dataverse.",
+  ["dataverse","service-bus","azure-functions","dataverse"],
+  [("Durable Functions for heavy workloads", B+"azure-functions-dynamics-365/03-durable-functions/")]),
+ ("integration","Integration","High-volume integrations that survive throttling",
+  "A nightly feed pushes hundreds of thousands of changes and Dataverse starts returning service protection errors.",
+  "Batch the calls, respect the retry-after headers, run in controlled parallel and make every write safe to repeat.",
+  ["txt:Source system","azure-functions","dataverse"],
+  [("Surviving high-volume integrations", B+"azure-functions-dynamics-365/02-high-volume-integrations/")]),
+ ("security","Security","Integrations with no secrets in code",
+  "Connection strings and client secrets sit in config files, and nobody knows when they expire.",
+  "Azure Functions use a managed identity to reach Dataverse and Service Bus; any remaining secrets live in Key Vault.",
+  ["managed-identity","azure-functions","key-vault","dataverse"],
+  [("Managed identity, Key Vault and no secrets", B+"azure-functions-dynamics-365/06-securing-the-integration/")]),
+ ("logic","Business logic","Rules that can never be bypassed",
+  "A loan must not be approved above the branch limit, whether the change comes from a form, an import, a flow or an API.",
+  "A synchronous plugin validates the rule in the right stage, using the Target and images correctly, so every path is covered.",
+  ["txt:Form / import / API","dataverse","txt:Plugin check"],
+  [("Choosing the plugin stage", B+"dataverse-plugins/02-choosing-the-stage/"),("Target, images and shared variables", B+"dataverse-plugins/03-reading-data-right/")]),
+ ("logic","Business logic","One business operation for apps, flows and agents",
+  "The same \"approve loan\" logic is copied into JavaScript, a flow and an integration, and the copies drift apart.",
+  "A Custom API wraps the operation once, with its own security, and every app, flow, integration and AI agent calls it.",
+  ["txt:Apps · flows · agents","dataverse","txt:Custom API"],
+  [("Custom APIs, and when a plugin is wrong", B+"dataverse-plugins/11-custom-apis/")]),
+ ("data","Data","Migrating a legacy CRM into Dataverse",
+  "Years of customers, loans and history sit in an old system, and go-live depends on moving them correctly.",
+  "Stage in SQL, clean and map, load in the right order with SSIS and KingswaySoft or Data Factory, then reconcile every record.",
+  ["txt:Legacy CRM","txt:SQL staging","data-factory","dataverse"],
+  [("\"Just migrate everything\"", B+"crm-data-migration/01-just-migrate-everything/"),("SQL for CRM people", B+"crm-data-migration/01a-toolkit-sql-for-crm-people/")]),
+ ("ai","AI","An AI agent that is safe on CRM data",
+  "The business wants an agent that can read customer data and update loans, without it doing something nobody approved.",
+  "The agent acts only through Custom APIs with its own identity and limited rights; risky actions wait for human approval, and every call is logged.",
+  ["copilot-studio","txt:Custom API","dataverse","txt:Human approval"],
+  [("Your agent passed the demo", B+"ai-agents-dataverse/00-your-agent-passed-the-demo/"),("Plugins in the age of AI agents", B+"dataverse-plugins/12-plugins-and-ai-agents/")]),
+ ("ops","Operations","Finding production errors in minutes, not days",
+  "Users report \"it fails sometimes\" and the plugin trace log has already rolled over.",
+  "Plugins and functions write structured telemetry to Application Insights, with alerts and a correlation ID across systems.",
+  ["dataverse","azure-functions","app-insights"],
+  [("Observability for plugins", B+"dataverse-plugins/08-observability/")]),
+ ("logic","Business logic","A secure data model for a lending business",
+  "Branch staff should see only their branch's loans, managers their region, and auditors everything but read-only.",
+  "Business units, teams and security roles designed from the org chart, tested with real user scenarios before go-live.",
+  ["dynamics-365","dataverse"],
+  [("Security, explained with real scenarios", B+"dynamics-365-real-world/02-security/"),("Where should logic live?", B+"dynamics-365-real-world/03b-plugins-and-power-automate/")]),
+]
+FILTERS = [("all","All"),("integration","Integration"),("logic","Business logic"),("data","Data"),("security","Security"),("ai","AI"),("ops","Operations")]
+def uc_cards():
+    out = []
+    for cat, label, title, problem, solution, steps, links in USE_CASES:
+        lk = "".join('<a href="' + u + '">' + t + ' &rarr;</a>' for t, u in links)
+        out.append('<article class="uc card" data-cat="' + cat + '"><span class="case-tag">' + label + '</span><h3>' + title + '</h3>'
+                   '<p><b>The situation:</b> ' + problem + '</p><p><b>The pattern:</b> ' + solution + '</p>' + chain(steps)
+                   + '<div class="uc-links"><span>Read the full guide:</span>' + lk + '</div></article>')
+    return "".join(out)
+def uc_filters():
+    return "".join('<button type="button" data-f="' + k + '"' + (' class="on"' if k == "all" else '') + '>' + v + '</button>' for k, v in FILTERS)
+UC_JS = """<script>
+document.querySelectorAll('.uc-filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.uc-filters button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+ var f=b.getAttribute('data-f'); document.querySelectorAll('.uc').forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none'});
+})});
+</script>"""
+page("use-cases.html", "Use cases",
+     "Real Dynamics 365 use cases and the patterns behind them: integration, business logic, data migration, security, AI agents and operations.",
+     '<section class="page-head"><div class="wrap"><p class="eyebrow">Use cases</p><h1>Real problems, proven patterns</h1>'
+     '<p class="lead">Situations every Dynamics 365 team meets, the pattern that solves each one, and a free in-depth guide from our series. Examples use a lending business.</p></div></section>'
+     '<section class="block"><div class="wrap"><div class="uc-filters">' + uc_filters() + '</div><div class="uc-grid">' + uc_cards() + '</div></div></section>'
+     + UC_JS + CTA)
 
 print("built", [p for p, _ in NAV])
