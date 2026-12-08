@@ -352,3 +352,17 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 
 .trust-lead { max-width: 1080px; margin: 16px auto 0; padding: 0 24px; color: var(--ink-soft); font-size: 15px; text-align: center; }
 .trust-lead a { font-weight: 600; }
+
+/* free tools */
+.tool-band { display: flex; gap: 24px; align-items: flex-start; background: var(--soft, #f4f7fa); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.tool-band img, .tool-head img { border-radius: 18px; flex: none; }
+.tool-band h2 { margin-top: 4px; }
+.tool-head { display: flex; gap: 28px; align-items: flex-start; }
+.tool-head h2 { margin-top: 0; }
+.tool-head .note { font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
+.tool-head code { font-size: 13px; background: #eef2f6; padding: 1px 5px; border-radius: 4px; }
+.tool-shot { margin: 32px 0 0; }
+.tool-shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(19,56,85,.12); }
+.tool-shot figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 10px; text-align: center; }
+.cta-box { text-align: center; }
+@media (max-width: 700px) { .tool-band, .tool-head { flex-direction: column; } }

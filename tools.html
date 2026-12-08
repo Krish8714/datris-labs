@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Free tools | DATRIS Labs</title>
+<meta name="description" content="Free tools for Dynamics 365 and Dataverse teams: Dataverse Health Check for XrmToolBox and the Integration Playground.">
+<meta property="og:title" content="Free tools | DATRIS Labs">
+<meta property="og:description" content="Free tools for Dynamics 365 and Dataverse teams: Dataverse Health Check for XrmToolBox and the Integration Playground.">
+<meta property="og:image" content="https://datris.tech/assets/og.png">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=dd80d88c">
+<script>window.goatcounter = { path: function(p) { return 'datris.tech' + p; } };</script>
+<script data-goatcounter="https://krish8714.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="use-cases.html">Use cases</a>
+<a href="training.html">Training</a>
+<a href="tools.html" aria-current="page">Free tools</a>
+<a href="about.html">About</a>
+<a class="nav-cta" href="contact.html">Get in touch</a>
+</nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+<p class="eyebrow">Free tools</p>
+<h1>Free tools for Dynamics 365 teams</h1>
+<p class="lead">Built from the problems we see on real projects, open source, and free to use.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="tool-head">
+<img src="assets/health-check-icon.png" alt="Dataverse Health Check icon" width="88" height="88">
+<div><h2>Dataverse Health Check</h2>
+<p class="lead">One click scores a Dataverse or Dynamics 365 environment out of 100 and tells you what to fix first. It only reads: nothing in your environment is changed.</p>
+<p class="btn-row"><a class="btn" href="https://github.com/Krish8714/dataverse-health-check/releases/latest">Download for XrmToolBox</a> <a class="btn ghost" href="https://github.com/Krish8714/dataverse-health-check/tree/main/xrmtoolbox#readme">Documentation and source</a></p>
+<p class="note">Submitted to the XrmToolBox Tool Library and awaiting review. Until it's listed, install it manually: copy <code>DataverseHealthCheck.dll</code> to <code>%AppData%\MscrmTools\XrmToolBox\Plugins</code>, unblock it, and restart XrmToolBox. Also on <a href="https://www.nuget.org/packages/Krish8714.DataverseHealthCheck">NuGet</a>.</p></div>
+</div>
+<figure class="tool-shot"><img src="assets/health-check.png" alt="Dataverse Health Check in XrmToolBox showing a score of 18 out of 100 and findings by severity" loading="lazy"><figcaption>Example report on sample data. Click any finding to see why it matters and how to fix it; export everything to CSV.</figcaption></figure>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">What it checks</p>
+<h2>Four problems that quietly hurt production</h2>
+<div class="grid two">
+<div class="card"><div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3>Filtering attributes</h3><p>Update steps with no filtering attributes run on every save of the table. Synchronous ones make every user wait; asynchronous ones flood the job queue.</p></div>
+<div class="card"><div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div><h3>Synchronous external calls</h3><p>Synchronous webhooks, and synchronous plugins whose code uses HttpClient, WebClient and similar. The tool reads the assembly itself, plugin packages included.</p></div>
+<div class="card"><div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></div><h3>Alternate keys</h3><p>Keys whose index failed to build, which silently breaks every upsert that uses them, and external-ID columns with no key at all.</p></div>
+<div class="card"><div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M5 12h14M5 17h9"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><h3>Unmanaged customizations</h3><p>Unmanaged solutions and components in test or production, where they hide what's really deployed and get in the way of upgrades.</p></div>
+</div>
+<p class="section-intro" style="margin-top:24px">Only <b>your</b> components are reported: the tool works out your publisher prefixes and skips Microsoft's own steps, tables and web resources. High findings cost 15 points, Medium 7, Low 2.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">Three ways to run it</p>
+<h2>Pick the one that suits you</h2>
+<div class="grid three">
+<div class="card"><h3>In XrmToolBox</h3><p>The full desktop version with all four checks, plugin assembly scanning, a health score and CSV export.</p><p><a href="https://github.com/Krish8714/dataverse-health-check/tree/main/xrmtoolbox#readme">Install guide &rarr;</a></p></div>
+<div class="card"><h3>Inside Dynamics</h3><p>Upload one HTML web resource and press Run scan. It uses your own sign-in, so it sees only what your role allows.</p><p><a href="https://github.com/Krish8714/dataverse-health-check#a-inside-dynamics-no-install">How to set it up &rarr;</a></p></div>
+<div class="card"><h3>From the command line</h3><p>A Python script that writes a Markdown report: handy for running against several environments or in a pipeline.</p><p><a href="https://github.com/Krish8714/dataverse-health-check#b-from-your-computer-python">How to run it &rarr;</a></p></div>
+</div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<div class="grid two">
+<div><p class="eyebrow">Safe by design</p><h2>Read-only, open source</h2>
+<ul class="ticks big"><li>Never creates, updates or deletes anything</li><li>Tested against a fake Dataverse that fails on any write</li><li>Every build compiled and tested in GitHub Actions</li><li>MIT licensed: read every line on GitHub</li></ul></div>
+<div class="card"><span class="case-tag">Also free</span><h3>Integration Playground</h3><p>Send loans from Dataverse through Service Bus to an Azure Function, take the vendor down, send duplicates, and watch retries, dead-letters and idempotency at work.</p><p class="btn-row"><a class="btn ghost" href="https://krish8714.github.io/playground/">Try it in your browser</a></p></div>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap cta-box">
+<h2>Found something you're not sure how to fix?</h2>
+<p class="lead">We fix exactly these problems on real projects, and teach them in our training programs.</p>
+<p class="btn-row"><a class="btn" href="contact.html">Get in touch</a> <a class="btn ghost" href="training.html">See training programs</a></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
+<p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots from Hyderabad, India.</p></div>
+<div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="https://krish8714.github.io/">Blog and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Contact</h4><a href="mailto:datrislabs@gmail.com">datrislabs@gmail.com</a><a href="https://www.linkedin.com/in/karthik-ithakota-5a1188149/">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
+</div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="assets/site.js?v=dd80d88c" defer></script>
+</body>
+</html>

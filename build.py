@@ -10,7 +10,7 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Training"),
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Training"), ("tools.html", "Free tools"),
        ("about.html", "About")]
 
 
@@ -268,6 +268,16 @@ page("index.html", "Home",
 <li><b>Delivery with weekly check-ins</b>Working sessions, reviews or build work you can see progress on.</li>
 <li><b>Handover</b>Notes, diagrams and a walkthrough, so your team owns the result.</li>
 </ol>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="tool-band">
+<img src="assets/health-check-icon.png" alt="" width="72" height="72">
+<div><p class="eyebrow">Free tool</p>
+<h2>Dataverse Health Check</h2>
+<p>A free, read-only XrmToolBox tool that scores your environment in one click: plugin steps that run on every save, synchronous calls to external systems, broken or missing alternate keys, and unmanaged changes in production.</p>
+<p class="btn-row"><a class="btn" href="tools.html">See how it works</a> <a class="btn ghost" href="https://github.com/Krish8714/dataverse-health-check/releases/latest">Download</a></p></div>
+</div>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -886,5 +896,63 @@ page("use-cases.html", "Use cases",
      '<p class="lead">Situations every Dynamics 365 team meets, the pattern that solves each one, and a free in-depth guide from our series. Examples use a lending business.</p></div></section>'
      '<section class="block"><div class="wrap"><div class="uc-filters">' + uc_filters() + '</div><div class="uc-grid">' + uc_cards() + '</div></div></section>'
      + UC_JS + CTA)
+
+
+# ---------------- Free tools ----------------
+GH = "https://github.com/Krish8714/dataverse-health-check"
+page("tools.html", "Free tools",
+     "Free tools for Dynamics 365 and Dataverse teams: Dataverse Health Check for XrmToolBox and the Integration Playground.",
+     f"""<section class="page-head"><div class="wrap">
+<p class="eyebrow">Free tools</p>
+<h1>Free tools for Dynamics 365 teams</h1>
+<p class="lead">Built from the problems we see on real projects, open source, and free to use.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="tool-head">
+<img src="assets/health-check-icon.png" alt="Dataverse Health Check icon" width="88" height="88">
+<div><h2>Dataverse Health Check</h2>
+<p class="lead">One click scores a Dataverse or Dynamics 365 environment out of 100 and tells you what to fix first. It only reads: nothing in your environment is changed.</p>
+<p class="btn-row"><a class="btn" href="{GH}/releases/latest">Download for XrmToolBox</a> <a class="btn ghost" href="{GH}/tree/main/xrmtoolbox#readme">Documentation and source</a></p>
+<p class="note">Submitted to the XrmToolBox Tool Library and awaiting review. Until it's listed, install it manually: copy <code>DataverseHealthCheck.dll</code> to <code>%AppData%\\MscrmTools\\XrmToolBox\\Plugins</code>, unblock it, and restart XrmToolBox. Also on <a href="https://www.nuget.org/packages/Krish8714.DataverseHealthCheck">NuGet</a>.</p></div>
+</div>
+<figure class="tool-shot"><img src="assets/health-check.png" alt="Dataverse Health Check in XrmToolBox showing a score of 18 out of 100 and findings by severity" loading="lazy"><figcaption>Example report on sample data. Click any finding to see why it matters and how to fix it; export everything to CSV.</figcaption></figure>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">What it checks</p>
+<h2>Four problems that quietly hurt production</h2>
+<div class="grid two">
+<div class="card">{svc_icon("pulse")}<h3>Filtering attributes</h3><p>Update steps with no filtering attributes run on every save of the table. Synchronous ones make every user wait; asynchronous ones flood the job queue.</p></div>
+<div class="card">{svc_icon("cloud")}<h3>Synchronous external calls</h3><p>Synchronous webhooks, and synchronous plugins whose code uses HttpClient, WebClient and similar. The tool reads the assembly itself, plugin packages included.</p></div>
+<div class="card">{svc_icon("data")}<h3>Alternate keys</h3><p>Keys whose index failed to build, which silently breaks every upsert that uses them, and external-ID columns with no key at all.</p></div>
+<div class="card">{svc_icon("ops")}<h3>Unmanaged customizations</h3><p>Unmanaged solutions and components in test or production, where they hide what's really deployed and get in the way of upgrades.</p></div>
+</div>
+<p class="section-intro" style="margin-top:24px">Only <b>your</b> components are reported: the tool works out your publisher prefixes and skips Microsoft's own steps, tables and web resources. High findings cost 15 points, Medium 7, Low 2.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">Three ways to run it</p>
+<h2>Pick the one that suits you</h2>
+<div class="grid three">
+<div class="card"><h3>In XrmToolBox</h3><p>The full desktop version with all four checks, plugin assembly scanning, a health score and CSV export.</p><p><a href="{GH}/tree/main/xrmtoolbox#readme">Install guide &rarr;</a></p></div>
+<div class="card"><h3>Inside Dynamics</h3><p>Upload one HTML web resource and press Run scan. It uses your own sign-in, so it sees only what your role allows.</p><p><a href="{GH}#a-inside-dynamics-no-install">How to set it up &rarr;</a></p></div>
+<div class="card"><h3>From the command line</h3><p>A Python script that writes a Markdown report: handy for running against several environments or in a pipeline.</p><p><a href="{GH}#b-from-your-computer-python">How to run it &rarr;</a></p></div>
+</div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<div class="grid two">
+<div><p class="eyebrow">Safe by design</p><h2>Read-only, open source</h2>
+<ul class="ticks big"><li>Never creates, updates or deletes anything</li><li>Tested against a fake Dataverse that fails on any write</li><li>Every build compiled and tested in GitHub Actions</li><li>MIT licensed: read every line on GitHub</li></ul></div>
+<div class="card"><span class="case-tag">Also free</span><h3>Integration Playground</h3><p>Send loans from Dataverse through Service Bus to an Azure Function, take the vendor down, send duplicates, and watch retries, dead-letters and idempotency at work.</p><p class="btn-row"><a class="btn ghost" href="{BLOG}playground/">Try it in your browser</a></p></div>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap cta-box">
+<h2>Found something you're not sure how to fix?</h2>
+<p class="lead">We fix exactly these problems on real projects, and teach them in our training programs.</p>
+<p class="btn-row"><a class="btn" href="contact.html">Get in touch</a> <a class="btn ghost" href="training.html">See training programs</a></p>
+</div></section>""")
 
 print("built", [p for p, _ in NAV])
