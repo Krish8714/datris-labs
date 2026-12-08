@@ -160,21 +160,30 @@ def arch_diagram():
 
 LOGOS_A = [("dynamics-365","Dynamics 365"),("d365-sales","D365 Sales"),("d365-customer-service","D365 Customer Service"),("dataverse","Dataverse"),
  ("power-apps","Power Apps"),("power-automate","Power Automate"),("power-pages","Power Pages"),("copilot-studio","Copilot Studio"),
- ("ai-builder","AI Builder"),("azure-openai","Azure OpenAI"),("ai-foundry","Azure AI Foundry")]
+ ("ai-builder","AI Builder")]
 LOGOS_B = [("azure-functions","Azure Functions"),("service-bus","Service Bus"),("logic-apps","Logic Apps"),("api-management","API Management"),
- ("key-vault","Key Vault"),("managed-identity","Managed Identity"),("data-factory","Azure Data Factory"),("storage","Azure Storage"),
- ("azure-devops","Azure DevOps"),("app-insights","Application Insights"),
+ ("key-vault","Key Vault"),("managed-identity","Managed Identity"),("azure-devops","Azure DevOps"),("app-insights","Application Insights"),
  ("code:C# plugins",""),("code:JavaScript & TypeScript",""),("code:PCF controls","")]
+LOGOS_C = [("databricks","Azure Databricks"),("data-factory","Azure Data Factory"),("storage","Data Lake Storage"),("gen:fabric:Microsoft Fabric",""),
+ ("power-bi","Power BI"),("sql-database","Azure SQL"),("event-hubs","Event Hubs"),("code:Python & PySpark",""),("gen:delta:Delta Lake & Unity Catalog",""),
+ ("azure-openai","Azure OpenAI"),("ai-foundry","Azure AI Foundry"),("agent-service","Foundry Agent Service"),("ai-search","Azure AI Search"),
+ ("document-intelligence","Document Intelligence"),("content-safety","Content Safety"),("gen:agent:Semantic Kernel & LangGraph",""),("gen:agent:MCP servers","")]
+GEN_GLYPH = {"fabric":'<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>',
+ "delta":'<path d="M12 4L3 20h18z"/><path d="M12 10v5"/>',
+ "agent":'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/>'}
 def _tile(key, name):
     if key.startswith("code:"):
         label = key[5:]
         return f'<div class="logo-box"><span class="logo-gen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span><span>{label}</span></div>'
+    if key.startswith("gen:"):
+        _, g, label = key.split(":", 2)
+        return f'<div class="logo-box"><span class="logo-gen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{GEN_GLYPH[g]}</svg></span><span>{label}</span></div>'
     return f'<div class="logo-box"><img src="assets/tools/{key}.svg" alt="" width="40" height="40" loading="lazy"><span>{name}</span></div>'
 def logo_marquee():
     def row(items, cls):
         tiles = "".join(_tile(k, n) for k, n in items)
         return f'<div class="marquee {cls}"><div class="marquee-track">{tiles}<div class="dup" aria-hidden="true" style="display:contents">{tiles}</div></div></div>'
-    return '<div class="logo-wall" role="list" aria-label="Tools and services covered">' + row(LOGOS_A, "left") + row(LOGOS_B, "right") + '</div><p class="note" style="margin-top:14px">Product icons are trademarks of Microsoft, shown to indicate the technologies covered in training.</p>'
+    return '<div class="logo-wall" role="list" aria-label="Tools and services covered">' + row(LOGOS_A, "left") + row(LOGOS_B, "right") + row(LOGOS_C, "left slow") + '</div><p class="note" style="margin-top:14px">Product icons are trademarks of Microsoft, shown to indicate the technologies covered in training.</p>'
 
 
 # ---------------- Home ----------------
@@ -412,10 +421,60 @@ RM_301 = "".join([
    "Own integrations from design to monitoring in production.",
    "Interview-ready for senior and lead roles: mock interview done, certificate issued, trainer recommendation."),
 ])
+RM_201 = "".join([
+ ms("1","Platform and Dataverse","Weeks 1–2 · Sessions 1–4",[
+   ("Module 1 · The Power Platform map","Power Apps, Power Automate, Power Pages, Copilot Studio, Dataverse, licensing basics"),
+   ("Module 2 · Requirements to data model","Tables, relationships, choices from a one-page brief"),
+   ("Module 3 · Security and model-driven apps","Roles, teams, business units, forms, views, business process flows, business rules")],
+   "Turn a business requirement into a secure model-driven app.",
+   "LinkedIn headline and About as a Power Platform consultant."),
+ ms("2","Automation","Weeks 3–4 · Sessions 5–8",[
+   ("Module 4 · Power Automate essentials","Triggers, filter rows, conditions, approvals, error handling"),
+   ("Module 5 · Flow patterns","Child flows, connection references, environment variables"),
+   ("Module 6 · RPA and AI Builder","Desktop flows and reading documents with AI Builder")],
+   "Build flows that survive production: filtered, approved, retried and logged.",
+   "First portfolio post: a flow you built and the problem it solved."),
+ ms("3","Apps, portals and agents","Weeks 5–6 · Sessions 9–12",[
+   ("Module 7 · Canvas apps","Screens, galleries, forms and Power Fx for field staff"),
+   ("Module 8 · Power Pages","Sites, table permissions, web roles, a customer portal"),
+   ("Module 9 · Copilot Studio","Knowledge, generative answers, actions, authentication, publishing to Teams")],
+   "Deliver apps, a secure portal and an agent people actually use.",
+   "Resume rewritten for Power Platform consultant roles."),
+ ms("4","Delivery and capstone","Weeks 7–8 · Sessions 13–16",[
+   ("Module 10 · ALM for consultants","Managed solutions, Power Platform pipelines, deployment settings"),
+   ("Module 11 · Governance","DLP policies, Managed Environments, CoE Starter Kit basics"),
+   ("Module 12 · Capstone and mock interviews","Present the full solution, then functional and scenario rounds")],
+   "Run a Power Platform delivery from requirement to production.",
+   "Interview-ready: mock interviews done, PL-200 plan, certificate issued, trainer recommendation."),
+])
+RM_211 = "".join([
+ ms("1","Strategy and SQL","Weeks 1–2 · Sessions 1–4",[
+   ("Module 1 · Migration strategy","Scope, what not to migrate, data owners, cutover types"),
+   ("Module 2 · SQL for CRM people","Joins, GROUP BY, duplicates and data profiling"),
+   ("Module 3 · Mapping and load order","Option sets, lookups, owners, statuses, alternate keys, staging design")],
+   "Plan a migration and prove the data is understood before loading anything.",
+   "LinkedIn post: your mapping approach, with a sample sheet."),
+ ms("2","Loading at volume","Weeks 3–4 · Sessions 5–8",[
+   ("Module 4 · SSIS with KingswaySoft","Upsert, lookups, error outputs, parallel loads, bypassing plugins"),
+   ("Module 5 · Azure Data Factory","Copy into Dataverse, upsert, parameters; compare time and cost"),
+   ("Module 6 · Code for special cases","CreateMultiple, ownership, statuses, notes and attachments")],
+   "Load high volumes into Dataverse with SSIS, ADF or code, and pick the right tool.",
+   "Resume line with real volumes and timings from your labs."),
+ ms("3","Quality, cutover and capstone","Weeks 5–6 · Sessions 9–12",[
+   ("Module 7 · Errors and reruns","Error tables, retries, idempotent reloads, delta loads"),
+   ("Module 8 · Reconciliation and cutover","Counts, sums, sampling, sign-off, a timed run book, rollback"),
+   ("Module 9 · Capstone","Migrate the LoanHub Legacy database end to end, then a scenario interview round")],
+   "Run a migration from plan to sign-off.",
+   "Interview-ready for migration-heavy roles: certificate issued."),
+])
 def roadmaps():
     return ('<div class="rm-tabs" role="tablist"><button type="button" class="on" data-rm="rm101">DL-101 · CE Developer</button>'
+            '<button type="button" data-rm="rm201">DL-201 · Power Platform</button>'
+            '<button type="button" data-rm="rm211">DL-211 · Data Migration</button>'
             '<button type="button" data-rm="rm301">DL-301 · Advanced Integration</button></div>'
             '<div class="rm" id="rm101">' + RM_101 + '<div class="rm-end">Interview-ready</div></div>'
+            '<div class="rm" id="rm201" hidden>' + RM_201 + '<div class="rm-end">Consultant-ready</div></div>'
+            '<div class="rm" id="rm211" hidden>' + RM_211 + '<div class="rm-end">Migration-ready</div></div>'
             '<div class="rm" id="rm301" hidden>' + RM_301 + '<div class="rm-end">Lead-ready</div></div>'
             '<script>document.querySelectorAll(".rm-tabs button").forEach(function(b){b.addEventListener("click",function(){'
             'document.querySelectorAll(".rm-tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");'
@@ -486,23 +545,33 @@ page("training.html", "Training",
 <ul><li>Web API at scale, plugins and Custom APIs built for volume</li><li>Outbound: Service Bus, Azure Functions, Durable Functions</li><li>Inbound: partner APIs, API Management, scheduled sync</li><li>Retries, dead-letter queues, managed identity and Key Vault</li><li>Monitoring, Azure DevOps ALM, capstone and a mock design interview</li></ul>
 <p class="note">4 milestones · 12 modules · 16 live sessions. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the program</a></p></div>
+<div class="card accent"><p class="prog-code">DL-201</p><h3>Power Platform and Copilot Studio Program</h3>
+<p>For functional consultants, business analysts and makers</p>
+<p class="price">Fee on request</p>
+<ul><li>Power Platform map, Dataverse data model and security</li><li>Model-driven apps, business process flows and business rules</li><li>Power Automate: approvals, error handling, child flows, AI Builder</li><li>Canvas apps, Power Pages portals and Copilot Studio agents</li><li>ALM with pipelines, governance and DLP, then a capstone and mock interviews</li></ul>
+<p class="note">4 milestones · 12 modules · 16 live sessions · PL-200 aligned. <a href="#roadmap">See the roadmap &rarr;</a></p>
+<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
+<div class="card accent"><p class="prog-code">DL-211</p><h3>CRM Data Migration Program</h3>
+<p>For CRM, SQL and ETL developers joining migration projects</p>
+<p class="price">Fee on request</p>
+<ul><li>Migration strategy, scope and what to leave behind</li><li>SQL profiling, mapping, load order and staging design</li><li>SSIS with KingswaySoft and Azure Data Factory, parallel loads at volume</li><li>Code for special cases: ownership, statuses, notes and attachments</li><li>Error handling, reconciliation, a timed cutover and a full capstone</li></ul>
+<p class="note">3 milestones · 9 modules · 12 live sessions · Built on a large legacy dataset. <a href="#roadmap">See the roadmap &rarr;</a></p>
+<p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
 </div>
-<h3 style="margin-top:48px">More programs</h3>
-<div class="grid three more-progs">
-<div class="card"><p class="prog-code">DL-201</p><h3>Power Platform and Copilot Studio Program</h3><p>For functional consultants and makers. Dataverse, Power Automate, canvas apps, Power Pages, Copilot Studio agents and governance.</p><p class="note">8 weeks · 16 sessions · PL-200 aligned · Fee on request</p></div>
-<div class="card"><p class="prog-code">DL-211</p><h3>CRM Data Migration Program</h3><p>Migrate a large legacy CRM into Dataverse: mapping, load order, SSIS with KingswaySoft, ADF, parallel loads and reconciliation.</p><p class="note">6 weeks · 12 sessions · Fee on request</p></div>
+<h3 style="margin-top:48px">Coming in 2027</h3>
+<div class="grid two more-progs">
 <div class="card"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p></div>
 <div class="card"><p class="prog-code">DL-311 <span class="soon">Coming</span></p><h3>Power BI and Fabric Analytics Program</h3><p>Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.</p><p class="note">8 weeks · 16 sessions · PL-300 and DP-600 aligned</p></div>
 <div class="card"><p class="prog-code">DL-321 <span class="soon">Coming</span></p><h3>AI Development Program</h3><p>Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.</p><p class="note">12 weeks · 24 sessions · AI-103 aligned</p></div>
 <div class="card"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · PL-600 and AB-100 aligned</p></div>
 </div>
-<p class="note" style="margin-top:16px">Programs marked Coming open during 2027. <a href="contact.html">Ask to be told when they open &rarr;</a></p>
+<p class="note" style="margin-top:16px">These programs open during 2027. <a href="contact.html">Ask to be told when they open &rarr;</a></p>
 </div></section>
 
 <section class="block"><div class="wrap">
 <p class="eyebrow">Tools and technologies</p>
 <h2>What you will work with</h2>
-<p class="section-intro">Everything you touch in the program is what Dynamics 365 projects use today.</p>
+<p class="section-intro">Everything you touch across the programs is what CRM, data and AI projects use today.</p>
 {logo_marquee()}
 </div></section>
 

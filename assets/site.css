@@ -347,3 +347,5 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 
 .prog-code .soon { background: #fdf0e1; color: #a85d12; border-radius: 999px; padding: 2px 8px; font-size: 11px; margin-left: 6px; letter-spacing: .04em; }
 .more-progs .card h3 { font-size: 18px; }
+
+.marquee.slow .marquee-track { animation-duration: 70s; }
