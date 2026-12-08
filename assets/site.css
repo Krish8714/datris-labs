@@ -349,3 +349,6 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .more-progs .card h3 { font-size: 18px; }
 
 .marquee.slow .marquee-track { animation-duration: 70s; }
+
+.trust-lead { max-width: 1080px; margin: 16px auto 0; padding: 0 24px; color: var(--ink-soft); font-size: 15px; text-align: center; }
+.trust-lead a { font-weight: 600; }

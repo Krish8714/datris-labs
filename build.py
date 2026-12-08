@@ -201,11 +201,11 @@ page("index.html", "Home",
 </div></section>
 
 <section class="trust"><div class="wrap stats">
-<div><b>8.5 yrs</b><span>in IT delivery</span></div>
-<div><b>7 yrs</b><span>on Dynamics 365</span></div>
-<div><b>PL-600</b><span>Solution Architect Expert</span></div>
-<div><b>6</b><span>published series</span></div>
-</div></section>
+<div><b>4</b><span>live training programs</span></div>
+<div><b>3</b><span>practice areas: CRM, data engineering, AI</span></div>
+<div><b>6</b><span>published guide series</span></div>
+<div><b>1</b><span>lending system built end to end in every program</span></div>
+</div><p class="trust-lead">Led by a Microsoft-certified Power Platform Solution Architect. <a href="about.html">Meet the founder &rarr;</a></p></section>
 
 <section class="block logos-home"><div class="wrap">
 <p class="eyebrow">Capabilities</p>
@@ -563,7 +563,7 @@ page("training.html", "Training",
 <div class="card"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p></div>
 <div class="card"><p class="prog-code">DL-311 <span class="soon">Coming</span></p><h3>Power BI and Fabric Analytics Program</h3><p>Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.</p><p class="note">8 weeks · 16 sessions · PL-300 and DP-600 aligned</p></div>
 <div class="card"><p class="prog-code">DL-321 <span class="soon">Coming</span></p><h3>AI Development Program</h3><p>Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.</p><p class="note">12 weeks · 24 sessions · AI-103 aligned</p></div>
-<div class="card"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · PL-600 and AB-100 aligned</p></div>
+<div class="card"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · AB-100 aligned</p></div>
 </div>
 <p class="note" style="margin-top:16px">These programs open during 2027. <a href="contact.html">Ask to be told when they open &rarr;</a></p>
 </div></section>
@@ -632,7 +632,7 @@ page("training.html", "Training",
 <div class="card"><h3>Who should join</h3>
 <ul class="ticks"><li>Developers with 0 to 3 years who want a Dynamics 365 CRM job</li><li>.NET or web developers moving into Dynamics 365</li><li>Functional consultants who want to add technical skills</li><li>CRM developers with 3+ years moving to senior and lead roles</li></ul></div>
 <div class="card"><h3>Know your mentor</h3>
-<p>Karthik Ithakota is a Microsoft Certified Power Platform Solution Architect Expert (PL-600) and Developer Associate (PL-400) with 7 years on Dynamics 365 Customer Engagement projects: plugins, Azure integrations and large data migrations.</p>
+<p>Karthik Ithakota is a Microsoft Certified Power Platform Solution Architect Expert and Power Platform Developer Associate with 7 years on Dynamics 365 Customer Engagement projects: plugins, Azure integrations and large data migrations.</p>
 <p><a href="about.html">Read more about Karthik &rarr;</a></p></div>
 </div>
 </div></section>
@@ -669,7 +669,7 @@ page("about.html", "About",
 <div class="stats">
 <div><b>8.5</b><span>years in IT</span></div>
 <div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
-<div><b>2</b><span>Microsoft certifications: PL-600 and PL-400</span></div>
+<div><b>2</b><span>Microsoft certifications: Solution Architect Expert and Developer Associate</span></div>
 <div><b>6</b><span>long-form series published from real projects</span></div>
 </div>
 </div></section>
@@ -712,7 +712,7 @@ page("about.html", "About",
 <section class="block"><div class="wrap">
 <div class="grid two">
 <div><h2>Certifications</h2>
-<ul class="ticks big"><li>Microsoft Certified: Power Platform Solution Architect Expert (PL-600)</li><li>Microsoft Certified: Power Platform Developer Associate (PL-400)</li></ul></div>
+<ul class="ticks big"><li>Microsoft Certified: Power Platform Solution Architect Expert</li><li>Microsoft Certified: Power Platform Developer Associate</li></ul></div>
 <div><h2>Why "DATRIS"</h2>
 <p class="section-intro" style="margin:0">DATRIS started as a learning project: one realistic system that connects Dynamics 365 to Azure, a data platform and AI. The same project runs through the training programs, so learners build something end to end instead of collecting demos.</p></div>
 </div>
