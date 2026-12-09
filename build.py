@@ -19,8 +19,8 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Training"), ("tools.html", "Free tools"),
-       ("about.html", "About")]
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Academy"), ("tools.html", "Free tools"),
+       ("about.html", "Company")]
 
 
 
@@ -100,9 +100,9 @@ def page(file, title, description, body):
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
-<p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots for teams worldwide, delivered remotely.</p></div>
+<p>CRM, Data and AI, built for real projects. A Microsoft-focused consulting firm for CRM, data engineering and AI, with DATRIS Academy as its training arm. Serving clients worldwide.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html#from-scratch">Data engineering</a><a href="services.html#from-scratch">AI development</a></div>
-<div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="about.html#mission">Mission and values</a><a href="use-cases.html">Use cases</a><a href="training.html">DATRIS Academy</a><a href="{BLOG}">Insights and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Remote &middot; Serving clients worldwide</span><span>Based in India (UTC+5:30)</span></div>
 </div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
 <script src="assets/site.js?v={CSS_V}" defer></script>
@@ -113,8 +113,8 @@ def page(file, title, description, body):
 
 
 CTA = f"""<section class="block"><div class="wrap">
-<div class="cta"><div><h2>Have a project or a learning goal?</h2>
-<p>Tell me what you're working on. I usually reply within a day.</p></div>
+<div class="cta"><div><h2>Let's talk about your project</h2>
+<p>Tell us about your project or goal. We respond within one business day.</p></div>
 <a class="btn" href="contact.html">Get in touch</a></div>
 </div></section>"""
 
@@ -221,11 +221,17 @@ page("index.html", "Home",
 </div></section>
 
 <section class="trust"><div class="wrap stats">
-<div><b>4</b><span>live training programs</span></div>
-<div><b>3</b><span>practice areas: CRM, data engineering, AI</span></div>
-<div><b>8</b><span>published guide series</span></div>
-<div><b>1</b><span>lending system built end to end in every program</span></div>
-</div><p class="trust-lead">Led by a Microsoft-certified Power Platform Solution Architect. <a href="about.html">Meet the founder &rarr;</a></p></section>
+<div><b>3</b><span>practices: CRM, data engineering, AI</span></div>
+<div><b>7</b><span>years delivering enterprise Dynamics 365</span></div>
+<div><b>2</b><span>Microsoft certifications, incl. Solution Architect Expert</span></div>
+<div><b>1</b><span>team from strategy to delivery to enablement</span></div>
+</div><p class="trust-lead">A Microsoft-focused consulting firm, with DATRIS Academy as its training arm. <a href="about.html">About the company &rarr;</a></p></section>
+
+<section class="block mission-band"><div class="wrap">
+<p class="eyebrow">Our mission</p>
+<p class="mission-quote">To help organisations turn the customer data they already own into trusted insight and intelligent action, on the Microsoft Cloud.</p>
+<p><a href="about.html#mission">Our mission, vision and values &rarr;</a></p>
+</div></section>
 
 <section class="block logos-home"><div class="wrap">
 <p class="eyebrow">Technology expertise</p>
@@ -235,20 +241,22 @@ page("index.html", "Home",
 </div></section>
 
 <section class="block"><div class="wrap">
-<p class="eyebrow">Services</p>
-<h2>How we help</h2>
-<p class="section-intro">One focus: the Microsoft business stack, from the CRM screen to the data and AI behind it.</p>
-<div class="grid three">
-<div class="card svc">{svc_icon("crm")}<h3>Consulting and architecture</h3>
-<p>Solution design and reviews for Dynamics 365 and Power Platform: data model, security, plugins, Azure integrations and data migration.</p>
-<a href="services.html">See services &rarr;</a></div>
-<div class="card svc">{svc_icon("ai")}<h3>Data engineering and AI</h3>
+<p class="eyebrow">What we do</p>
+<h2>Advise. Build. Enable.</h2>
+<p class="section-intro">Three consulting practices on the Microsoft business stack, and an academy that makes the results last.</p>
+<div class="grid two">
+<div class="card svc">{svc_icon("crm")}<h3>Advisory and architecture</h3>
+<p>Solution design, architecture reviews and health checks for Dynamics 365 and Power Platform: data model, security, ALM and the right mix of configuration and code.</p>
+<a href="services.html">Advisory services &rarr;</a></div>
+<div class="card svc">{svc_icon("code")}<h3>Implementation and integration</h3>
+<p>Plugins, Custom APIs, Azure integration with Functions and Service Bus, and large-volume data migration, delivered to production standards.</p>
+<a href="services.html">Delivery services &rarr;</a></div>
+<div class="card svc">{svc_icon("data")}<h3>Data engineering and AI</h3>
 <p>Lakehouse platforms on Microsoft Fabric and Azure Databricks, and AI agents grounded on your data, built end to end and safe to run.</p>
-<a href="services.html#from-scratch">See data and AI services &rarr;</a></div>
-<div class="card svc">{svc_icon("code")}<h3>Training and mentoring</h3>
-<p>Live, hands-on programs built around one realistic project, plus mock interviews and career coaching for consultants and developers.</p>
-<a href="training.html">See programs &rarr;</a></div>
-</div>
+<a href="services.html#from-scratch">Data and AI services &rarr;</a></div>
+<div class="card svc">{svc_icon("layers")}<h3>DATRIS Academy</h3>
+<p>Separate, specialist programs in Dynamics 365, Power Platform, data migration, data engineering, analytics and AI, plus team enablement after every engagement.</p>
+<a href="training.html">Explore the Academy &rarr;</a></div></div>
 </div></section>
 
 <section class="block soft"><div class="wrap">
@@ -542,13 +550,13 @@ ARCH_PHASES = "".join([
  phase("4","Architect coaching","Sessions 13–16",["Solution design walkthroughs","Your architect project story","Resume and LinkedIn review","Mock Solution Architect interview"]),
 ])
 
-page("training.html", "Training",
+page("training.html", "DATRIS Academy",
      "Live, hands-on training in Dynamics 365, Power Platform, data migration, data engineering and AI, built on one realistic lending project. Free guidance call.",
      f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
-<p class="eyebrow">Training programs</p>
-<h1>CRM, data and AI training, the way real projects work</h1>
-<p class="lead">Live programs built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
+<p class="eyebrow">DATRIS Academy &middot; the training arm of DATRIS Labs</p>
+<h1>Specialist programs, taught the way real projects work</h1>
+<p class="lead">Separate programs for each discipline, from Dynamics 365 to data engineering and AI, taught by consultants who deliver this work. Each is built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
 </div></section>
 
@@ -699,26 +707,60 @@ page("training.html", "Training",
 </div></section>""")
 
 # ---------------- About ----------------
-page("about.html", "About",
-     "DATRIS Labs is led by Karthik Ithakota, a Microsoft-certified Power Platform Solution Architect with 7 years on Dynamics 365 projects.",
+page("about.html", "About us",
+     "DATRIS Labs is a Microsoft-focused consulting firm for Dynamics 365, data engineering and AI, with DATRIS Academy as its training arm. Mission, vision, values and leadership.",
      f"""<section class="page-head"><div class="wrap">
-<p class="eyebrow">About</p>
-<h1>Built by a practitioner, not a training factory</h1>
-<p class="lead">DATRIS Labs is led by Karthik Ithakota, a Dynamics 365 and Power Platform Solution Architect in Hyderabad, India. Teams bring him in to design, review and rescue Dynamics 365 work; learners come to build real skills.</p>
+<p class="eyebrow">About DATRIS Labs</p>
+<h1>A consulting firm for CRM, data and AI on the Microsoft Cloud</h1>
+<p class="lead">DATRIS Labs designs, builds and improves Dynamics 365, data and AI solutions for organisations worldwide. DATRIS Academy, our training arm, develops the people who run them. We are practitioners first: everything we teach comes from work we deliver.</p>
+</div></section>
+
+<section class="block" id="mission"><div class="wrap">
+<div class="grid two mv">
+<div class="card mv-card"><p class="eyebrow">Mission</p><h3>Why we exist</h3>
+<p>To help organisations turn the customer data they already own into trusted insight and intelligent action, on the Microsoft Cloud, and to build the skills that keep it working.</p></div>
+<div class="card mv-card"><p class="eyebrow">Vision</p><h3>Where we are going</h3>
+<p>To be the trusted partner where CRM, data engineering and AI meet: the firm organisations call when their Dynamics 365 platform must become a data and AI platform.</p></div>
+</div>
+<h2 style="margin-top:56px">Our values</h2>
+<div class="grid three values">
+<div class="card"><h3>Practitioner-led</h3><p>We only advise on and teach what we have built ourselves, in production.</p></div>
+<div class="card"><h3>Integrity and confidentiality</h3><p>Client data and names stay protected. NDAs on request, honest estimates always.</p></div>
+<div class="card"><h3>Outcomes over hours</h3><p>Every engagement starts with a written scope and measurable success criteria.</p></div>
+<div class="card"><h3>Responsible AI</h3><p>AI that is grounded, secured and evaluated before it reaches users, with humans in control.</p></div>
+<div class="card"><h3>Knowledge transfer</h3><p>We hand over documentation and train your team, so you are never dependent on us.</p></div>
+<div class="card"><h3>Continuous learning</h3><p>We keep pace with the Microsoft platform and share what we learn openly.</p></div>
+</div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">How we are organised</p>
+<h2>Three practices and an academy</h2>
+<div class="grid two">
+<div class="card"><h3>CRM and Power Platform</h3><p>Dynamics 365 Customer Engagement and Power Platform architecture, development, integration and ALM.</p></div>
+<div class="card"><h3>Data engineering</h3><p>Lakehouses on Microsoft Fabric and Azure Databricks, pipelines, data migration and Power BI.</p></div>
+<div class="card"><h3>AI and agents</h3><p>Copilot Studio, Azure OpenAI and AI Foundry solutions grounded on business data, with guardrails and evaluation.</p></div>
+<div class="card"><h3>DATRIS Academy</h3><p>Separate specialist programs for each discipline, and enablement for client teams after delivery. <a href="training.html">See programs &rarr;</a></p></div>
+</div>
 </div></section>
 
 <section class="block"><div class="wrap">
+<p class="eyebrow">Leadership</p>
+<h2>Karthik Ithakota, Founder and Principal Architect</h2>
+<p class="section-intro">Microsoft-certified Power Platform Solution Architect with enterprise Dynamics 365 delivery experience across design, development, integration and large-scale data migration.</p>
 <div class="stats">
 <div><b>8.5</b><span>years in IT</span></div>
 <div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
 <div><b>2</b><span>Microsoft certifications: Solution Architect Expert and Developer Associate</span></div>
 <div><b>8</b><span>long-form series published from real projects</span></div>
 </div>
+<p style="margin-top:18px"><a href="{LINKEDIN}">Connect on LinkedIn &rarr;</a></p>
 </div></section>
 
 <section class="block soft"><div class="wrap">
-<h2>What I have done on projects</h2>
-<p class="section-intro">Client names stay confidential. This is the kind of work I have delivered on enterprise Dynamics 365 programs.</p>
+<p class="eyebrow">Track record</p>
+<h2>Delivery experience</h2>
+<p class="section-intro">Client names stay confidential. This is the kind of work we have delivered on enterprise Dynamics 365 programs.</p>
 <div class="grid two">
 <div class="card"><h3>Solution design</h3><p>Data models, security roles and business units, and the call on what belongs in configuration, Power Automate or code.</p></div>
 <div class="card"><h3>Plugins and Custom APIs</h3><p>C# plugins and Custom APIs written for production: correct stages and images, no infinite loops, proper error handling and tracing.</p></div>
@@ -728,15 +770,15 @@ page("about.html", "About",
 <div class="card"><h3>ALM and go-live</h3><p>Solution layering, deployments across environments, and the checklists that make a go-live weekend calm.</p></div>
 </div>
 <div class="focus"><div class="tech-icon" style="background:linear-gradient(135deg,#e08a2c,#f0a85a)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON["ai"]}</svg></div>
-<div><h3>Current focus: AI for CRM</h3><p>Copilot Studio agents grounded on Dataverse, Azure OpenAI with retrieval over CRM data, and agents that act through Custom APIs with human approval. If you want to try AI on your Dynamics 365 data, a small, safe pilot is the best place to start.</p></div></div>
+<div><h3>Current focus: data engineering and AI</h3><p>Turning Dynamics 365 platforms into data and AI platforms: Dataverse into a governed lakehouse through Fabric Link, and AI agents grounded on that data with human approval. A small, scoped pilot is the best place to start.</p></div></div>
 </div></section>
 
 <section class="block"><div class="wrap">
-<h2>How a project engagement works</h2>
-<p class="section-intro">Small, clear steps, so you always know what you are paying for.</p>
+<h2>Our engagement model</h2>
+<p class="section-intro">Clear, staged steps, so you always know what you are paying for.</p>
 <ol class="steps">
-<li><b>Free 30-minute call</b>You describe the problem in general terms. No client documents needed.</li>
-<li><b>Written scope and estimate</b>What I will do, what I need from you, timeline and fee, in one page.</li>
+<li><b>Discovery call (free, 30 minutes)</b>You describe the problem in general terms. No client documents needed.</li>
+<li><b>Written scope and estimate</b>What we will deliver, what we need from you, timeline and fee, in one page.</li>
 <li><b>Delivery with weekly check-ins</b>Working sessions, reviews or build work, with progress you can see.</li>
 <li><b>Handover</b>Notes, diagrams and a walkthrough, so your team owns the result.</li>
 </ol>
@@ -786,7 +828,7 @@ page("contact.html", "Contact",
 
 <section class="block soft"><div class="wrap">
 <h2>Send a message</h2>
-<p class="section-intro">Fill this in and it comes straight to my inbox. I usually reply within a day.</p>
+<p class="section-intro">Share a few details and our team will respond within one business day.</p>
 <form class="contact-form card" action="{FORM_TO}" method="POST">
 <input type="hidden" name="access_key" value="{W3F_KEY}">
 <input type="hidden" name="subject" value="New enquiry from datris.tech">
