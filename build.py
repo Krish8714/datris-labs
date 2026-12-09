@@ -183,7 +183,7 @@ def logo_marquee():
     def row(items, cls):
         tiles = "".join(_tile(k, n) for k, n in items)
         return f'<div class="marquee {cls}"><div class="marquee-track">{tiles}<div class="dup" aria-hidden="true" style="display:contents">{tiles}</div></div></div>'
-    return '<div class="logo-wall" role="list" aria-label="Tools and services covered">' + row(LOGOS_A, "left") + row(LOGOS_B, "right") + row(LOGOS_C, "left slow") + '</div><p class="note" style="margin-top:14px">Product icons are trademarks of Microsoft, shown to indicate the technologies covered in training.</p>'
+    return '<div class="logo-wall" role="list" aria-label="Tools and services covered">' + row(LOGOS_A, "left") + row(LOGOS_B, "right") + row(LOGOS_C, "left slow") + '</div><p class="note" style="margin-top:14px">Product icons are trademarks of Microsoft, shown to indicate the technologies we work with.</p>'
 
 
 # ---------------- Home ----------------
@@ -208,8 +208,9 @@ page("index.html", "Home",
 </div><p class="trust-lead">Led by a Microsoft-certified Power Platform Solution Architect. <a href="about.html">Meet the founder &rarr;</a></p></section>
 
 <section class="block logos-home"><div class="wrap">
-<p class="eyebrow">Capabilities</p>
-<h2>The Microsoft stack we design, build and teach</h2>
+<p class="eyebrow">Technology expertise</p>
+<h2>Built on the Microsoft Cloud</h2>
+<p class="section-intro">Deep, hands-on expertise across Dynamics 365, Power Platform, Azure, Microsoft Fabric and Azure AI.</p>
 {logo_marquee()}
 </div></section>
 
