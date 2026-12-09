@@ -101,7 +101,7 @@ def page(file, title, description, body):
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
 <p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots for teams worldwide, delivered remotely.</p></div>
-<div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
+<div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html#from-scratch">Data engineering</a><a href="services.html#from-scratch">AI development</a></div>
 <div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Remote &middot; Serving clients worldwide</span><span>Based in India (UTC+5:30)</span></div>
 </div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
@@ -206,7 +206,7 @@ def logo_marquee():
 # ---------------- Home ----------------
 def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
-     "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration and AI for CRM. Consulting, training and AI pilots.",
+     "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration, data engineering and AI. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
@@ -239,9 +239,9 @@ page("index.html", "Home",
 <div class="card svc">{svc_icon("crm")}<h3>Consulting and architecture</h3>
 <p>Solution design and reviews for Dynamics 365 and Power Platform: data model, security, plugins, Azure integrations and data migration.</p>
 <a href="services.html">See services &rarr;</a></div>
-<div class="card svc">{svc_icon("ai")}<h3>AI for CRM</h3>
-<p>Copilot Studio agents and Azure OpenAI grounded on your Dataverse data, starting with a small, safe pilot with clear success measures.</p>
-<a href="services.html">See AI pilots &rarr;</a></div>
+<div class="card svc">{svc_icon("ai")}<h3>Data engineering and AI</h3>
+<p>Lakehouse platforms on Microsoft Fabric and Azure Databricks, and AI agents grounded on your data, built end to end and safe to run.</p>
+<a href="services.html#from-scratch">See data and AI services &rarr;</a></div>
 <div class="card svc">{svc_icon("code")}<h3>Training and mentoring</h3>
 <p>Live, hands-on programs built around one realistic project, plus mock interviews and career coaching for consultants and developers.</p>
 <a href="training.html">See programs &rarr;</a></div>
@@ -783,7 +783,7 @@ page("contact.html", "Contact",
 <div class="row"><label>Your name<input name="name" required></label>
 <label>Email<input type="email" name="email" required></label></div>
 <div class="row"><label>I'm interested in
-<select name="interest"><option>Consulting or a project</option><option>AI for CRM pilot</option><option>Training program</option><option>Mentoring or interview prep</option><option>Something else</option></select></label>
+<select name="interest"><option>Consulting or a project</option><option>Data engineering platform</option><option>AI development or agent pilot</option><option>Training program</option><option>Mentoring or interview prep</option><option>Something else</option></select></label>
 <label>Country<input name="country" placeholder="e.g. United Kingdom, UAE, Singapore, India"></label></div>
 <label>Message<textarea name="message" rows="6" required placeholder="Your role or company, what you need, and your timeline. Please keep client details general."></textarea></label>
 <button class="btn" type="submit">Send message</button>
