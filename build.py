@@ -275,7 +275,7 @@ page("index.html", "Home",
 <img src="assets/health-check-icon.png" alt="" width="72" height="72">
 <div><p class="eyebrow">Free tool</p>
 <h2>Dataverse Health Check</h2>
-<p>A free, read-only XrmToolBox tool that scores your environment in one click: plugin steps that run on every save, synchronous calls to external systems, broken or missing alternate keys, and unmanaged changes in production.</p>
+<p>A free, read-only tool in the XrmToolBox Tool Library that scores your environment in one click: plugin steps that run on every save, synchronous calls to external systems, broken or missing alternate keys, and unmanaged changes in production.</p>
 <p class="btn-row"><a class="btn" href="tools.html">See how it works</a> <a class="btn ghost" href="https://github.com/Krish8714/dataverse-health-check/releases/latest">Download</a></p></div>
 </div>
 </div></section>
@@ -913,8 +913,8 @@ page("tools.html", "Free tools",
 <img src="assets/health-check-icon.png" alt="Dataverse Health Check icon" width="88" height="88">
 <div><h2>Dataverse Health Check</h2>
 <p class="lead">One click scores a Dataverse or Dynamics 365 environment out of 100 and tells you what to fix first. It only reads: nothing in your environment is changed.</p>
-<p class="btn-row"><a class="btn" href="{GH}/releases/latest">Download for XrmToolBox</a> <a class="btn ghost" href="{GH}/tree/main/xrmtoolbox#readme">Documentation and source</a></p>
-<p class="note">Submitted to the XrmToolBox Tool Library and awaiting review. Until it's listed, install it manually: copy <code>DataverseHealthCheck.dll</code> to <code>%AppData%\\MscrmTools\\XrmToolBox\\Plugins</code>, unblock it, and restart XrmToolBox. Also on <a href="https://www.nuget.org/packages/Krish8714.DataverseHealthCheck">NuGet</a>.</p></div>
+<p class="btn-row"><a class="btn" href="{GH}/releases/latest">Download the DLL</a> <a class="btn ghost" href="{GH}/tree/main/xrmtoolbox#readme">Documentation and source</a></p>
+<p class="note"><b>Now in the XrmToolBox Tool Library:</b> open XrmToolBox, click <b>Tool Library</b>, search for <b>Dataverse Health Check</b> and install. Prefer a manual install? Download the DLL above, copy it to <code>%AppData%\\MscrmTools\\XrmToolBox\\Plugins</code>, unblock it and restart. Also on <a href="https://www.nuget.org/packages/Krish8714.DataverseHealthCheck">NuGet</a>.</p></div>
 </div>
 <figure class="tool-shot"><img src="assets/health-check.png" alt="Dataverse Health Check in XrmToolBox showing a score of 18 out of 100 and findings by severity" loading="lazy"><figcaption>Example report on sample data. Click any finding to see why it matters and how to fix it; export everything to CSV.</figcaption></figure>
 </div></section>
