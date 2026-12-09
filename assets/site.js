@@ -74,27 +74,48 @@
   /* 4. Program finder */
   var f = document.getElementById('finder');
   if (f) {
+    var P = {
+      '101': {code:'DL-101', name:'Dynamics 365 CE Developer Program', live:true, fmt:'20 live sessions · 4 milestones', cert:'PL-400', why:'Builds the full Dynamics 365 developer skill set on one realistic project, then gets you interview-ready with your project story and mock interviews.'},
+      '201': {code:'DL-201', name:'Power Platform and Copilot Studio Program', live:true, fmt:'16 live sessions · 4 milestones', cert:'PL-200', why:'Deliver with low code: Dataverse, model-driven apps, Power Automate, Power Pages and Copilot Studio agents.'},
+      '211': {code:'DL-211', name:'CRM Data Migration Program', live:true, fmt:'12 live sessions · 3 milestones', cert:'Project certificate', why:'A full legacy-to-Dataverse migration at volume: mapping, SSIS with KingswaySoft, Azure Data Factory and record-by-record reconciliation.'},
+      '301': {code:'DL-301', name:'Dynamics 365 Advanced Integration Program', live:true, fmt:'16 live sessions · 4 milestones', cert:'AZ-204 topics', why:'Azure integration in both directions: Functions, Service Bus, Logic Apps, managed identity, security and monitoring.'},
+      '221': {code:'DL-221', name:'Data Engineering Program', live:false, fmt:'12 weeks · 24 sessions', cert:'DP-700', why:'Lakehouse engineering on Microsoft Fabric and Azure Databricks: SQL, Python, PySpark, Delta Lake, Unity Catalog, pipelines and CI/CD.'},
+      '311': {code:'DL-311', name:'Power BI and Fabric Analytics Program', live:false, fmt:'8 weeks · 16 sessions', cert:'PL-300 · DP-600', why:'Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.'},
+      '321': {code:'DL-321', name:'AI Development Program', live:false, fmt:'12 weeks · 24 sessions', cert:'AI-103', why:'Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.'},
+      '401': {code:'DL-401', name:'CRM + Data + AI Architect Program', live:false, fmt:'12 weeks · 24 sessions', cert:'AB-100', why:'Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.'}
+    };
+    var pick = function (bg, exp, goal) {
+      var junior = (exp === '0-2'), senior = (exp === '6-9' || exp === '10+');
+      switch (goal) {
+        case 'crmdev': return ['101', bg === 'crm' && !junior ? '301' : '201'];
+        case 'lowcode': return ['201', '101'];
+        case 'integration': return (bg === 'crm' || bg === 'dev') && !junior ? ['301', '321'] : ['101', '301'];
+        case 'migration': return ['211', '221'];
+        case 'de': return bg === 'crm' ? ['221', '211'] : ['221', '311'];
+        case 'bi': return ['311', '221'];
+        case 'ai': return bg === 'crm' && junior ? ['201', '321'] : ['321', bg === 'crm' ? '201' : '221'];
+        case 'architect':
+          if (senior) return ['401', bg === 'crm' ? '301' : '221'];
+          return bg === 'crm' ? ['301', '401'] : ['101', '401'];
+      }
+      return ['101', '201'];
+    };
     f.addEventListener('change', function () {
-      var exp = (f.querySelector('input[name=exp]:checked') || {}).value;
-      var goal = (f.querySelector('input[name=goal]:checked') || {}).value;
+      var v = function (n) { return (f.querySelector('input[name=' + n + ']:checked') || {}).value; };
+      var bg = v('bg'), exp = v('exp'), goal = v('goal');
       var out = document.getElementById('finder-result');
-      if (!exp || !goal) return;
-      var P = {
-        '101': ['DL-101', 'Dynamics 365 CE Developer Program', 'DL-101 builds the full developer skill set on one realistic project, then gets you interview-ready with your project story and mock interviews.'],
-        '201': ['DL-201', 'Power Platform and Copilot Studio Program', 'DL-201 teaches you to deliver with low code: Dataverse, Power Automate, Power Pages and Copilot Studio agents, aligned to PL-200.'],
-        '211': ['DL-211', 'CRM Data Migration Program', 'DL-211 takes you through a full legacy-to-Dataverse migration at volume: mapping, SSIS with KingswaySoft, ADF and reconciliation.'],
-        '301': ['DL-301', 'Dynamics 365 Advanced Integration Program', 'You already know the platform. DL-301 takes you into Azure integration in both directions, security and monitoring.'],
-        '401': ['DL-401', 'CRM + Data + AI Architect Program (opens 2027)', 'DL-401 is built for architect moves. Until it opens, DL-301 is the best step, and we can talk through an architect plan on a free call.']
-      };
-      var k;
-      if (goal === 'consultant') k = '201';
-      else if (goal === 'migration') k = '211';
-      else if (goal === 'architect') k = (exp === '5-8' || exp === '8+') ? '401' : '301';
-      else if (goal === 'integration') k = '301';
-      else k = (exp === '0-2' || exp === '2-4') ? '101' : '301';
-      var p = P[k];
-      out.innerHTML = '<span class="prog-code">Recommended: ' + p[0] + '</span><h3>' + p[1] + '</h3><p>' + p[2] + '</p>'
-        + '<p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#roadmap">See the roadmap</a></p>';
+      if (!bg || !exp || !goal) return;
+      var r = pick(bg, exp, goal), p = P[r[0]], alt = P[r[1]];
+      var status = p.live ? '<span class="tag-live">Enrolling now</span>' : '<span class="soon">Opens 2027</span>';
+      var cta = p.live
+        ? '<a class="btn" href="contact.html">Book a free consultation</a>'
+        : '<a class="btn" href="contact.html">Join the waitlist</a>';
+      var bridge = (!p.live && alt.live) ? '<p class="note">Start now with ' + alt.code + ' while ' + p.code + ' opens; it builds directly toward it.</p>' : '';
+      out.innerHTML = '<p class="prog-code">Best match: ' + p.code + ' ' + status + '</p><h3>' + p.name + '</h3><p>' + p.why + '</p>'
+        + '<ul class="finder-facts"><li><b>Format</b> Live online · ' + p.fmt + '</li><li><b>Certification path</b> ' + p.cert + '</li><li><b>Time zones</b> IST sessions; ask for a slot that suits your country</li></ul>'
+        + bridge
+        + '<p class="note"><b>Also consider:</b> ' + alt.code + ' ' + alt.name + (alt.live ? '' : ' (opens 2027)') + '</p>'
+        + '<p class="btn-row">' + cta + ' <a class="btn ghost" href="#roadmap">See the roadmap</a></p>';
       out.hidden = false;
       out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop');
     });
