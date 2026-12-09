@@ -134,8 +134,8 @@ def arch_diagram():
         "fn":  (212, 326, "azure-functions", "Azure Functions"),
         "adf": (8, 466, "data-factory", "Data Factory"),
         "lake":(178, 466, "storage", "Data Lake"),
-        "lh":  (348, 466, "gen", "Lakehouse"),
-        "pbi": (518, 466, "gen", "Power BI"),
+        "lh":  (348, 466, "fabric", "Lakehouse"),
+        "pbi": (518, 466, "power-bi", "Power BI"),
     }
     def c(k, side):
         x, y = nodes[k][0], nodes[k][1]
@@ -162,10 +162,13 @@ def arch_diagram():
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
         out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
-    out.append('<text x="412" y="392" class="edge-t">Fabric Link</text><text x="560" y="392" class="edge-t">Direct</text>')
+    out.append('<text x="420" y="392" class="edge-t">Fabric Link</text><text x="560" y="392" class="edge-t">Direct</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
-        if icon == "gen":
+        if icon == "fabric":
+            ic = (f'<rect class="gi" x="{x+12}" y="{y+13}" width="32" height="32" rx="8"/>'
+                  f'<g transform="translate({x+16},{y+17})" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{GEN_GLYPH["fabric"]}</g>')
+        elif icon == "gen":
             ix, iy = x+12, y+13
             ic = GEN.format(x=ix, y=iy, a=ix+8, b=iy+10, c=iy+16, d=iy+22)
         else:
