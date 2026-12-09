@@ -5,6 +5,15 @@ import hashlib
 ROOT = Path(__file__).parent
 LINKEDIN = "https://www.linkedin.com/in/karthik-ithakota-5a1188149/"
 EMAIL = "datrislabs@gmail.com"
+ORG_LD = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DATRIS Labs","url":"https://datris.tech/",
+"logo":"https://datris.tech/assets/mark.svg","image":"https://datris.tech/assets/og.png","email":"datrislabs@gmail.com",
+"description":"Microsoft Dynamics 365, Power Platform, Azure integration, data engineering and AI consulting and training, delivered remotely.",
+"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},
+"founder":{"@type":"Person","name":"Karthik Ithakota","jobTitle":"Power Platform Solution Architect","sameAs":["https://www.linkedin.com/in/karthik-ithakota-5a1188149/"]},
+"knowsAbout":["Microsoft Dynamics 365","Power Platform","Dataverse","Azure Functions","Microsoft Fabric","Azure Databricks","Copilot Studio","Azure OpenAI","Data migration"],
+"sameAs":["https://www.linkedin.com/in/karthik-ithakota-5a1188149/","https://krish8714.github.io/"]}
+</script>"""
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
@@ -53,6 +62,7 @@ def page(file, title, description, body):
     nav = "\n".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{label}</a>' for href, label in NAV
     )
+    canonical = "https://datris.tech/" + ("" if file == "index.html" else file)
     full_title = "DATRIS Labs: CRM, Data and AI" if file == "index.html" else f"{title} | DATRIS Labs"
     html = f"""<!doctype html>
 <html lang="en">
@@ -65,6 +75,13 @@ def page(file, title, description, body):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:image" content="https://datris.tech/assets/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+{ORG_LD if file == "index.html" else ""}
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v={CSS_V}">
 <script>window.goatcounter = {{ path: function(p) {{ return 'datris.tech' + p; }} }};</script>
@@ -83,10 +100,10 @@ def page(file, title, description, body):
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
-<p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots from Hyderabad, India.</p></div>
+<p>CRM, Data and AI, built for real projects. Dynamics 365 consulting, training and AI pilots for teams worldwide, delivered remotely.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html">AI for CRM</a></div>
 <div><h4>Company</h4><a href="about.html">About</a><a href="use-cases.html">Use cases</a><a href="training.html">Training</a><a href="{BLOG}">Blog and series</a><a href="contact.html">Contact</a></div>
-<div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Hyderabad, India (IST)</span></div>
+<div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Remote &middot; Serving clients worldwide</span><span>Based in India (UTC+5:30)</span></div>
 </div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
 <script src="assets/site.js?v={CSS_V}" defer></script>
 </body>
@@ -524,7 +541,7 @@ ARCH_PHASES = "".join([
 
 page("training.html", "Training",
      "Live, hands-on training in Dynamics 365, Power Platform, data migration, data engineering and AI, built on one realistic lending project. Free guidance call.",
-     f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
+     f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
 <p class="eyebrow">Training programs</p>
 <h1>CRM, data and AI training, the way real projects work</h1>
@@ -717,7 +734,7 @@ page("about.html", "About",
 <div class="card"><h3>Ways to work together</h3>
 <ul><li>Architecture or solution review (fixed scope)</li><li>Hands-on build support for plugins, integrations or migrations</li><li>Part-time remote support alongside your team</li><li>Coaching for your in-house developers</li><li>AI pilot: a Copilot or agent on your Dataverse data</li></ul></div>
 <div class="card"><h3>Practical details</h3>
-<ul><li>Remote, based in Hyderabad (IST, UTC+5:30)</li><li>Overlap with Singapore, Gulf, UK and Europe working hours</li><li>Evening and weekend availability for part-time work</li><li>Confidentiality respected; NDA on request</li></ul></div>
+<ul><li>Remote delivery for clients in the UK, Europe, the Gulf, Singapore and Australia</li><li>Working-hours overlap with APAC, the Gulf, the UK and Europe; US calls by arrangement</li><li>Based in Hyderabad, India (UTC+5:30)</li><li>Evening and weekend availability for part-time work</li><li>Confidentiality respected; NDA on request</li></ul></div>
 </div>
 </div></section>
 
@@ -767,7 +784,7 @@ page("contact.html", "Contact",
 <label>Email<input type="email" name="email" required></label></div>
 <div class="row"><label>I'm interested in
 <select name="interest"><option>Consulting or a project</option><option>AI for CRM pilot</option><option>Training program</option><option>Mentoring or interview prep</option><option>Something else</option></select></label>
-<label>Country<input name="country" placeholder="e.g. India, Singapore, UK"></label></div>
+<label>Country<input name="country" placeholder="e.g. United Kingdom, UAE, Singapore, India"></label></div>
 <label>Message<textarea name="message" rows="6" required placeholder="Your role or company, what you need, and your timeline. Please keep client details general."></textarea></label>
 <button class="btn" type="submit">Send message</button>
 </form>
