@@ -284,10 +284,11 @@ page("index.html", "Home",
 <p class="eyebrow">Insights</p>
 <h2>Learn from our free series</h2>
 <p class="section-intro">Long-form guides written from real Dynamics 365 projects.</p>
-<div class="grid three">
+<div class="grid two">
 <a class="card insight" href="{BLOG}series/"><span>Series</span><h3>Dataverse Plugins, Built for Production</h3><p>From your first plugin to Custom APIs and AI agents.</p></a>
 <a class="card insight" href="{BLOG}series/"><span>Series</span><h3>Azure Functions with Dynamics 365</h3><p>Webhooks, Service Bus, Durable Functions and security.</p></a>
 <a class="card insight" href="{BLOG}series/"><span>Series</span><h3>CRM Data Migration</h3><p>From the first meeting to go-live weekend.</p></a>
+<a class="card insight" href="{BLOG}posts/data-engineering-for-crm/01-one-server-hdfs-data-lake/"><span>New series</span><h3>Data Engineering for CRM People</h3><p>From Dataverse to the lakehouse. Part 1: HDFS and the data lake.</p></a>
 </div>
 </div></section>
 
@@ -570,7 +571,7 @@ page("training.html", "Training",
 </div>
 <h3 style="margin-top:48px">Coming in 2027</h3>
 <div class="grid two more-progs">
-<div class="card"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p></div>
+<div class="card"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p><p class="note"><a href="{BLOG}posts/data-engineering-for-crm/01-one-server-hdfs-data-lake/">Start free: Data Engineering for CRM People, Part 1 &rarr;</a></p></div>
 <div class="card"><p class="prog-code">DL-311 <span class="soon">Coming</span></p><h3>Power BI and Fabric Analytics Program</h3><p>Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.</p><p class="note">8 weeks · 16 sessions · PL-300 and DP-600 aligned</p></div>
 <div class="card"><p class="prog-code">DL-321 <span class="soon">Coming</span></p><h3>AI Development Program</h3><p>Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.</p><p class="note">12 weeks · 24 sessions · AI-103 aligned</p></div>
 <div class="card"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · AB-100 aligned</p></div>
