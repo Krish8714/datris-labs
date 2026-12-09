@@ -192,9 +192,9 @@ page("index.html", "Home",
      "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration and AI for CRM. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
 <div>
-<p class="eyebrow">Dynamics 365 &middot; Data Engineering &middot; AI</p>
-<h1>CRM, Data Engineering and AI, built for real projects</h1>
-<p class="lead">DATRIS Labs builds Dynamics 365 solutions, connects them to Azure, turns CRM data into a governed lakehouse for analytics, and adds AI agents that are safe on your data. We also train the people who run them.</p>
+<p class="eyebrow">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
+<h1>Turn customer data into intelligent action</h1>
+<p class="lead">DATRIS Labs connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
 <div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Tap a box to learn more.</p></div>
