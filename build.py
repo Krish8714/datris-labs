@@ -203,7 +203,7 @@ page("index.html", "Home",
 <section class="trust"><div class="wrap stats">
 <div><b>4</b><span>live training programs</span></div>
 <div><b>3</b><span>practice areas: CRM, data engineering, AI</span></div>
-<div><b>6</b><span>published guide series</span></div>
+<div><b>8</b><span>published guide series</span></div>
 <div><b>1</b><span>lending system built end to end in every program</span></div>
 </div><p class="trust-lead">Led by a Microsoft-certified Power Platform Solution Architect. <a href="about.html">Meet the founder &rarr;</a></p></section>
 
@@ -681,7 +681,7 @@ page("about.html", "About",
 <div><b>8.5</b><span>years in IT</span></div>
 <div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
 <div><b>2</b><span>Microsoft certifications: Solution Architect Expert and Developer Associate</span></div>
-<div><b>6</b><span>long-form series published from real projects</span></div>
+<div><b>8</b><span>long-form series published from real projects</span></div>
 </div>
 </div></section>
 
