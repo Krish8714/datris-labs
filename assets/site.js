@@ -47,8 +47,8 @@
     'Azure Functions': ['Serverless · Azure Functions', 'Move heavy work out of CRM', 'Azure Functions and Durable Functions for long-running and high-volume work, secured with managed identity and Key Vault, with no secrets in settings.'],
     'Logic Apps': ['Low-code integration · Logic Apps', 'Connect ERPs, files and email', 'Logic Apps workflows for connector-heavy jobs like SFTP files, ERP sync and email, owned by IT in Azure, with retries and run history built in.'],
     'API Management': ['API gateway · Azure API Management', 'A secure front door for APIs', 'Partners reach Dataverse and Azure Functions through API Management: subscription keys, rate limits, request validation and monitoring in one place.'],
-    'Data Factory': ['Pipelines · Azure Data Factory', 'Move data at volume, reconciled', 'Data Factory pipelines that bring ERP, legacy and file data into the lake or into Dataverse, with incremental loads and record-by-record reconciliation.'],
-    'Data Lake': ['Storage · Azure Data Lake', 'One copy of your history', 'CRM history kept in open formats on ADLS Gen2 and OneLake, stored cheaply for years and ready for analytics and AI.'],
+    'Data Factory': ['Pipelines · Azure Data Factory', 'Move data at volume, reconciled', 'Data Factory pipelines that bring ERP, legacy and file data into ADLS Gen2 or into Dataverse, with incremental loads and record-by-record reconciliation.'],
+    'ADLS Gen2': ['Storage · Azure Data Lake Storage Gen2', 'One landing zone for raw data', 'ERP, legacy and file extracts land in ADLS Gen2 in open formats, then reach the lakehouse through a OneLake shortcut, with no second copy.'],
     'Lakehouse': ['Analytics · Fabric and Databricks', 'From raw tables to trusted data', 'Dataverse lands in the lakehouse through Fabric Link, then bronze, silver and gold layers turn it into tables the business can trust.'],
     'Power BI': ['Reporting · Power BI', 'Reports that don’t slow your CRM', 'Live views straight on Dataverse for today’s work, and the lakehouse for years of history and heavy analytics.']
   };
@@ -112,19 +112,20 @@
   /* 3e. What each connection does */
   var linkTheory = {
     'cs>dv': 'The agent reads Dataverse as knowledge and acts through Custom APIs, under the signed-in user’s security.',
-    'oai>dv': 'Records and documents are retrieved, trimmed to what the user may see, and sent to the model as grounding (RAG).',
+    'oai>dv': 'Grounding (RAG): Dataverse and lakehouse content is indexed in Azure AI Search, filtered to what the user may see, and sent to the model.',
     'aif>dv': 'Agents built in Foundry call Dataverse through the Web API or an MCP server, with their own app identity.',
+    'aif>oai': 'Foundry is where the Azure OpenAI models are deployed, evaluated and governed. Agents call them from there.',
     'd365>dv': 'Sales and Customer Service are model-driven apps: every form, view and rule sits on Dataverse tables.',
     'pa>dv': 'The Dataverse trigger fires on create, update or delete, filtered by columns; the flow writes back through the connector.',
     'dv>sb': 'A service endpoint posts the event to a queue asynchronously, so the user’s save stays fast even if Azure is slow.',
     'dv>fn': 'A webhook can call the Function directly; the Function writes back through the Web API using managed identity.',
     'sb>fn': 'A Service Bus trigger picks up each message, retries on failure, and dead-letters it after the max delivery count.',
-    'pa>la': 'Same workflow engine and connectors: Power Automate for business-owned flows, Logic Apps for IT-owned integrations in Azure.',
-    'la>apim': 'API Management publishes the Logic App (or a Function) as a governed API, with keys, rate limits and policies in front.',
+    'dv>la': 'Logic Apps use the Dataverse connector to react to changes and write back, for connector-heavy jobs owned by IT in Azure.',
+    'apim>la': 'Partner calls arrive at API Management first (keys, rate limits, validation), then route to a Logic App or a Function.',
     'dv>lh': 'Fabric Link exposes Dataverse tables to Fabric as Delta tables, kept in sync by the platform with no copy jobs to build.',
-    'dv>pbi': 'The Dataverse connector queries live data: right for today’s operational reports, not for years of history.',
-    'adf>lake': 'Pipelines copy ERP, legacy and file data into the lake on a schedule, usually incrementally with a watermark.',
-    'lake>lh': 'Raw files land in bronze, are cleaned into silver, and modelled into gold Delta tables.',
+    'dv>pbi': 'Live queries through the Dataverse connector: fine for small operational reports, but they hit service limits, so history goes through the lakehouse.',
+    'adf>lake': 'Pipelines copy ERP, legacy and file data into ADLS Gen2 on a schedule, usually incrementally with a watermark.',
+    'lake>lh': 'A OneLake shortcut exposes the ADLS files to the lakehouse; bronze is cleaned into silver and modelled into gold Delta tables.',
     'lh>pbi': 'Power BI reads the gold tables (Direct Lake in Fabric) for fast reports over the full history.'
   };
   var nodeLabel = function (k) { var n = archSvg && archSvg.querySelector('.node[data-k="' + k + '"] text'); return n ? n.textContent : k; };
@@ -153,7 +154,7 @@
     'API Management': ['A secure front door for APIs', 'One governed entry point for partners calling Dataverse and Azure Functions: keys, rate limits, validation and monitoring.', 'training.html#dl-301', 'DL-301'],
     'Data Factory': ['Data pipelines', 'Brings ERP, legacy and file data into the lake next to CRM data, at volume, reconciled record by record.', 'training.html#dl-221', 'DL-221'],
     'AI Foundry': ['Build and govern AI', 'Models, agents and evaluations managed in one place, with security built in.', 'training.html#dl-321', 'DL-321'],
-    'Data Lake': ['One copy of the truth', 'CRM history stored in open formats, ready for analytics and AI.', 'training.html#dl-221', 'DL-221'],
+    'ADLS Gen2': ['One copy of the truth', 'Raw ERP, legacy and file data stored in open formats in Azure Data Lake Storage Gen2.', 'training.html#dl-221', 'DL-221'],
     'Lakehouse': ['Analytics-ready data', 'Dataverse tables land here through Fabric Link (no copy jobs), then bronze, silver and gold layers turn them into trusted tables.', 'training.html#dl-221', 'DL-221'],
     'Power BI': ['Insight for the business', 'Reports straight on Dataverse for live views, or on the lakehouse for history and heavy analytics.', 'training.html#dl-311', 'DL-311']
   };

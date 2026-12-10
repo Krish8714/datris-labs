@@ -121,7 +121,7 @@ CTA = f"""<section class="block"><div class="wrap">
 
 
 def arch_diagram():
-    W, H = 780, 590
+    W, H = 780, 626
     NW, NH = 154, 58
     GEN = '<rect class="gi" x="{x}" y="{y}" width="32" height="32" rx="8"/><path d="M{a} {b}h16M{a} {c}h16M{a} {d}h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
     nodes = {
@@ -136,7 +136,7 @@ def arch_diagram():
         "la":  (428, 326, "logic-apps", "Logic Apps"),
         "apim":(594, 326, "api-management", "API Management"),
         "adf": (28, 466, "data-factory", "Data Factory"),
-        "lake":(198, 466, "storage", "Data Lake"),
+        "lake":(198, 466, "storage", "ADLS Gen2"),
         "lh":  (368, 466, "fabric", "Lakehouse"),
         "pbi": (538, 466, "power-bi", "Power BI"),
     }
@@ -148,20 +148,22 @@ def arch_diagram():
         if side[-1] in "-+":
             off = -50 if side[-1] == "-" else 50
             side = side[:-1]
-        return {"t": (x+NW/2+off, y), "b": (x+NW/2+off, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
-    edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),
+        return {"t": (x+NW/2+off, y), "b": (x+NW/2+off, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2), "rb": (x+NW, y+NH-8)}[side]
+    edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),("aif","l","oai","r"),
              ("d365","r","dv","l"),("pa","l","dv","r"),
-             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),("pa","b","la","t"),("la","r","apim","l"),
+             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),("dv","rb","la","t"),("apim","l","la","r"),
              ("dv","b+","lh","t"),("dv","b+","pbi","t"),
              ("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
-    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus, Azure Functions, Logic Apps and API Management; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: Copilot Studio and AI Foundry agents, with models from Azure OpenAI, grounded on Dataverse; Dynamics 365 and Power Automate on Dataverse; outbound integration from Dataverse through Service Bus to Azure Functions, and Logic Apps using the Dataverse connector; inbound partner calls through API Management to Logic Apps; ERP, partner APIs and the credit bureau outside; Dataverse to the lakehouse through Fabric Link and to Power BI live; Data Factory brings ERP, legacy and file data into ADLS Gen2; identity, Key Vault, monitoring, DevOps and Purview across every layer.">']
     bands = [(14,"AI & AGENTS"),(154,"CRM CORE"),(294,"INTEGRATION"),(434,"DATA ENGINEERING")]
     for y,label in bands:
         out.append(f'<rect x="2" y="{y}" width="{W-4}" height="124" rx="16" class="band"/>')
         out.append(f'<text x="18" y="{y+20}" class="band-t">{label}</text>')
     for a,sa,b,sb in edges:
         x1,y1 = c(a,sa); x2,y2 = c(b,sb)
-        if sa == "b+":
+        if sa == "rb":
+            d = f"M{x1},{y1} C{x1+40},{y1} {x2},{y1+20} {x2},{y2}"
+        elif sa == "b+":
             d = f"M{x1},{y1} L{x1},426 C{x1},450 {x2},442 {x2},{y2}"
         elif sa in ("b","t") and abs(x1-x2) > 2:
             my = (y1+y2)/2
@@ -169,7 +171,12 @@ def arch_diagram():
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
         out.append(f'<g class="link" data-a="{a}" data-b="{b}"><path d="{d}" class="edge"/><path d="{d}" class="flow"/></g>')
-    out.append('<text x="418" y="412" class="edge-t">Fabric Link</text><text x="540" y="438" class="edge-t">Direct</text>')
+    out.append('<text x="404" y="410" text-anchor="end" class="edge-t">Fabric Link</text><text x="540" y="438" class="edge-t">Direct (live)</text>'
+               '<text x="440" y="406" class="edge-t ext">&#8644; ERP, partner APIs, credit bureau</text>'
+               '<text x="34" y="547" class="edge-t ext">&#8593; ERP, legacy SQL, files</text>')
+    out.append(f'<rect x="2" y="570" width="{W-4}" height="50" rx="14" class="band rail"/>'
+               '<text x="18" y="590" class="band-t">ACROSS EVERY LAYER</text>'
+               '<text x="18" y="610" class="rail-t">Entra ID &#183; Managed identity &#183; Key Vault &#183; Application Insights &#183; Azure DevOps &#183; Purview</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
         if icon == "fabric":

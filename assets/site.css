@@ -464,3 +464,7 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .hc-links li b { display: block; color: var(--navy-deep); font-size: 13px; letter-spacing: .02em; }
 .hc-links li.more { border-left-color: var(--line); font-style: italic; }
 .hero-copy .lead { margin-bottom: 18px; }
+
+.arch .edge-t.ext { fill: var(--navy); font-weight: 700; }
+.arch .band.rail { fill: #eef3f9; }
+.arch .rail-t { font: 600 13px Inter, system-ui, sans-serif; fill: var(--navy-deep); }
