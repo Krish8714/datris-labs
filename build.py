@@ -133,6 +133,7 @@ def arch_diagram():
         "pa":  (486, 186, "power-automate", "Power Automate"),
         "sb":  (30, 326, "service-bus", "Service Bus"),
         "fn":  (212, 326, "azure-functions", "Azure Functions"),
+        "la":  (486, 326, "logic-apps", "Logic Apps"),
         "adf": (8, 466, "data-factory", "Data Factory"),
         "lake":(178, 466, "storage", "Data Lake"),
         "lh":  (348, 466, "fabric", "Lakehouse"),
@@ -147,23 +148,25 @@ def arch_diagram():
         return {"t": (x+NW/2+off, y), "b": (x+NW/2+off, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
     edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),
              ("d365","r","dv","l"),("pa","l","dv","r"),
-             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),
+             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),("pa","b","la","t"),
              ("dv","b+","lh","t"),("dv","b+","pbi","t"),
              ("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
-    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus and Azure Functions; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus, Azure Functions and Logic Apps; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
     bands = [(14,"AI & AGENTS"),(154,"CRM CORE"),(294,"INTEGRATION"),(434,"DATA ENGINEERING")]
     for y,label in bands:
         out.append(f'<rect x="2" y="{y}" width="{W-4}" height="124" rx="16" class="band"/>')
         out.append(f'<text x="18" y="{y+20}" class="band-t">{label}</text>')
     for a,sa,b,sb in edges:
         x1,y1 = c(a,sa); x2,y2 = c(b,sb)
-        if sa in ("b","t") and abs(x1-x2) > 2:
+        if sa == "b+":
+            d = f"M{x1},{y1} L{x1},426 C{x1},450 {x2},442 {x2},{y2}"
+        elif sa in ("b","t") and abs(x1-x2) > 2:
             my = (y1+y2)/2
             d = f"M{x1},{y1} C{x1},{my} {x2},{my} {x2},{y2}"
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
         out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
-    out.append('<text x="420" y="392" class="edge-t">Fabric Link</text><text x="560" y="392" class="edge-t">Direct</text>')
+    out.append('<text x="398" y="412" class="edge-t">Fabric Link</text><text x="520" y="438" class="edge-t">Direct</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
         if icon == "fabric":
