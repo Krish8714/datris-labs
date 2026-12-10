@@ -56,7 +56,7 @@ def tech_grid():
 TECH_GRID = tech_grid()
 
 
-CSS_V = hashlib.md5((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
+CSS_V = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 def page(file, title, description, body):
     nav = "\n".join(

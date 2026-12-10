@@ -43,6 +43,8 @@
     'Power Automate': ['Process automation', 'Long-running business processes that do not belong in code.', 'services.html'],
     'Service Bus': ['Reliable messaging', 'No lost messages: retries and dead-letter queues between Dynamics 365 and other systems.', 'use-cases.html'],
     'Azure Functions': ['Integration logic in Azure', 'Heavy or long-running work moved out of plugins, secured with managed identity.', 'use-cases.html'],
+    'Logic Apps': ['Low-code integration in Azure', 'Connector-based workflows between Dynamics 365, ERPs, email and files, with retries and run history built in.', 'services.html'],
+    'API Management': ['A secure front door for APIs', 'One governed entry point for partners calling Dataverse and Azure Functions: keys, rate limits, validation and monitoring.', 'services.html'],
     'Data Factory': ['Data pipelines', 'Brings ERP, legacy and file data into the lake next to CRM data, at volume, reconciled record by record.', 'use-cases.html'],
     'AI Foundry': ['Build and govern AI', 'Models, agents and evaluations managed in one place, with security built in.', 'services.html'],
     'Data Lake': ['One copy of the truth', 'CRM history stored in open formats, ready for analytics and AI.', 'services.html'],
