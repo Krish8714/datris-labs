@@ -36,20 +36,20 @@
 
   /* 3. Interactive architecture diagram */
   var info = {
-    'Copilot Studio': ['AI agents on CRM data', 'Agents grounded on Dataverse that act only through approved Custom APIs.', 'use-cases.html'],
-    'Azure OpenAI': ['AI with your own data', 'Retrieval over CRM records and documents, with security and cost controls.', 'use-cases.html'],
-    'Dynamics 365': ['The CRM apps', 'Sales and service apps designed around how your teams really work.', 'services.html'],
-    'Dataverse': ['The data platform at the centre', 'Data model, security, plugins and Custom APIs: where business rules must live.', 'use-cases.html'],
-    'Power Automate': ['Process automation', 'Long-running business processes that do not belong in code.', 'services.html'],
-    'Service Bus': ['Reliable messaging', 'No lost messages: retries and dead-letter queues between Dynamics 365 and other systems.', 'use-cases.html'],
-    'Azure Functions': ['Integration logic in Azure', 'Heavy or long-running work moved out of plugins, secured with managed identity.', 'use-cases.html'],
-    'Logic Apps': ['Low-code integration in Azure', 'Connector-based workflows between Dynamics 365, ERPs, email and files, with retries and run history built in.', 'services.html'],
-    'API Management': ['A secure front door for APIs', 'One governed entry point for partners calling Dataverse and Azure Functions: keys, rate limits, validation and monitoring.', 'services.html'],
-    'Data Factory': ['Data pipelines', 'Brings ERP, legacy and file data into the lake next to CRM data, at volume, reconciled record by record.', 'use-cases.html'],
-    'AI Foundry': ['Build and govern AI', 'Models, agents and evaluations managed in one place, with security built in.', 'services.html'],
-    'Data Lake': ['One copy of the truth', 'CRM history stored in open formats, ready for analytics and AI.', 'services.html'],
-    'Lakehouse': ['Analytics-ready data', 'Dataverse tables land here through Fabric Link (no copy jobs), then bronze, silver and gold layers turn them into trusted tables.', 'services.html'],
-    'Power BI': ['Insight for the business', 'Reports straight on Dataverse for live views, or on the lakehouse for history and heavy analytics.', 'services.html']
+    'Copilot Studio': ['AI agents on CRM data', 'Agents grounded on Dataverse that act only through approved Custom APIs.', 'training.html#dl-201', 'DL-201'],
+    'Azure OpenAI': ['AI with your own data', 'Retrieval over CRM records and documents, with security and cost controls.', 'training.html#dl-321', 'DL-321'],
+    'Dynamics 365': ['The CRM apps', 'Sales and service apps designed around how your teams really work.', 'training.html#dl-101', 'DL-101'],
+    'Dataverse': ['The data platform at the centre', 'Data model, security, plugins and Custom APIs: where business rules must live.', 'training.html#dl-101', 'DL-101'],
+    'Power Automate': ['Process automation', 'Long-running business processes that do not belong in code.', 'training.html#dl-201', 'DL-201'],
+    'Service Bus': ['Reliable messaging', 'No lost messages: retries and dead-letter queues between Dynamics 365 and other systems.', 'training.html#dl-301', 'DL-301'],
+    'Azure Functions': ['Integration logic in Azure', 'Heavy or long-running work moved out of plugins, secured with managed identity.', 'training.html#dl-301', 'DL-301'],
+    'Logic Apps': ['Low-code integration in Azure', 'Connector-based workflows between Dynamics 365, ERPs, email and files, with retries and run history built in.', 'training.html#dl-301', 'DL-301'],
+    'API Management': ['A secure front door for APIs', 'One governed entry point for partners calling Dataverse and Azure Functions: keys, rate limits, validation and monitoring.', 'training.html#dl-301', 'DL-301'],
+    'Data Factory': ['Data pipelines', 'Brings ERP, legacy and file data into the lake next to CRM data, at volume, reconciled record by record.', 'training.html#dl-221', 'DL-221'],
+    'AI Foundry': ['Build and govern AI', 'Models, agents and evaluations managed in one place, with security built in.', 'training.html#dl-321', 'DL-321'],
+    'Data Lake': ['One copy of the truth', 'CRM history stored in open formats, ready for analytics and AI.', 'training.html#dl-221', 'DL-221'],
+    'Lakehouse': ['Analytics-ready data', 'Dataverse tables land here through Fabric Link (no copy jobs), then bronze, silver and gold layers turn them into trusted tables.', 'training.html#dl-221', 'DL-221'],
+    'Power BI': ['Insight for the business', 'Reports straight on Dataverse for live views, or on the lakehouse for history and heavy analytics.', 'training.html#dl-311', 'DL-311']
   };
   var svg = document.querySelector('.arch');
   var cap = document.querySelector('.hv-cap');
@@ -62,10 +62,13 @@
       var show = function () {
         svg.querySelectorAll('.node').forEach(function (x) { x.classList.remove('active'); });
         g.classList.add('active');
-        cap.innerHTML = '<b>' + d[0] + '</b> ' + d[1] + ' <a href="' + d[2] + '">Learn more &rarr;</a>';
+        cap.innerHTML = '<b>' + d[0] + '</b> ' + d[1] + ' <a href="' + d[2] + '">Click to see the ' + d[3] + ' program &rarr;</a>';
         cap.classList.add('on');
       };
-      g.addEventListener('mouseenter', show); g.addEventListener('focus', show); g.addEventListener('click', show);
+      g.setAttribute('role', 'link'); g.setAttribute('aria-label', name + ': see the ' + d[3] + ' program');
+      var go = function () { window.location.href = d[2]; };
+      g.addEventListener('mouseenter', show); g.addEventListener('focus', show); g.addEventListener('click', go);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
     svg.addEventListener('mouseleave', function () {
       svg.querySelectorAll('.node').forEach(function (x) { x.classList.remove('active'); });

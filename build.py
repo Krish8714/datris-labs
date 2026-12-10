@@ -224,7 +224,7 @@ page("index.html", "Home",
 <p class="lead">DATRIS Labs connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
 </div>
-<div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Tap a box to learn more.</p></div>
+<div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Hover a box to learn more, click it to see the matching program.</p></div>
 </div></section>
 
 <section class="trust"><div class="wrap stats">
@@ -456,15 +456,15 @@ RM_301 = "".join([
    "Move work out of Dataverse to Azure without losing a message.",
    "Architecture portfolio: an outbound diagram you can walk through in interviews."),
  ms("3","Inbound integration and security","Weeks 5–6 · Sessions 9–12",[
-   ("Module 7 · Inbound APIs","HTTP-triggered Functions, upsert by alternate key, API Management"),
-   ("Module 8 · Scheduled sync","Timer triggers, delta tokens, Logic Apps for low-code cases"),
-   ("Module 9 · No secrets","Managed identity, Key Vault, Send-only keys, least-privilege app users")],
+   ("Module 7 · Inbound APIs","HTTP-triggered Functions, upsert by alternate key, API Management as the partner front door: products, subscription keys, rate limits, request validation"),
+   ("Module 8 · Scheduled sync","Timer triggers, delta tokens, Logic Apps for connector-heavy jobs (SFTP, ERP, email), and when to pick Power Automate, Logic Apps or Functions"),
+   ("Module 9 · No secrets","Managed identity (including API Management and Logic Apps), Key Vault, Send-only keys, least-privilege app users")],
    "Build inbound and outbound paths that are secure and auditable.",
    "Resume rewritten for senior developer and integration lead roles."),
  ms("4","Operations and capstone","Weeks 7–8 · Sessions 13–16",[
-   ("Module 10 · Monitoring","Application Insights, correlation from Dataverse to Azure, alerts"),
+   ("Module 10 · Monitoring","Application Insights, API Management analytics, Logic Apps run history, correlation from Dataverse to Azure, alerts"),
    ("Module 11 · ALM for integrations","One Azure DevOps pipeline for solutions and Functions"),
-   ("Module 12 · Capstone and mock interview","An integration hub end to end, then an integration design round")],
+   ("Module 12 · Capstone and mock interview","An integration hub end to end (API Management in front, Functions, Service Bus and a Logic App), then an integration design round")],
    "Own integrations from design to monitoring in production.",
    "Interview-ready for senior and lead roles: mock interview done, certificate issued, trainer recommendation."),
 ])
@@ -477,7 +477,7 @@ RM_201 = "".join([
    "LinkedIn headline and About as a Power Platform consultant."),
  ms("2","Automation","Weeks 3–4 · Sessions 5–8",[
    ("Module 4 · Power Automate essentials","Triggers, filter rows, conditions, approvals, error handling"),
-   ("Module 5 · Flow patterns","Child flows, connection references, environment variables"),
+   ("Module 5 · Flow patterns","Child flows, connection references, environment variables, and when a flow should become a Logic App"),
    ("Module 6 · RPA and AI Builder","Desktop flows and reading documents with AI Builder")],
    "Build flows that survive production: filtered, approved, retried and logged.",
    "First portfolio post: a flow you built and the problem it solved."),
@@ -580,25 +580,25 @@ page("training.html", "DATRIS Academy",
 <p class="eyebrow">Programs</p>
 <h2>Choose your program</h2>
 <div class="grid two">
-<div class="card accent"><p class="prog-code">DL-101</p><h3>Dynamics 365 CE Developer Program</h3>
+<div class="card accent" id="dl-101"><p class="prog-code">DL-101</p><h3>Dynamics 365 CE Developer Program</h3>
 <p>For developers with 0 to 3 years</p>
 <p class="price">Fee on request</p>
 <ul><li>Dataverse, security, model-driven apps, FetchXML</li><li>JavaScript, TypeScript and an intro to PCF</li><li>C# plugins, custom workflow activities, Custom APIs</li><li>Power Automate, canvas apps, Power Pages, Copilot Studio</li><li>Web API, Azure basics, ALM, then a capstone project and mock interviews</li></ul>
 <p class="note">4 milestones · 12 modules · 20 live sessions · Next batch planned for March 2027. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
-<div class="card accent"><p class="prog-code">DL-301</p><h3>Dynamics 365 Advanced Integration Program</h3>
+<div class="card accent" id="dl-301"><p class="prog-code">DL-301</p><h3>Dynamics 365 Advanced Integration Program</h3>
 <p>For CRM developers with 3+ years moving to senior and lead roles</p>
 <p class="price">Fee on request</p>
-<ul><li>Web API at scale, plugins and Custom APIs built for volume</li><li>Outbound: Service Bus, Azure Functions, Durable Functions</li><li>Inbound: partner APIs, API Management, scheduled sync</li><li>Retries, dead-letter queues, managed identity and Key Vault</li><li>Monitoring, Azure DevOps ALM, capstone and a mock design interview</li></ul>
+<ul><li>Web API at scale, plugins and Custom APIs built for volume</li><li>Outbound: Service Bus, Azure Functions, Durable Functions</li><li>Inbound: partner APIs behind API Management, scheduled sync with Logic Apps</li><li>Retries, dead-letter queues, managed identity and Key Vault</li><li>Monitoring, Azure DevOps ALM, capstone and a mock design interview</li></ul>
 <p class="note">4 milestones · 12 modules · 16 live sessions. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Discuss the program</a></p></div>
-<div class="card accent"><p class="prog-code">DL-201</p><h3>Power Platform and Copilot Studio Program</h3>
+<div class="card accent" id="dl-201"><p class="prog-code">DL-201</p><h3>Power Platform and Copilot Studio Program</h3>
 <p>For functional consultants, business analysts and makers</p>
 <p class="price">Fee on request</p>
 <ul><li>Power Platform map, Dataverse data model and security</li><li>Model-driven apps, business process flows and business rules</li><li>Power Automate: approvals, error handling, child flows, AI Builder</li><li>Canvas apps, Power Pages portals and Copilot Studio agents</li><li>ALM with pipelines, governance and DLP, then a capstone and mock interviews</li></ul>
 <p class="note">4 milestones · 12 modules · 16 live sessions · PL-200 aligned. <a href="#roadmap">See the roadmap &rarr;</a></p>
 <p class="btn-row" style="margin-top:16px"><a class="btn" href="contact.html">Reserve a seat</a></p></div>
-<div class="card accent"><p class="prog-code">DL-211</p><h3>CRM Data Migration Program</h3>
+<div class="card accent" id="dl-211"><p class="prog-code">DL-211</p><h3>CRM Data Migration Program</h3>
 <p>For CRM, SQL and ETL developers joining migration projects</p>
 <p class="price">Fee on request</p>
 <ul><li>Migration strategy, scope and what to leave behind</li><li>SQL profiling, mapping, load order and staging design</li><li>SSIS with KingswaySoft and Azure Data Factory, parallel loads at volume</li><li>Code for special cases: ownership, statuses, notes and attachments</li><li>Error handling, reconciliation, a timed cutover and a full capstone</li></ul>
@@ -607,10 +607,10 @@ page("training.html", "DATRIS Academy",
 </div>
 <h3 style="margin-top:48px">Coming in 2027</h3>
 <div class="grid two more-progs">
-<div class="card"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p><p class="note"><a href="{BLOG}posts/data-engineering-for-crm/01-one-server-hdfs-data-lake/">Start free: Data Engineering for CRM People, Part 1 &rarr;</a></p></div>
-<div class="card"><p class="prog-code">DL-311 <span class="soon">Coming</span></p><h3>Power BI and Fabric Analytics Program</h3><p>Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.</p><p class="note">8 weeks · 16 sessions · PL-300 and DP-600 aligned</p></div>
-<div class="card"><p class="prog-code">DL-321 <span class="soon">Coming</span></p><h3>AI Development Program</h3><p>Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.</p><p class="note">12 weeks · 24 sessions · AI-103 aligned</p></div>
-<div class="card"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration, a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · AB-100 aligned</p></div>
+<div class="card" id="dl-221"><p class="prog-code">DL-221 <span class="soon">Coming</span></p><h3>Data Engineering Program</h3><p>Fabric and Databricks lakehouse: SQL, Python, PySpark, Delta Lake, Unity Catalog, Lakeflow, ADF and CI/CD.</p><p class="note">12 weeks · 24 sessions · DP-700 aligned</p><p class="note"><a href="{BLOG}posts/data-engineering-for-crm/01-one-server-hdfs-data-lake/">Start free: Data Engineering for CRM People, Part 1 &rarr;</a></p></div>
+<div class="card" id="dl-311"><p class="prog-code">DL-311 <span class="soon">Coming</span></p><h3>Power BI and Fabric Analytics Program</h3><p>Power Query, star schemas, DAX, row-level security, Direct Lake and enterprise BI on Fabric.</p><p class="note">8 weeks · 16 sessions · PL-300 and DP-600 aligned</p></div>
+<div class="card" id="dl-321"><p class="prog-code">DL-321 <span class="soon">Coming</span></p><h3>AI Development Program</h3><p>Azure OpenAI and AI Foundry, RAG with Azure AI Search, agents with tools and MCP, evaluation, guardrails and LLMOps.</p><p class="note">12 weeks · 24 sessions · AI-103 aligned</p></div>
+<div class="card" id="dl-401"><p class="prog-code">DL-401 <span class="soon">Coming</span></p><h3>CRM + Data + AI Architect Program</h3><p>Design Dynamics 365, Azure integration (Functions, Service Bus, Logic Apps, API Management), a lakehouse and AI agents as one platform, and defend it in architect interviews.</p><p class="note">12 weeks · 24 sessions · AB-100 aligned</p></div>
 </div>
 <p class="note" style="margin-top:16px">These programs open during 2027. <a href="contact.html">Ask to be told when they open &rarr;</a></p>
 </div></section>
