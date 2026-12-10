@@ -30,6 +30,9 @@ a { color: var(--navy); }
 .brand img { width: 40px; height: auto; }
 .brand b { font-size: 20px; letter-spacing: 0.06em; color: var(--navy); }
 .brand span { font-size: 20px; letter-spacing: 0.06em; color: var(--slate); font-weight: 600; }
+.brand .brand-text { display: flex; flex-direction: column; line-height: 1.1; font-size: inherit; letter-spacing: normal; }
+.brand .brand-name { display: flex; gap: 6px; align-items: baseline; font-size: inherit; letter-spacing: normal; }
+.brand .brand-tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); font-weight: 500; margin-top: 3px; }
 .nav { display: flex; gap: 22px; font-size: 15px; }
 .nav a { color: var(--ink-soft); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--navy); font-weight: 600; }
