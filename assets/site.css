@@ -388,3 +388,9 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 #programs .card { scroll-margin-top: 90px; }
 #programs .card:target { outline: 3px solid var(--orange, #e08a2c); outline-offset: 4px; animation: dl-flash 1.6s ease-out 1; }
 @keyframes dl-flash { 0% { box-shadow: 0 0 0 10px rgba(224,138,44,.35); } 100% { box-shadow: 0 0 0 0 rgba(224,138,44,0); } }
+
+/* hero copy swaps with the hovered diagram box */
+.hero-copy { min-height: 400px; }
+.hero-copy > * { transition: opacity .14s ease, transform .14s ease; }
+.hero-copy.swap > * { opacity: 0; transform: translateY(4px); }
+@media (max-width: 860px) { .hero-copy { min-height: 0; } }

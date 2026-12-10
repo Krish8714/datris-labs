@@ -34,6 +34,41 @@
     }
   });
 
+
+  /* 3b. Hero copy follows the hovered technology */
+  var hero = {
+    'Copilot Studio': ['AI agents · Copilot Studio', 'Agents that work inside your CRM', 'Copilot Studio agents grounded on Dataverse data, acting only through approved Custom APIs, under the right user’s security, with a human in the loop where it matters.'],
+    'Azure OpenAI': ['Generative AI · Azure OpenAI', 'AI that answers from your own data', 'Retrieval over CRM records and documents with Azure OpenAI, with security trimming, cost controls and answers you can trace back to the source.'],
+    'AI Foundry': ['AI platform · Azure AI Foundry', 'Build, test and govern AI', 'Models, agents and evaluations managed in Azure AI Foundry, with guardrails and monitoring in place before anything reaches your users.'],
+    'Dynamics 365': ['CRM · Dynamics 365', 'CRM shaped around your teams', 'Sales and customer service apps designed from real processes: clean data models, role-based forms and views, and business process flows people actually follow.'],
+    'Dataverse': ['Data platform · Dataverse', 'Rules no app can bypass', 'Data model, security, plugins and Custom APIs in Dataverse, so every app, flow, integration and AI agent follows the same business rules.'],
+    'Power Automate': ['Automation · Power Automate', 'Automate without fragile flows', 'Approvals, notifications and long-running processes in Power Automate, built with error handling, secure outputs and the right triggers from day one.'],
+    'Service Bus': ['Messaging · Azure Service Bus', 'Integrations that never lose data', 'Service Bus queues between Dynamics 365 and other systems, with retries, dead-letter queues and duplicate checks, so an outage never means lost records.'],
+    'Azure Functions': ['Serverless · Azure Functions', 'Move heavy work out of CRM', 'Azure Functions and Durable Functions for long-running and high-volume work, secured with managed identity and Key Vault, with no secrets in settings.'],
+    'Logic Apps': ['Low-code integration · Logic Apps', 'Connect ERPs, files and email', 'Logic Apps workflows for connector-heavy jobs like SFTP files, ERP sync and email, owned by IT in Azure, with retries and run history built in.'],
+    'API Management': ['API gateway · Azure API Management', 'A secure front door for APIs', 'Partners reach Dataverse and Azure Functions through API Management: subscription keys, rate limits, request validation and monitoring in one place.'],
+    'Data Factory': ['Pipelines · Azure Data Factory', 'Move data at volume, reconciled', 'Data Factory pipelines that bring ERP, legacy and file data into the lake or into Dataverse, with incremental loads and record-by-record reconciliation.'],
+    'Data Lake': ['Storage · Azure Data Lake', 'One copy of your history', 'CRM history kept in open formats on ADLS Gen2 and OneLake, stored cheaply for years and ready for analytics and AI.'],
+    'Lakehouse': ['Analytics · Fabric and Databricks', 'From raw tables to trusted data', 'Dataverse lands in the lakehouse through Fabric Link, then bronze, silver and gold layers turn it into tables the business can trust.'],
+    'Power BI': ['Reporting · Power BI', 'Reports that don’t slow your CRM', 'Live views straight on Dataverse for today’s work, and the lakehouse for years of history and heavy analytics.']
+  };
+  var hcEye = document.getElementById('hc-eye'), hcH1 = document.getElementById('hc-h1'),
+      hcLead = document.getElementById('hc-lead'), hcB2 = document.getElementById('hc-b2'),
+      hcBox = document.querySelector('.hero-copy');
+  var heroDefault = hcEye ? [hcEye.innerHTML, hcH1.innerHTML, hcLead.innerHTML, hcB2.innerHTML, hcB2.getAttribute('href')] : null;
+  var heroCur = null;
+  var setHero = function (v) {
+    if (!heroDefault) return;
+    var key = v ? v[1] : null;
+    if (key === heroCur) return; heroCur = key;
+    hcBox.classList.add('swap');
+    setTimeout(function () {
+      if (v) { hcEye.textContent = v[0]; hcH1.textContent = v[1]; hcLead.textContent = v[2]; hcB2.textContent = v[3]; hcB2.setAttribute('href', v[4]); }
+      else { hcEye.innerHTML = heroDefault[0]; hcH1.innerHTML = heroDefault[1]; hcLead.innerHTML = heroDefault[2]; hcB2.innerHTML = heroDefault[3]; hcB2.setAttribute('href', heroDefault[4]); }
+      hcBox.classList.remove('swap');
+    }, reduce ? 0 : 140);
+  };
+
   /* 3. Interactive architecture diagram */
   var info = {
     'Copilot Studio': ['AI agents on CRM data', 'Agents grounded on Dataverse that act only through approved Custom APIs.', 'training.html#dl-201', 'DL-201'],
@@ -62,8 +97,10 @@
       var show = function () {
         svg.querySelectorAll('.node').forEach(function (x) { x.classList.remove('active'); });
         g.classList.add('active');
-        cap.innerHTML = '<b>' + d[0] + '</b> ' + d[1] + ' <a href="' + d[2] + '">Click to see the ' + d[3] + ' program &rarr;</a>';
+        cap.innerHTML = (hcBox ? '<b>' + name + '</b> &middot; ' : '<b>' + d[0] + '</b> ' + d[1] + ' ') + '<a href="' + d[2] + '">Click to see the ' + d[3] + ' program &rarr;</a>';
         cap.classList.add('on');
+        var h = hero[name];
+        if (h) setHero([h[0], h[1], h[2], 'See the ' + d[3] + ' program', d[2]]);
       };
       g.setAttribute('role', 'link'); g.setAttribute('aria-label', name + ': see the ' + d[3] + ' program');
       var go = function () { window.location.href = d[2]; };
@@ -75,6 +112,9 @@
       cap.innerHTML = defaultCap; cap.classList.remove('on');
     });
   }
+
+  var heroSec = document.querySelector('.hero');
+  if (heroSec) heroSec.addEventListener('mouseleave', function () { setHero(null); });
 
   /* 4. Program finder */
   var f = document.getElementById('finder');

@@ -218,11 +218,11 @@ def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" vie
 page("index.html", "Home",
      "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration, data engineering and AI. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
-<div>
-<p class="eyebrow">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
-<h1>Turn customer data into intelligent action</h1>
-<p class="lead">DATRIS Labs connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
-<p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" href="services.html">Explore services</a></p>
+<div class="hero-copy" aria-live="polite">
+<p class="eyebrow" id="hc-eye">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
+<h1 id="hc-h1">Turn customer data into intelligent action</h1>
+<p class="lead" id="hc-lead">DATRIS Labs connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
+<p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" id="hc-b2" href="services.html">Explore services</a></p>
 </div>
 <div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Hover a box to learn more, click it to see the matching program.</p></div>
 </div></section>
