@@ -64,6 +64,7 @@ def page(file, title, description, body):
     )
     canonical = "https://datris.tech/" + ("" if file == "index.html" else file)
     full_title = "DATRIS Labs: CRM, Data and AI" if file == "index.html" else f"{title} | DATRIS Labs"
+    brand_word = "LABS" if file == "training.html" else "TECH"
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -89,7 +90,7 @@ def page(file, title, description, body):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>{brand_word}</span></a>
 <nav class="nav">
 {nav}
 <a class="nav-cta" href="contact.html"{' aria-current="page"' if file == "contact.html" else ""}>Get in touch</a>
@@ -99,7 +100,7 @@ def page(file, title, description, body):
 {body}
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
-<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>LABS</span></a>
+<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><b>DATRIS</b><span>{brand_word}</span></a>
 <p>CRM, Data and AI, built for real projects. A Microsoft-focused consulting firm for CRM, data engineering and AI, with DATRIS Academy as its training arm. Serving clients worldwide.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html#from-scratch">Data engineering</a><a href="services.html#from-scratch">AI development</a></div>
 <div><h4>Company</h4><a href="about.html">About us</a><a href="about.html#mission">Mission and values</a><a href="use-cases.html">Use cases</a><a href="training.html">DATRIS Academy</a><a href="{BLOG}">Insights and series</a><a href="contact.html">Contact</a></div>
