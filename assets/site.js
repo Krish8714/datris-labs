@@ -56,7 +56,7 @@
       hcLead = document.getElementById('hc-lead'), hcB2 = document.getElementById('hc-b2'),
       hcBox = document.querySelector('.hero-copy');
   var heroDefault = hcEye ? [hcEye.innerHTML, hcH1.innerHTML, hcLead.innerHTML, hcB2.innerHTML, hcB2.getAttribute('href')] : null;
-  var heroCur = null;
+  var heroCur = null, pinnedUntil = 0;
   var setHero = function (v) {
     if (!heroDefault) return;
     var key = v ? v[1] : null;
@@ -67,6 +67,43 @@
       else { hcEye.innerHTML = heroDefault[0]; hcH1.innerHTML = heroDefault[1]; hcLead.innerHTML = heroDefault[2]; hcB2.innerHTML = heroDefault[3]; hcB2.setAttribute('href', heroDefault[4]); }
       hcBox.classList.remove('swap');
     }, reduce ? 0 : 140);
+  };
+
+
+  /* 3c. Light up a path through the diagram */
+  var archSvg = document.querySelector('.arch');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var clearLight = function () {
+    if (!archSvg) return;
+    archSvg.classList.remove('lighting');
+    archSvg.querySelectorAll('.lit').forEach(function (x) { x.classList.remove('lit'); });
+    archSvg.querySelectorAll('.dot').forEach(function (x) { x.remove(); });
+  };
+  var lightUp = function (keys, mode) {
+    if (!archSvg) return;
+    clearLight();
+    var set = {}; keys.forEach(function (k) { set[k] = true; });
+    var links = archSvg.querySelectorAll('.link');
+    if (mode === 'node') {
+      links.forEach(function (l) {
+        if (l.dataset.a === keys[0]) set[l.dataset.b] = true;
+        if (l.dataset.b === keys[0]) set[l.dataset.a] = true;
+      });
+    }
+    archSvg.classList.add('lighting');
+    archSvg.querySelectorAll('.node').forEach(function (n) { if (set[n.dataset.k]) n.classList.add('lit'); });
+    links.forEach(function (l) {
+      var on = mode === 'node' ? (l.dataset.a === keys[0] || l.dataset.b === keys[0]) : (set[l.dataset.a] && set[l.dataset.b]);
+      if (!on) return;
+      l.classList.add('lit');
+      if (reduce) return;
+      var d = l.querySelector('.edge').getAttribute('d');
+      var c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('r', '5'); c.setAttribute('class', 'dot');
+      var m = document.createElementNS(SVGNS, 'animateMotion');
+      m.setAttribute('dur', '1.3s'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('path', d);
+      c.appendChild(m); l.appendChild(c);
+    });
   };
 
   /* 3. Interactive architecture diagram */
@@ -95,10 +132,12 @@
       var d = info[name]; if (!d) return;
       g.setAttribute('tabindex', '0'); g.style.cursor = 'pointer';
       var show = function () {
+        if (Date.now() < pinnedUntil) return;
         svg.querySelectorAll('.node').forEach(function (x) { x.classList.remove('active'); });
         g.classList.add('active');
         cap.innerHTML = (hcBox ? '<b>' + name + '</b> &middot; ' : '<b>' + d[0] + '</b> ' + d[1] + ' ') + '<a href="' + d[2] + '">Click to see the ' + d[3] + ' program &rarr;</a>';
         cap.classList.add('on');
+        lightUp([g.dataset.k], 'node');
         var h = hero[name];
         if (h) setHero([h[0], h[1], h[2], 'See the ' + d[3] + ' program', d[2]]);
       };
@@ -108,13 +147,32 @@
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
     svg.addEventListener('mouseleave', function () {
+      if (Date.now() < pinnedUntil) return;
       svg.querySelectorAll('.node').forEach(function (x) { x.classList.remove('active'); });
       cap.innerHTML = defaultCap; cap.classList.remove('on');
+      clearLight();
     });
   }
 
   var heroSec = document.querySelector('.hero');
   if (heroSec) heroSec.addEventListener('mouseleave', function () { setHero(null); });
+
+  /* 3d. Problem cards point at the map */
+  document.querySelectorAll('.card.problem').forEach(function (card) {
+    var go = function () {
+      var keys = card.dataset.light.split(',');
+      var vis = document.querySelector('.hero-visual');
+      if (vis) vis.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      document.querySelectorAll('.card.problem').forEach(function (x) { x.classList.remove('picked'); });
+      card.classList.add('picked');
+      pinnedUntil = Date.now() + 2500;
+      setTimeout(function () {
+        lightUp(keys, 'set');
+        if (cap) { cap.innerHTML = '<b>Where the fix sits</b> ' + card.dataset.cap; cap.classList.add('on'); }
+      }, reduce ? 0 : 450);
+    };
+    card.addEventListener('click', go);
+  });
 
   /* 4. Program finder */
   var f = document.getElementById('finder');
@@ -163,6 +221,72 @@
         + '<p class="btn-row">' + cta + ' <a class="btn ghost" href="#roadmap">See the roadmap</a></p>';
       out.hidden = false;
       out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop');
+    });
+  }
+
+  /* 5. Mini integration playground */
+  var pgEl = document.querySelector('.pg');
+  if (pgEl) {
+    var st = {}; pgEl.querySelectorAll('.pg-box').forEach(function (b) { st[b.dataset.st] = b; });
+    var cnt = {}; pgEl.querySelectorAll('[data-c]').forEach(function (b) { cnt[b.dataset.c] = b; });
+    var log = pgEl.querySelector('.pg-log'), resub = pgEl.querySelector('.pg-resub'), bureauBtn = pgEl.querySelector('.pg-bureau');
+    var mode = 'sb', bureauUp = true, loans = [], seq = 1001, timer = null, n = { ok: 0, retry: 0, dlq: 0, lost: 0 };
+    var bump = function (k) { n[k]++; cnt[k].textContent = n[k]; };
+    var say = function (h) { log.innerHTML = h; };
+    var place = function (L, where) {
+      L.at = where;
+      if (where === 'gone') { L.el.classList.add('vanish'); setTimeout(function () { L.el.remove(); }, 600); return; }
+      st[where].appendChild(L.el);
+      L.el.classList.remove('pop'); void L.el.offsetWidth; L.el.classList.add('pop');
+    };
+    var badge = function (L) { L.el.querySelector('i').textContent = L.tries ? 'retry ' + L.tries : ''; };
+    var tick = function () {
+      var busy = false;
+      loans.forEach(function (L) {
+        if (L.at === 'ok' || L.at === 'gone' || L.at === 'dlq') return;
+        busy = true;
+        if (L.wait > 0) { L.wait--; return; }
+        if (L.at === 'dv') { place(L, mode === 'sb' ? 'q' : 'fn'); L.wait = 0; return; }
+        if (L.at === 'q') { place(L, 'fn'); return; }
+        if (L.at === 'fn') {
+          if (bureauUp) { L.tries = 0; badge(L); place(L, 'ok'); bump('ok'); say('<b>L-' + L.id + '</b> credit check done.'); return; }
+          if (L.mode === 'wh') { place(L, 'gone'); bump('lost'); say('<b>L-' + L.id + '</b> vanished. The webhook call failed, and nothing on the form says so.'); return; }
+          L.tries++; bump('retry'); badge(L);
+          if (L.tries > 3) { L.tries = 0; badge(L); place(L, 'dlq'); bump('dlq'); say('<b>L-' + L.id + '</b> parked in the dead-letter queue after 3 retries. Nothing is lost.'); }
+          else { place(L, 'q'); L.wait = Math.pow(2, L.tries - 1); say('Bureau down: <b>L-' + L.id + '</b> back in the queue, retry ' + L.tries + ' after a back-off.'); }
+        }
+      });
+      resub.hidden = !(n.dlq > 0 && loans.some(function (L) { return L.at === 'dlq'; }));
+      if (!busy && !loans.some(function (L) { return L.at === 'dlq'; })) { clearInterval(timer); timer = null; }
+    };
+    var run = function () { if (!timer) timer = setInterval(tick, reduce ? 500 : 750); };
+    pgEl.querySelector('.pg-send').addEventListener('click', function () {
+      for (var i = 0; i < 5; i++) {
+        var el = document.createElement('span'); el.className = 'pg-loan'; el.innerHTML = 'L-' + seq + '<i></i>';
+        var L = { id: seq++, el: el, at: null, tries: 0, wait: i, mode: mode };
+        loans.push(L); place(L, 'dv');
+      }
+      say('5 loans saved in Dynamics 365.'); run();
+    });
+    bureauBtn.addEventListener('click', function () {
+      bureauUp = !bureauUp;
+      bureauBtn.classList.toggle('up', bureauUp); bureauBtn.setAttribute('aria-pressed', String(!bureauUp));
+      bureauBtn.querySelector('b').textContent = bureauUp ? 'Up' : 'Down';
+      pgEl.classList.toggle('down', !bureauUp);
+      say(bureauUp ? 'Bureau is back. Queued loans go through on their next retry.' : 'Bureau is down. Send some loans and watch each path.');
+      run();
+    });
+    resub.addEventListener('click', function () {
+      loans.forEach(function (L) { if (L.at === 'dlq') { L.tries = 0; L.wait = 0; badge(L); place(L, 'q'); } });
+      say(bureauUp ? 'Dead letters resubmitted. Zero loss.' : 'Resubmitted, but the bureau is still down, so they will retry again.');
+      run();
+    });
+    pgEl.querySelectorAll('.pg-seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.dataset.mode; pgEl.dataset.mode = mode;
+        pgEl.querySelectorAll('.pg-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        say(mode === 'sb' ? 'Path: Dynamics 365 publishes to a Service Bus queue.' : 'Path: Dynamics 365 calls the Function directly with a webhook. No queue.');
+      });
     });
   }
 })();

@@ -1,4 +1,4 @@
-"""Builds the DATRIS Labs static site. Run: python3 build.py  (writes the .html files next to this script)."""
+"""Builds the DATRIS Tech static site. Run: python3 build.py  (writes the .html files next to this script)."""
 from pathlib import Path
 import hashlib
 
@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 LINKEDIN = "https://www.linkedin.com/in/karthik-ithakota-5a1188149/"
 EMAIL = "datrislabs@gmail.com"
 ORG_LD = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"DATRIS Labs","url":"https://datris.tech/",
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DATRIS Tech","url":"https://datris.tech/",
 "logo":"https://datris.tech/assets/mark.svg","image":"https://datris.tech/assets/og.png","email":"datrislabs@gmail.com",
 "description":"Microsoft Dynamics 365, Power Platform, Azure integration, data engineering and AI consulting and training, delivered remotely.",
 "areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},
@@ -63,7 +63,7 @@ def page(file, title, description, body):
         f'<a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{label}</a>' for href, label in NAV
     )
     canonical = "https://datris.tech/" + ("" if file == "index.html" else file)
-    full_title = "DATRIS Labs: CRM, Data and AI" if file == "index.html" else f"{title} | DATRIS Labs"
+    full_title = "DATRIS Tech: CRM, Data and AI" if file == "index.html" else f"{title} | DATRIS Tech"
     brand_word = "LABS" if file == "training.html" else "TECH"
     html = f"""<!doctype html>
 <html lang="en">
@@ -101,11 +101,11 @@ def page(file, title, description, body):
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name"><b>DATRIS</b><span>{brand_word}</span></span><small class="brand-tag">Innovation meets people</small></span></a>
-<p>CRM, Data and AI, built for real projects. A Microsoft-focused consulting firm for CRM, data engineering and AI, with DATRIS Academy as its training arm. Serving clients worldwide.</p></div>
+<p>CRM, Data and AI, built for real projects. A Microsoft-focused consulting firm for CRM, data engineering and AI, with DATRIS Labs as its training arm. Serving clients worldwide.</p></div>
 <div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html#from-scratch">Data engineering</a><a href="services.html#from-scratch">AI development</a></div>
-<div><h4>Company</h4><a href="about.html">About us</a><a href="about.html#mission">Mission and values</a><a href="use-cases.html">Use cases</a><a href="training.html">DATRIS Academy</a><a href="{BLOG}">Insights and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="about.html#mission">Mission and values</a><a href="use-cases.html">Use cases</a><a href="training.html">DATRIS Labs</a><a href="{BLOG}">Insights and series</a><a href="contact.html">Contact</a></div>
 <div><h4>Contact</h4><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><span>Remote &middot; Serving clients worldwide</span><span>Based in India (UTC+5:30)</span></div>
-</div><div class="wrap footer-base">&copy; 2026 DATRIS Labs. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
+</div><div class="wrap footer-base">&copy; 2026 DATRIS Tech. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
 <script src="assets/site.js?v={CSS_V}" defer></script>
 </body>
 </html>
@@ -168,7 +168,7 @@ def arch_diagram():
             d = f"M{x1},{y1} C{x1},{my} {x2},{my} {x2},{y2}"
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
-        out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
+        out.append(f'<g class="link" data-a="{a}" data-b="{b}"><path d="{d}" class="edge"/><path d="{d}" class="flow"/></g>')
     out.append('<text x="418" y="412" class="edge-t">Fabric Link</text><text x="540" y="438" class="edge-t">Direct</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
@@ -180,7 +180,7 @@ def arch_diagram():
             ic = GEN.format(x=ix, y=iy, a=ix+8, b=iy+10, c=iy+16, d=iy+22)
         else:
             ic = f'<image href="assets/tools/{icon}.svg" x="{x+12}" y="{y+13}" width="32" height="32"/>'
-        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{WIDE.get(k, NW)}" height="{NH}" rx="12"/>{ic}'
+        out.append(f'<g class="{cls}" data-k="{k}"><rect x="{x}" y="{y}" width="{WIDE.get(k, NW)}" height="{NH}" rx="12"/>{ic}'
                    f'<text x="{x+52}" y="{y+35}">{label}</text></g>')
     out.append('</svg>')
     return "".join(out)
@@ -216,12 +216,12 @@ def logo_marquee():
 # ---------------- Home ----------------
 def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
-     "DATRIS Labs: Dynamics 365, Power Platform, Azure integration, data migration, data engineering and AI. Consulting, training and AI pilots.",
+     "DATRIS Tech: Dynamics 365, Power Platform, Azure integration, data migration, data engineering and AI. Consulting, training and AI pilots.",
      f"""<section class="hero"><div class="wrap">
 <div class="hero-copy" aria-live="polite">
 <p class="eyebrow" id="hc-eye">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
 <h1 id="hc-h1">Turn customer data into intelligent action</h1>
-<p class="lead" id="hc-lead">DATRIS Labs connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
+<p class="lead" id="hc-lead">DATRIS Tech connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" id="hc-b2" href="services.html">Explore services</a></p>
 </div>
 <div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Hover a box to learn more, click it to see the matching program.</p></div>
@@ -230,9 +230,9 @@ page("index.html", "Home",
 <section class="trust"><div class="wrap stats">
 <div><b>3</b><span>practices: CRM, data engineering, AI</span></div>
 <div><b>7</b><span>years delivering enterprise Dynamics 365</span></div>
-<div><b>2</b><span>Microsoft certifications, incl. Solution Architect Expert</span></div>
+<div><b>3</b><span>Microsoft certifications, two at Expert level</span></div>
 <div><b>1</b><span>team from strategy to delivery to enablement</span></div>
-</div><p class="trust-lead">A Microsoft-focused consulting firm, with DATRIS Academy as its training arm. <a href="about.html">About the company &rarr;</a></p></section>
+</div><p class="trust-lead">A Microsoft-focused consulting firm, with DATRIS Labs as its training arm. <a href="about.html">About the company &rarr;</a></p></section>
 
 <section class="block mission-band"><div class="wrap">
 <p class="eyebrow">Our mission</p>
@@ -261,7 +261,7 @@ page("index.html", "Home",
 <div class="card svc">{svc_icon("data")}<h3>Data engineering and AI</h3>
 <p>Lakehouse platforms on Microsoft Fabric and Azure Databricks, and AI agents grounded on your data, built end to end and safe to run.</p>
 <a href="services.html#from-scratch">Data and AI services &rarr;</a></div>
-<div class="card svc">{svc_icon("layers")}<h3>DATRIS Academy</h3>
+<div class="card svc">{svc_icon("layers")}<h3>DATRIS Labs</h3>
 <p>Separate, specialist programs in Dynamics 365, Power Platform, data migration, data engineering, analytics and AI, plus team enablement after every engagement.</p>
 <a href="training.html">Explore the Academy &rarr;</a></div></div>
 </div></section>
@@ -285,17 +285,55 @@ page("index.html", "Home",
 </div></section>
 
 <section class="block"><div class="wrap">
-<p class="eyebrow">Problems we solve</p>
-<h2>Where teams usually call us</h2>
-<div class="grid two problems">
-<div class="card"><h3>"Our plugins are slow or run twice"</h3><p>We find the cause, fix the design, and add tracing so it doesn't come back.</p></div>
-<div class="card"><h3>"The integration drops messages"</h3><p>We rebuild it with Service Bus, retries and dead-letter handling, and add monitoring.</p></div>
-<div class="card"><h3>"Go-live is close and the migration isn't ready"</h3><p>Mapping, load order, parallel loads and reconciliation, planned for cutover weekend.</p></div>
-<div class="card"><h3>"We want AI, but don't know where to start"</h3><p>One small Copilot or agent pilot on your Dataverse data, with security and measures agreed first.</p></div>
+<p class="eyebrow">Proof you can check</p>
+<h2>Credentials and work in the open</h2>
+<p class="section-intro">No borrowed logos or invented reviews. Everything here links to something you can verify.</p>
+<div class="proof">
+<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Microsoft Certified</span><h3>Power Platform Solution Architect Expert</h3><p>PL-600. Architecture, security, ALM and solution design across Dynamics 365 and Power Platform.</p></a>
+<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Microsoft Certified &middot; New</span><h3>Agentic AI Business Solutions Architect Expert</h3><p>Designing business solutions where AI agents work alongside CRM, data and people.</p></a>
+<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Microsoft Certified</span><h3>Power Platform Developer Associate</h3><p>PL-400. Plugins, Custom APIs, client scripting and integration.</p></a>
+<a class="proof-card" href="tools.html"><span class="proof-k">Open source</span><h3>Listed in the XrmToolBox Tool Library</h3><p>Dataverse Health Check is published, reviewed and free for every Dynamics 365 team.</p></a>
+<a class="proof-card" href="{BLOG}series/"><span class="proof-k">Published</span><h3>Long-form series, free to read</h3><p>A 12-part Dataverse Plugins series, a 6-part Azure Functions series, plus JavaScript, data migration and AI agents.</p></a>
+<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Community</span><h3>1,900+ followers on LinkedIn</h3><p>Regular posts on Dynamics 365, integration, data and AI, discussed by practitioners in the comments.</p></a>
 </div>
 </div></section>
 
-<section class="block soft"><div class="wrap">
+<section class="block"><div class="wrap">
+<p class="eyebrow">Problems we solve</p>
+<h2>Where teams usually call us</h2>
+<p class="section-intro">Click a problem to see where the fix sits on the map.</p>
+<div class="grid two problems">
+<div class="card problem" data-light="dv,fn" data-cap="Slow plugins: keep the save fast in Dataverse and move heavy work to Azure Functions."><h3>"Our plugins are slow or run twice"</h3><p>We find the cause, fix the design, and add tracing so it doesn't come back.</p><button type="button" class="map-link">See it on the map &uarr;</button></div>
+<div class="card problem" data-light="dv,sb,fn" data-cap="Dropped messages: Dataverse publishes to Service Bus, Azure Functions processes with retries and a dead-letter queue."><h3>"The integration drops messages"</h3><p>We rebuild it with Service Bus, retries and dead-letter handling, and add monitoring.</p><button type="button" class="map-link">See it on the map &uarr;</button></div>
+<div class="card problem" data-light="adf,lake,dv" data-cap="Migration: legacy data staged and loaded into Dataverse at volume, with reconciliation before cutover."><h3>"Go-live is close and the migration isn't ready"</h3><p>Mapping, load order, parallel loads and reconciliation, planned for cutover weekend.</p><button type="button" class="map-link">See it on the map &uarr;</button></div>
+<div class="card problem" data-light="cs,oai,aif,dv" data-cap="AI pilot: one agent grounded on Dataverse data, with security and measures agreed first."><h3>"We want AI, but don't know where to start"</h3><p>One small Copilot or agent pilot on your Dataverse data, with security and measures agreed first.</p><button type="button" class="map-link">See it on the map &uarr;</button></div>
+</div>
+</div></section>
+
+<section class="block soft" id="playground"><div class="wrap">
+<p class="eyebrow">Try it yourself</p>
+<h2>Take the credit bureau down</h2>
+<p class="section-intro">Send loans from Dynamics 365 to a credit bureau, then switch the bureau off. With a Service Bus queue, every loan waits, retries and is recovered. With a direct webhook, watch what happens.</p>
+<div class="pg" data-mode="sb">
+<div class="pg-controls">
+<div class="pg-seg" role="group" aria-label="Integration path"><button type="button" class="on" data-mode="sb">Service Bus queue</button><button type="button" data-mode="wh">Direct webhook</button></div>
+<button type="button" class="pg-bureau up" aria-pressed="false">Credit bureau: <b>Up</b></button>
+<button type="button" class="btn pg-send">Send 5 loans</button>
+<button type="button" class="btn ghost pg-resub" hidden>Resubmit dead letters</button>
+</div>
+<div class="pg-track">
+<div class="pg-st"><h4>Dynamics 365</h4><div class="pg-box" data-st="dv"></div></div>
+<div class="pg-st pg-sb"><h4>Service Bus queue</h4><div class="pg-box" data-st="q"></div><h5>Dead-letter queue</h5><div class="pg-box dlq" data-st="dlq"></div></div>
+<div class="pg-st"><h4>Azure Function</h4><div class="pg-box" data-st="fn"></div></div>
+<div class="pg-st"><h4>Credit bureau <span class="pg-light"></span></h4><div class="pg-box" data-st="ok"></div></div>
+</div>
+<div class="pg-stats"><div><b data-c="ok">0</b><span>checked</span></div><div><b data-c="retry">0</b><span>retries</span></div><div><b data-c="dlq">0</b><span>dead-lettered (safe)</span></div><div class="lost"><b data-c="lost">0</b><span>lost, with no error</span></div></div>
+<p class="pg-log" aria-live="polite">Press <b>Send 5 loans</b>, then take the bureau down.</p>
+</div>
+<p class="note" style="margin-top:14px">A small browser simulation. <a href="https://krish8714.github.io/playground/">Open the full Integration Playground &rarr;</a> &middot; <a href="training.html#dl-301">Learn to build it in DL-301 &rarr;</a></p>
+</div></section>
+
+<section class="block"><div class="wrap">
 <p class="eyebrow">Process</p>
 <h2>How an engagement works</h2>
 <ol class="steps">
@@ -557,11 +595,11 @@ ARCH_PHASES = "".join([
  phase("4","Architect coaching","Sessions 13–16",["Solution design walkthroughs","Your architect project story","Resume and LinkedIn review","Mock Solution Architect interview"]),
 ])
 
-page("training.html", "DATRIS Academy",
+page("training.html", "DATRIS Labs",
      "Live, hands-on training in Dynamics 365, Power Platform, data migration, data engineering and AI, built on one realistic lending project. Free guidance call.",
      f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
-<p class="eyebrow">DATRIS Academy &middot; the training arm of DATRIS Labs</p>
+<p class="eyebrow">DATRIS Labs &middot; the training arm of DATRIS Tech</p>
 <h1>Specialist programs, taught the way real projects work</h1>
 <p class="lead">Separate programs for each discipline, from Dynamics 365 to data engineering and AI, taught by consultants who deliver this work. Each is built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
@@ -715,11 +753,11 @@ page("training.html", "DATRIS Academy",
 
 # ---------------- About ----------------
 page("about.html", "About us",
-     "DATRIS Labs is a Microsoft-focused consulting firm for Dynamics 365, data engineering and AI, with DATRIS Academy as its training arm. Mission, vision, values and leadership.",
+     "DATRIS Tech is a Microsoft-focused consulting firm for Dynamics 365, data engineering and AI, with DATRIS Labs as its training arm. Mission, vision, values and leadership.",
      f"""<section class="page-head"><div class="wrap">
-<p class="eyebrow">About DATRIS Labs</p>
+<p class="eyebrow">About DATRIS Tech</p>
 <h1>A consulting firm for CRM, data and AI on the Microsoft Cloud</h1>
-<p class="lead">DATRIS Labs designs, builds and improves Dynamics 365, data and AI solutions for organisations worldwide. DATRIS Academy, our training arm, develops the people who run them. We are practitioners first: everything we teach comes from work we deliver.</p>
+<p class="lead">DATRIS Tech designs, builds and improves Dynamics 365, data and AI solutions for organisations worldwide. DATRIS Labs, our training arm, develops the people who run them. We are practitioners first: everything we teach comes from work we deliver.</p>
 </div></section>
 
 <section class="block" id="mission"><div class="wrap">
@@ -747,7 +785,7 @@ page("about.html", "About us",
 <div class="card"><h3>CRM and Power Platform</h3><p>Dynamics 365 Customer Engagement and Power Platform architecture, development, integration and ALM.</p></div>
 <div class="card"><h3>Data engineering</h3><p>Lakehouses on Microsoft Fabric and Azure Databricks, pipelines, data migration and Power BI.</p></div>
 <div class="card"><h3>AI and agents</h3><p>Copilot Studio, Azure OpenAI and AI Foundry solutions grounded on business data, with guardrails and evaluation.</p></div>
-<div class="card"><h3>DATRIS Academy</h3><p>Separate specialist programs for each discipline, and enablement for client teams after delivery. <a href="training.html">See programs &rarr;</a></p></div>
+<div class="card"><h3>DATRIS Labs</h3><p>Separate specialist programs for each discipline, and enablement for client teams after delivery. <a href="training.html">See programs &rarr;</a></p></div>
 </div>
 </div></section>
 
@@ -814,12 +852,12 @@ page("about.html", "About us",
 
 # ---------------- Contact ----------------
 page("contact.html", "Contact",
-     "Contact DATRIS Labs about Dynamics 365 consulting, training programs or mentoring.",
+     "Contact DATRIS Tech about Dynamics 365 consulting, training programs or mentoring.",
      f"""<section class="page-head"><div class="wrap">
 <p class="eyebrow">Contact</p>
 <h1>Let's talk about what you need</h1>
 <p class="lead">Message on LinkedIn or by email. I usually reply within a day.</p>
-<p class="btn-row"><a class="btn" href="{LINKEDIN}">Message on LinkedIn</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=DATRIS%20Labs%20enquiry">Email {EMAIL}</a></p>
+<p class="btn-row"><a class="btn" href="{LINKEDIN}">Message on LinkedIn</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=DATRIS%20Tech%20enquiry">Email {EMAIL}</a></p>
 </div></section>
 
 <section class="block"><div class="wrap prose">
@@ -839,7 +877,7 @@ page("contact.html", "Contact",
 <form class="contact-form card" action="{FORM_TO}" method="POST">
 <input type="hidden" name="access_key" value="{W3F_KEY}">
 <input type="hidden" name="subject" value="New enquiry from datris.tech">
-<input type="hidden" name="from_name" value="DATRIS Labs website">
+<input type="hidden" name="from_name" value="DATRIS Tech website">
 <input type="hidden" name="redirect" value="https://datris.tech/thanks.html">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><label>Your name<input name="name" required></label>
@@ -860,14 +898,14 @@ page("thanks.html", "Thank you", "Message received.",
 <p class="btn-row"><a class="btn" href="index.html">Back to home</a> <a class="btn ghost" href="training.html">Training programs</a></p>
 </div></section>""")
 
-page("privacy.html", "Privacy policy", "How DATRIS Labs handles information from this website.",
+page("privacy.html", "Privacy policy", "How DATRIS Tech handles information from this website.",
      f"""<section class="page-head"><div class="wrap">
 <p class="eyebrow">Privacy</p>
 <h1>Privacy policy</h1>
 <p class="lead">Last updated: 7 December 2026</p>
 </div></section>
 <section class="block"><div class="wrap prose">
-<p>This website, datris.tech, is run by Karthik Ithakota, trading as DATRIS Labs, Hyderabad, India. This page explains what information the site collects and how it is used. Questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>This website, datris.tech, is run by Karthik Ithakota, trading as DATRIS Tech, Hyderabad, India. This page explains what information the site collects and how it is used. Questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>What we collect</h2>
 <ul>
 <li><b>Contact form:</b> your name, email, country, area of interest and message. The form is processed by Web3Forms and delivered to our email inbox.</li>
