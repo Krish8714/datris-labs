@@ -121,26 +121,29 @@ CTA = f"""<section class="block"><div class="wrap">
 
 
 def arch_diagram():
-    W, H = 680, 590
+    W, H = 780, 590
     NW, NH = 154, 58
     GEN = '<rect class="gi" x="{x}" y="{y}" width="32" height="32" rx="8"/><path d="M{a} {b}h16M{a} {c}h16M{a} {d}h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
     nodes = {
-        "cs":  (40, 46, "copilot-studio", "Copilot Studio"),
-        "oai": (263, 46, "azure-openai", "Azure OpenAI"),
-        "aif": (486, 46, "ai-foundry", "AI Foundry"),
-        "d365":(40, 186, "dynamics-365", "Dynamics 365"),
-        "dv":  (263, 186, "dataverse", "Dataverse"),
-        "pa":  (486, 186, "power-automate", "Power Automate"),
-        "sb":  (30, 326, "service-bus", "Service Bus"),
-        "fn":  (212, 326, "azure-functions", "Azure Functions"),
-        "la":  (486, 326, "logic-apps", "Logic Apps"),
-        "adf": (8, 466, "data-factory", "Data Factory"),
-        "lake":(178, 466, "storage", "Data Lake"),
-        "lh":  (348, 466, "fabric", "Lakehouse"),
-        "pbi": (518, 466, "power-bi", "Power BI"),
+        "cs":  (60, 46, "copilot-studio", "Copilot Studio"),
+        "oai": (283, 46, "azure-openai", "Azure OpenAI"),
+        "aif": (506, 46, "ai-foundry", "AI Foundry"),
+        "d365":(60, 186, "dynamics-365", "Dynamics 365"),
+        "dv":  (283, 186, "dataverse", "Dataverse"),
+        "pa":  (506, 186, "power-automate", "Power Automate"),
+        "sb":  (50, 326, "service-bus", "Service Bus"),
+        "fn":  (232, 326, "azure-functions", "Azure Functions"),
+        "la":  (428, 326, "logic-apps", "Logic Apps"),
+        "apim":(594, 326, "api-management", "API Management"),
+        "adf": (28, 466, "data-factory", "Data Factory"),
+        "lake":(198, 466, "storage", "Data Lake"),
+        "lh":  (368, 466, "fabric", "Lakehouse"),
+        "pbi": (538, 466, "power-bi", "Power BI"),
     }
+    WIDE = {"apim": 172}
     def c(k, side):
         x, y = nodes[k][0], nodes[k][1]
+        NW = WIDE.get(k, 154)
         off = 0
         if side[-1] in "-+":
             off = -50 if side[-1] == "-" else 50
@@ -148,10 +151,10 @@ def arch_diagram():
         return {"t": (x+NW/2+off, y), "b": (x+NW/2+off, y+NH), "l": (x, y+NH/2), "r": (x+NW, y+NH/2)}[side]
     edges = [("cs","b","dv","t"),("oai","b","dv","t"),("aif","b","dv","t"),
              ("d365","r","dv","l"),("pa","l","dv","r"),
-             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),("pa","b","la","t"),
+             ("dv","b-","sb","t"),("dv","b-","fn","t"),("sb","r","fn","l"),("pa","b","la","t"),("la","r","apim","l"),
              ("dv","b+","lh","t"),("dv","b+","pbi","t"),
              ("adf","r","lake","l"),("lake","r","lh","l"),("lh","r","pbi","l")]
-    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus, Azure Functions and Logic Apps; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
+    out = [f'<svg class="arch" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Architecture: AI agents with Copilot Studio, Azure OpenAI and AI Foundry; Dynamics 365 and Dataverse at the centre with Power Automate; integration with Service Bus, Azure Functions, Logic Apps and API Management; Dataverse linked to the lakehouse through Fabric Link and to Power BI directly; Data Factory brings other sources into the data lake.">']
     bands = [(14,"AI & AGENTS"),(154,"CRM CORE"),(294,"INTEGRATION"),(434,"DATA ENGINEERING")]
     for y,label in bands:
         out.append(f'<rect x="2" y="{y}" width="{W-4}" height="124" rx="16" class="band"/>')
@@ -166,7 +169,7 @@ def arch_diagram():
         else:
             d = f"M{x1},{y1} L{x2},{y2}"
         out.append(f'<path d="{d}" class="edge"/><path d="{d}" class="flow"/>')
-    out.append('<text x="398" y="412" class="edge-t">Fabric Link</text><text x="520" y="438" class="edge-t">Direct</text>')
+    out.append('<text x="418" y="412" class="edge-t">Fabric Link</text><text x="540" y="438" class="edge-t">Direct</text>')
     for k,(x,y,icon,label) in nodes.items():
         cls = "node core" if k == "dv" else "node"
         if icon == "fabric":
@@ -177,7 +180,7 @@ def arch_diagram():
             ic = GEN.format(x=ix, y=iy, a=ix+8, b=iy+10, c=iy+16, d=iy+22)
         else:
             ic = f'<image href="assets/tools/{icon}.svg" x="{x+12}" y="{y+13}" width="32" height="32"/>'
-        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="12"/>{ic}'
+        out.append(f'<g class="{cls}"><rect x="{x}" y="{y}" width="{WIDE.get(k, NW)}" height="{NH}" rx="12"/>{ic}'
                    f'<text x="{x+52}" y="{y+35}">{label}</text></g>')
     out.append('</svg>')
     return "".join(out)
