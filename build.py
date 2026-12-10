@@ -727,7 +727,7 @@ page("training.html", "DATRIS Labs",
 <div class="card"><h3>Who should join</h3>
 <ul class="ticks"><li>Developers with 0 to 3 years who want a Dynamics 365 CRM job</li><li>.NET or web developers moving into Dynamics 365</li><li>Functional consultants who want to add technical skills</li><li>CRM developers with 3+ years moving to senior and lead roles</li></ul></div>
 <div class="card"><h3>Know your mentor</h3>
-<p>Karthik Ithakota is a Microsoft Certified Power Platform Solution Architect Expert and Power Platform Developer Associate with 7 years on Dynamics 365 Customer Engagement projects: plugins, Azure integrations and large data migrations.</p>
+<p>Karthik Ithakota is a Microsoft Certified Agentic AI Business Solutions Architect Expert, Power Platform Solution Architect Expert and Power Platform Developer Associate with 7 years on Dynamics 365 Customer Engagement projects: plugins, Azure integrations and large data migrations.</p>
 <p><a href="about.html">Read more about Karthik &rarr;</a></p></div>
 </div>
 </div></section>
@@ -841,7 +841,7 @@ page("about.html", "About us",
 <section class="block"><div class="wrap">
 <div class="grid two">
 <div><h2>Certifications</h2>
-<ul class="ticks big"><li>Microsoft Certified: Power Platform Solution Architect Expert</li><li>Microsoft Certified: Power Platform Developer Associate</li></ul></div>
+<ul class="ticks big"><li>Microsoft Certified: Agentic AI Business Solutions Architect Expert</li><li>Microsoft Certified: Power Platform Solution Architect Expert</li><li>Microsoft Certified: Power Platform Developer Associate</li></ul></div>
 <div><h2>Why "DATRIS"</h2>
 <p class="section-intro" style="margin:0">DATRIS started as a learning project: one realistic system that connects Dynamics 365 to Azure, a data platform and AI. The same project runs through the training programs, so learners build something end to end instead of collecting demos.</p></div>
 </div>
