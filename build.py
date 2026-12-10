@@ -20,7 +20,7 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Academy"), ("tools.html", "Free tools"),
-       ("about.html", "Company")]
+       ("about.html", "About")]
 
 
 
@@ -222,6 +222,7 @@ page("index.html", "Home",
 <p class="eyebrow" id="hc-eye">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
 <h1 id="hc-h1">Turn customer data into intelligent action</h1>
 <p class="lead" id="hc-lead">DATRIS Tech connects Dynamics 365, Azure and AI so your customer data works harder: from CRM build and integration to a governed lakehouse and AI agents you can trust. We also train the teams who run them.</p>
+<ul class="hc-links" id="hc-links" hidden></ul>
 <p class="btn-row"><a class="btn" href="contact.html">Discuss your project</a> <a class="btn ghost" id="hc-b2" href="services.html">Explore services</a></p>
 </div>
 <div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Hover a box to learn more, click it to see the matching program.</p></div>

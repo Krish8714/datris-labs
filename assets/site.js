@@ -53,7 +53,7 @@
     'Power BI': ['Reporting · Power BI', 'Reports that don’t slow your CRM', 'Live views straight on Dataverse for today’s work, and the lakehouse for years of history and heavy analytics.']
   };
   var hcEye = document.getElementById('hc-eye'), hcH1 = document.getElementById('hc-h1'),
-      hcLead = document.getElementById('hc-lead'), hcB2 = document.getElementById('hc-b2'),
+      hcLead = document.getElementById('hc-lead'), hcB2 = document.getElementById('hc-b2'), hcLinks = document.getElementById('hc-links'),
       hcBox = document.querySelector('.hero-copy');
   var heroDefault = hcEye ? [hcEye.innerHTML, hcH1.innerHTML, hcLead.innerHTML, hcB2.innerHTML, hcB2.getAttribute('href')] : null;
   var heroCur = null, pinnedUntil = 0;
@@ -63,8 +63,10 @@
     if (key === heroCur) return; heroCur = key;
     hcBox.classList.add('swap');
     setTimeout(function () {
-      if (v) { hcEye.textContent = v[0]; hcH1.textContent = v[1]; hcLead.textContent = v[2]; hcB2.textContent = v[3]; hcB2.setAttribute('href', v[4]); }
-      else { hcEye.innerHTML = heroDefault[0]; hcH1.innerHTML = heroDefault[1]; hcLead.innerHTML = heroDefault[2]; hcB2.innerHTML = heroDefault[3]; hcB2.setAttribute('href', heroDefault[4]); }
+      if (v) { hcEye.textContent = v[0]; hcH1.textContent = v[1]; hcLead.textContent = v[2]; hcB2.textContent = v[3]; hcB2.setAttribute('href', v[4]);
+        if (hcLinks) { hcLinks.innerHTML = v[5] || ''; hcLinks.hidden = !v[5]; } }
+      else { hcEye.innerHTML = heroDefault[0]; hcH1.innerHTML = heroDefault[1]; hcLead.innerHTML = heroDefault[2]; hcB2.innerHTML = heroDefault[3]; hcB2.setAttribute('href', heroDefault[4]);
+        if (hcLinks) { hcLinks.innerHTML = ''; hcLinks.hidden = true; } }
       hcBox.classList.remove('swap');
     }, reduce ? 0 : 140);
   };
@@ -106,6 +108,38 @@
     });
   };
 
+
+  /* 3e. What each connection does */
+  var linkTheory = {
+    'cs>dv': 'The agent reads Dataverse as knowledge and acts through Custom APIs, under the signed-in user’s security.',
+    'oai>dv': 'Records and documents are retrieved, trimmed to what the user may see, and sent to the model as grounding (RAG).',
+    'aif>dv': 'Agents built in Foundry call Dataverse through the Web API or an MCP server, with their own app identity.',
+    'd365>dv': 'Sales and Customer Service are model-driven apps: every form, view and rule sits on Dataverse tables.',
+    'pa>dv': 'The Dataverse trigger fires on create, update or delete, filtered by columns; the flow writes back through the connector.',
+    'dv>sb': 'A service endpoint posts the event to a queue asynchronously, so the user’s save stays fast even if Azure is slow.',
+    'dv>fn': 'A webhook can call the Function directly; the Function writes back through the Web API using managed identity.',
+    'sb>fn': 'A Service Bus trigger picks up each message, retries on failure, and dead-letters it after the max delivery count.',
+    'pa>la': 'Same workflow engine and connectors: Power Automate for business-owned flows, Logic Apps for IT-owned integrations in Azure.',
+    'la>apim': 'API Management publishes the Logic App (or a Function) as a governed API, with keys, rate limits and policies in front.',
+    'dv>lh': 'Fabric Link exposes Dataverse tables to Fabric as Delta tables, kept in sync by the platform with no copy jobs to build.',
+    'dv>pbi': 'The Dataverse connector queries live data: right for today’s operational reports, not for years of history.',
+    'adf>lake': 'Pipelines copy ERP, legacy and file data into the lake on a schedule, usually incrementally with a watermark.',
+    'lake>lh': 'Raw files land in bronze, are cleaned into silver, and modelled into gold Delta tables.',
+    'lh>pbi': 'Power BI reads the gold tables (Direct Lake in Fabric) for fast reports over the full history.'
+  };
+  var nodeLabel = function (k) { var n = archSvg && archSvg.querySelector('.node[data-k="' + k + '"] text'); return n ? n.textContent : k; };
+  var linksFor = function (k) {
+    if (!archSvg) return '';
+    var items = [];
+    archSvg.querySelectorAll('.link').forEach(function (l) {
+      var a = l.dataset.a, b = l.dataset.b, txt = linkTheory[a + '>' + b];
+      if (!txt || (a !== k && b !== k)) return;
+      items.push('<li><b>' + nodeLabel(a) + ' &rarr; ' + nodeLabel(b) + '</b><span>' + txt + '</span></li>');
+    });
+    var more = items.length > 4 ? '<li class="more">+' + (items.length - 4) + ' more connections. Hover those boxes to see them.</li>' : '';
+    return items.slice(0, 4).join('') + more;
+  };
+
   /* 3. Interactive architecture diagram */
   var info = {
     'Copilot Studio': ['AI agents on CRM data', 'Agents grounded on Dataverse that act only through approved Custom APIs.', 'training.html#dl-201', 'DL-201'],
@@ -139,7 +173,7 @@
         cap.classList.add('on');
         lightUp([g.dataset.k], 'node');
         var h = hero[name];
-        if (h) setHero([h[0], h[1], h[2], 'See the ' + d[3] + ' program', d[2]]);
+        if (h) setHero([h[0], h[1], h[2], 'See the ' + d[3] + ' program', d[2], linksFor(g.dataset.k)]);
       };
       g.setAttribute('role', 'link'); g.setAttribute('aria-label', name + ': see the ' + d[3] + ' program');
       var go = function () { window.location.href = d[2]; };
