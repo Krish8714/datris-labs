@@ -1028,7 +1028,7 @@ page("use-cases.html", "Use cases",
 # ---------------- Free tools ----------------
 GH = "https://github.com/Krish8714/dataverse-health-check"
 page("tools.html", "Free tools",
-     "Free tools for Dynamics 365 and Dataverse teams: Dataverse Health Check for XrmToolBox and the Integration Playground.",
+     "Free tools for Dynamics 365 and Dataverse teams: Dataverse Health Check for XrmToolBox, the Integration Playground and the Security Playground.",
      f"""<section class="page-head"><div class="wrap">
 <p class="eyebrow">Free tools</p>
 <h1>Free tools for Dynamics 365 teams</h1>
@@ -1072,7 +1072,10 @@ page("tools.html", "Free tools",
 <div class="grid two">
 <div><p class="eyebrow">Safe by design</p><h2>Read-only, open source</h2>
 <ul class="ticks big"><li>Never creates, updates or deletes anything</li><li>Tested against a fake Dataverse that fails on any write</li><li>Every build compiled and tested in GitHub Actions</li><li>MIT licensed: read every line on GitHub</li></ul></div>
+<div style="display:grid;gap:16px">
 <div class="card"><span class="case-tag">Also free</span><h3>Integration Playground</h3><p>Send loans from Dataverse through Service Bus to an Azure Function, take the vendor down, send duplicates, and watch retries, dead-letters and idempotency at work.</p><p class="btn-row"><a class="btn ghost" href="{BLOG}playground/">Try it in your browser</a></p></div>
+<div class="card"><span class="case-tag">New &middot; free</span><h3>Security Playground</h3><p>Change a user's roles, access levels, teams, sharing, hierarchy and column security, and see live which loans they can open, edit or attach to, and why. Five challenges to solve.</p><p class="btn-row"><a class="btn ghost" href="{BLOG}security-playground/">Try it in your browser</a></p></div>
+</div>
 </div>
 </div></section>
 
