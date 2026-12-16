@@ -65,13 +65,13 @@ def page(file, title, description, body):
     canonical = "https://datris.tech/" + ("" if file == "index.html" else file)
     full_title = "DATRIS Tech: CRM, Data and AI" if file == "index.html" else f"{title} | DATRIS Tech"
     brand_word = "LABS" if file == "training.html" else "TECH"
+    robots = '<meta name="robots" content="noindex">\n' if file == "thanks.html" else ""
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{full_title}</title>
+{robots}<title>{full_title}</title>
 <meta name="description" content="{description}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
@@ -302,7 +302,7 @@ page("index.html", "Home",
 <a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Microsoft Certified</span><h3>Power Platform Developer Associate</h3><p>PL-400. Plugins, Custom APIs, client scripting and integration.</p></a>
 <a class="proof-card" href="tools.html"><span class="proof-k">Open source</span><h3>Listed in the XrmToolBox Tool Library</h3><p>Dataverse Health Check is published, reviewed and free for every Dynamics 365 team.</p></a>
 <a class="proof-card" href="{BLOG}series/"><span class="proof-k">Published</span><h3>Long-form series, free to read</h3><p>A 12-part Dataverse Plugins series, a 6-part Azure Functions series, plus JavaScript, data migration and AI agents.</p></a>
-<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Community</span><h3>1,900+ followers on LinkedIn</h3><p>Regular posts on Dynamics 365, integration, data and AI, discussed by practitioners in the comments.</p></a>
+<a class="proof-card" href="{LINKEDIN}"><span class="proof-k">Community</span><h3>2,000+ followers on LinkedIn</h3><p>Regular posts on Dynamics 365, integration, data and AI, discussed by practitioners in the comments.</p></a>
 </div>
 </div></section>
 
