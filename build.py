@@ -17,10 +17,18 @@ ORG_LD = """<script type="application/ld+json">
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
+
+import json as _json0
+ABOUT_LD = '<script type="application/ld+json">' + _json0.dumps({"@context":"https://schema.org","@type":"Person","name":"Karthik Ithakota","url":"https://datris.tech/about.html",
+ "jobTitle":"Dynamics 365 & Power Platform Solution Architect","worksFor":{"@type":"Organization","name":"DATRIS Tech","url":"https://datris.tech/"},
+ "hasCredential":["Microsoft Certified: Power Platform Solution Architect Expert","Microsoft Certified: Agentic AI Business Solutions Architect Expert","Microsoft Certified: Power Platform Developer Associate"],
+ "knowsAbout":["Microsoft Dynamics 365","Dataverse","Power Platform","Dataverse plugins","Azure Functions","Azure Service Bus","Data migration","Copilot Studio"],
+ "sameAs":[LINKEDIN, BLOG, "https://github.com/Krish8714", TOPMATE, "https://www.xrmtoolbox.com/plugins/Krish8714.DataverseHealthCheck/"]}) + '</script>'
+
 FORM_TO = "https://api.web3forms.com/submit"
 W3F_KEY = "29c33256-c746-4aca-9a4a-c3f7e54b9e65"
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("use-cases.html", "Use cases"), ("training.html", "Academy"), ("tools.html", "Free tools"),
-       ("about.html", "About")]
+       ("guides.html", "Guides"), ("about.html", "About")]
 
 
 
@@ -58,7 +66,7 @@ TECH_GRID = tech_grid()
 
 CSS_V = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
-def page(file, title, description, body):
+def page(file, title, description, body, head_extra=""):
     nav = "\n".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{label}</a>' for href, label in NAV
     )
@@ -83,6 +91,7 @@ def page(file, title, description, body):
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
 {ORG_LD if file == "index.html" else ""}
+{head_extra}
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v={CSS_V}">
 <script>window.goatcounter = {{ path: function(p) {{ return 'datris.tech' + p; }} }};</script>
@@ -800,11 +809,11 @@ page("about.html", "About us",
 <section class="block"><div class="wrap">
 <p class="eyebrow">Leadership</p>
 <h2>Karthik Ithakota, Founder and Principal Architect</h2>
-<p class="section-intro">Microsoft-certified Power Platform Solution Architect with enterprise Dynamics 365 delivery experience across design, development, integration and large-scale data migration.</p>
+<p class="section-intro">Microsoft-certified Power Platform Solution Architect and Agentic AI Business Solutions Architect, with enterprise Dynamics 365 delivery experience across design, development, Azure integration and large-scale data migration. Author of the Dataverse Health Check tool for XrmToolBox and of long-form series on plugins, Azure Functions, security and data migration.</p>
 <div class="stats">
 <div><b>8.5</b><span>years in IT</span></div>
 <div><b>7</b><span>years on Dynamics 365 CE and Power Platform</span></div>
-<div><b>2</b><span>Microsoft certifications: Solution Architect Expert and Developer Associate</span></div>
+<div><b>3</b><span>Microsoft certifications: Power Platform Solution Architect Expert, Agentic AI Business Solutions Architect Expert and Power Platform Developer Associate</span></div>
 <div><b>8</b><span>long-form series published from real projects</span></div>
 </div>
 <p style="margin-top:18px"><a href="{LINKEDIN}">Connect on LinkedIn &rarr;</a></p>
@@ -856,7 +865,7 @@ page("about.html", "About us",
 <p class="btn-row" style="margin-top:32px"><a class="btn" href="contact.html">Discuss a project</a> <a class="btn ghost" href="{BLOG}">Read the series</a> <a class="btn ghost" href="{LINKEDIN}">LinkedIn profile</a></p>
 </div></section>
 
-{CTA}""")
+{CTA}""", head_extra=ABOUT_LD)
 
 # ---------------- Contact ----------------
 page("contact.html", "Contact",
@@ -1084,5 +1093,85 @@ page("tools.html", "Free tools",
 <p class="lead">We fix exactly these problems on real projects, and teach them in our training programs.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Get in touch</a> <a class="btn ghost" href="training.html">See training programs</a></p>
 </div></section>""")
+
+# ---------- Guides (paid PDFs on Topmate) ----------
+import json as _json
+PERSON = {"@type":"Person","name":"Karthik Ithakota","url":"https://datris.tech/about.html",
+ "jobTitle":"Dynamics 365 & Power Platform Solution Architect",
+ "worksFor":{"@type":"Organization","name":"DATRIS Tech","url":"https://datris.tech/"},
+ "hasCredential":["Microsoft Certified: Power Platform Solution Architect Expert","Microsoft Certified: Agentic AI Business Solutions Architect Expert","Microsoft Certified: Power Platform Developer Associate"],
+ "knowsAbout":["Microsoft Dynamics 365","Dataverse","Power Platform","Dataverse plugins","Azure Functions","Azure Service Bus","Data migration","Copilot Studio"],
+ "sameAs":[LINKEDIN, BLOG, "https://github.com/Krish8714", TOPMATE, "https://www.xrmtoolbox.com/plugins/Krish8714.DataverseHealthCheck/"]}
+def ld(obj): return '<script type="application/ld+json">' + _json.dumps({"@context":"https://schema.org", **obj}, ensure_ascii=False) + '</script>'
+
+GUIDES = [
+ dict(file="interview-question-bank.html", name="Dynamics 365 Interview Question Bank",
+      short="286 Dynamics 365 interview questions with model answers, follow-ups and traps, from fundamentals to architect level.",
+      price=249, url=TOPMATE + "/2464169", pages="70-page PDF", tag="New",
+      bullets=["Dataverse, data model and security (85 questions)","Model-driven apps, JavaScript, Client API and PCF","Plugins, and choosing between business rules, JavaScript, plugins and Power Automate","Integration, the Web API and ALM","Data migration and 12 real-world scenarios","45 project-round questions in the chains interviewers follow","Architect design scenarios and a full mock interview"],
+      samples=[
+       ("What's the difference between Append and Append To?","Append is on the record being attached (the child). Append To is on the record receiving it (the parent). To attach a note to a loan, you need Append on notes and Append To on loans."),
+       ("What's in the Target on an Update?","Only the columns that changed in that request, not the whole record. Use Contains or GetAttributeValue, and read unchanged values from a pre-image."),
+       ("Does QueryExpression support aggregates?","Yes: sum, count, avg, min, max and group by, through XrmAttributeExpression in ColumnSet.AttributeExpressions. \"Aggregates need FetchXML\" is out of date."),
+       ("A message is delivered twice. How do you avoid a duplicate loan?","Make processing idempotent: upsert by alternate key, or store the message ID and skip messages already processed. Service Bus delivers at least once, so duplicates will happen."),
+       ("If I hide a field on the form, is the data secure?","No. It's still available through views, Excel export, the Web API and flows. Only column security protects it.")]),
+ dict(file="interview-cheat-sheet.html", name="Dynamics 365 Interview Prep Cheat Sheet",
+      short="22 pages of Dynamics 365 interview notes in the order you learn the platform, plus bonus pages on PCF and ALM, and 12 test-yourself questions.",
+      price=49, url=TOPMATE + "/2460840", pages="22 pages + 2 bonus pages (PDF, version 2)", tag="Version 2",
+      bullets=["Dataverse basics, calculated and rollup fields, security model, processes","Power Automate: triggers, error handling and limits","Business rules and JavaScript in depth","C# for plugins, the SDK, querying and the Web API","Plugins end to end and custom workflow activities","Integration (Azure Functions, SSIS, ADF) and CI/CD with Azure DevOps","Bonus: PCF controls, and environment variables and connection references"],
+      samples=[
+       ("Which plugin stage lets you change a value without an extra Update call?","Pre-operation (stage 20): set the value on the Target and it's saved with the record."),
+       ("Why is there no pre-image on Create?","Because nothing existed before the record was created. Create gets only a post-image."),
+       ("Secure vs unsecure configuration: which one moves with the solution?","Unsecure configuration travels with the solution; secure configuration doesn't and must be re-entered in each environment.")]),
+]
+
+def guide_card(g):
+    return f'''<div class="card"><span class="case-tag">{g["tag"]}</span><h3><a href="{g["file"]}">{g["name"]}</a></h3>
+<p>{g["short"]}</p><p><b>₹{g["price"]}</b> · {g["pages"]}</p>
+<p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate</a> <a class="btn ghost" href="{g["file"]}">What's inside</a></p></div>'''
+
+for g in GUIDES:
+    product_ld = ld({"@type":"Product","name":g["name"],"description":g["short"],"image":"https://datris.tech/assets/og.png",
+        "brand":{"@type":"Brand","name":"DATRIS Labs"},"author":PERSON,"category":"Interview preparation guide (PDF)",
+        "offers":{"@type":"Offer","price":str(g["price"]),"priceCurrency":"INR","availability":"https://schema.org/InStock","url":g["url"]}})
+    faq_ld = ld({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["samples"]]})
+    samples = "".join(f'<details class="card"><summary><b>{q}</b></summary><p>{a}</p></details>' for q,a in g["samples"])
+    other = [x for x in GUIDES if x is not g][0]
+    page(g["file"], g["name"], g["short"], f"""<section class="page-head"><div class="wrap">
+<p class="eyebrow">DATRIS Labs guide · {g["pages"]}</p>
+<h1>{g["name"]}</h1>
+<p class="lead">{g["short"]}</p>
+<p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate · ₹{g["price"]}</a> <a class="btn ghost" href="#sample">Read sample questions</a></p>
+<p class="note">Instant PDF download. Written by Karthik Ithakota, Dynamics 365 and Power Platform Solution Architect, from 7 years on Dynamics 365 CE projects, and checked against Microsoft Learn.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">What's inside</p>
+<h2>Every topic interviewers actually test</h2>
+<ul class="ticks big">{"".join(f"<li>{b}</li>" for b in g["bullets"])}</ul>
+</div></section>
+
+<section class="block soft" id="sample"><div class="wrap">
+<p class="eyebrow">Free sample</p>
+<h2>A few questions from the {("question bank" if "Bank" in g["name"] else "cheat sheet")}</h2>
+<div style="display:grid;gap:12px">{samples}</div>
+</div></section>
+
+<section class="block"><div class="wrap cta-box">
+<h2>Get the full {("question bank" if "Bank" in g["name"] else "cheat sheet")}</h2>
+<p class="lead">₹{g["price"]} on Topmate, instant PDF download. Also see the <a href="{other["file"]}">{other["name"]}</a> (₹{other["price"]}).</p>
+<p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate</a> <a class="btn ghost" href="guides.html">All guides</a></p>
+</div></section>""", head_extra=product_ld + "\n" + faq_ld)
+
+page("guides.html", "Guides",
+     "Dynamics 365 interview guides by Karthik Ithakota: a 286-question interview question bank with model answers, and a 22-page interview prep cheat sheet.",
+     f"""<section class="page-head"><div class="wrap">
+<p class="eyebrow">DATRIS Labs guides</p>
+<h1>Dynamics 365 interview guides</h1>
+<p class="lead">Practical PDFs from real Dynamics 365 projects, checked against Microsoft Learn. Instant download on Topmate.</p>
+</div></section>
+<section class="block"><div class="wrap"><div class="grid two">{"".join(guide_card(g) for g in GUIDES)}</div>
+<p class="section-intro" style="margin-top:24px">Prefer to practise out loud? Book a <a href="{TOPMATE}">mock interview</a>, or a <a href="{TOPMATE}/2462469">free 20-minute career-switch call</a>.</p></div></section>""",
+     head_extra=ld({"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":"https://datris.tech/"+g["file"],"name":g["name"]} for i,g in enumerate(GUIDES)]}))
 
 print("built", [p for p, _ in NAV])

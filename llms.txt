@@ -1,0 +1,23 @@
+# DATRIS Tech
+
+> DATRIS Tech is a Microsoft-focused consulting firm in Hyderabad, India, for Dynamics 365 Customer Engagement, Power Platform, Dataverse, Azure integration, data engineering and AI. DATRIS Labs is its training arm. Founded by Karthik Ithakota, a Microsoft Certified Power Platform Solution Architect Expert and Agentic AI Business Solutions Architect Expert with 7 years on Dynamics 365 CE.
+
+## Services and company
+- [Services](https://datris.tech/services.html): solution design and reviews, plugins and Custom APIs, Azure integrations, data migration, data engineering, AI agents
+- [Use cases](https://datris.tech/use-cases.html): typical problems solved on Dynamics 365 projects
+- [About](https://datris.tech/about.html): mission, leadership (Karthik Ithakota) and track record
+- [Contact](https://datris.tech/contact.html)
+
+## Training and guides
+- [DATRIS Labs Academy](https://datris.tech/training.html): Dynamics 365, Power Platform, data and AI training programs
+- [Dynamics 365 Interview Question Bank](https://datris.tech/interview-question-bank.html): 286 questions with model answers, 70-page PDF, ₹249
+- [Dynamics 365 Interview Prep Cheat Sheet](https://datris.tech/interview-cheat-sheet.html): 22 pages plus bonus pages on PCF and ALM, ₹49
+- [All guides](https://datris.tech/guides.html)
+
+## Free tools
+- [Dataverse Health Check](https://datris.tech/tools.html): read-only XrmToolBox tool that scores a Dataverse environment out of 100 (filtering attributes, synchronous external calls, alternate keys, unmanaged customizations)
+- [Integration Playground](https://krish8714.github.io/playground/): browser simulation of Dataverse, Service Bus and Azure Functions retries and dead-letters
+- [Security Playground](https://krish8714.github.io/security-playground/): browser simulation of the Dataverse security model
+
+## Writing
+- [Blog](https://krish8714.github.io/): long-form series on Dataverse plugins, Azure Functions with Dynamics 365, security and interview prep
