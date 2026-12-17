@@ -612,12 +612,12 @@ ARCH_PHASES = "".join([
  phase("4","Architect coaching","Sessions 13–16",["Solution design walkthroughs","Your architect project story","Resume and LinkedIn review","Mock Solution Architect interview"]),
 ])
 
-page("training.html", "DATRIS Labs",
-     "Live, hands-on training in Dynamics 365, Power Platform, data migration, data engineering and AI, built on one realistic lending project. Free guidance call.",
+page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Online)",
+     "Live online Dynamics 365 CRM, Power Platform and Azure training from Hyderabad, India: plugins, Dataverse, Azure Functions, Copilot Studio and data migration, built on one real project. Free guidance call.",
      f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
 <p class="eyebrow">DATRIS Labs &middot; the training arm of DATRIS Tech</p>
-<h1>Specialist programs, taught the way real projects work</h1>
+<h1>Dynamics 365 CRM, Power Platform and Azure training, taught the way real projects work</h1>
 <p class="lead">Separate programs for each discipline, from Dynamics 365 to data engineering and AI, taught by consultants who deliver this work. Each is built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
 </div></section>
@@ -766,7 +766,7 @@ page("training.html", "DATRIS Labs",
 <div class="cta"><div><h2>Not sure which program fits?</h2>
 <p>Book a free 20-minute guidance call. Tell us your background and goal, and we will suggest the right path.</p></div>
 <a class="btn" href="contact.html">Book a free guidance call</a></div>
-</div></section>""")
+</div></section>""", head_extra=open(ROOT / "training_ld.html", encoding="utf-8").read())
 
 # ---------------- About ----------------
 page("about.html", "About us",
