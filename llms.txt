@@ -10,8 +10,8 @@
 
 ## Training and guides
 - [DATRIS Labs Academy](https://datris.tech/training.html): Dynamics 365, Power Platform, data and AI training programs
-- [Dynamics 365 Interview Question Bank](https://datris.tech/interview-question-bank.html): 286 questions with model answers, 70-page PDF, ₹249
-- [Dynamics 365 Interview Prep Cheat Sheet](https://datris.tech/interview-cheat-sheet.html): 22 pages plus bonus pages on PCF and ALM, ₹49
+- [Dynamics 365 Interview Question Bank](https://datris.tech/interview-question-bank.html): 286 questions with model answers, 70-page PDF, ₹249 in India or $12 elsewhere
+- [Dynamics 365 Interview Prep Cheat Sheet](https://datris.tech/interview-cheat-sheet.html): 22 pages plus bonus pages on PCF and ALM, ₹49 in India or $5 elsewhere
 - [All guides](https://datris.tech/guides.html)
 
 ## Free tools

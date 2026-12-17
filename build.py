@@ -614,7 +614,7 @@ ARCH_PHASES = "".join([
 
 page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Online)",
      "Live online Dynamics CRM training (Dynamics 365 CE), Power Platform and Azure training from Hyderabad, India: plugins, Dataverse, Azure Functions, Copilot Studio and data migration, built on one real project. Free guidance call.",
-     f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
+     f"""<div class="announce"><div class="wrap">Next Dynamics 365 CE Developer batch: <b>March 2027</b> &middot; Weekends, IST &middot; International learners welcome (USD fees, your time zone) &middot; <a href="contact.html">Book a free guidance call &rarr;</a></div></div>
 <section class="page-head"><div class="wrap">
 <p class="eyebrow">Dynamics CRM training &middot; DATRIS Labs, the training arm of DATRIS Tech</p>
 <h1>Dynamics 365 CRM, Power Platform and Azure training, taught the way real projects work</h1>
@@ -758,7 +758,7 @@ page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Onli
 <details><summary>What do I need to practise?</summary><p>A laptop and a work or school account for a free Power Apps Developer environment. We help you set it up in the first session. Azure topics use the Azure free tier where possible.</p></details>
 <details><summary>What is the fee, and can I pay in parts?</summary><p>The fee depends on the program and format; ask for a quote. Payment can be split: 50% to confirm your seat, 50% midway.</p></details>
 <details><summary>Do you guarantee a job?</summary><p>No. We prepare you with a real project, a clear project story and mock interviews, which is what interview panels test.</p></details>
-<details><summary>Can international learners join?</summary><p>Yes. Sessions are in IST; ask for USD pricing and a time that suits your country.</p></details>
+<details><summary>Can international learners join?</summary><p>Yes. Learners outside India get fees in US dollars, and we schedule live sessions for your time zone: early mornings IST suit Australia and the US West Coast, evenings IST suit the UK, Europe and the US East Coast. 1:1 programs are available for any time zone.</p></details>
 </div>
 </div></section>
 
@@ -1107,7 +1107,7 @@ def ld(obj): return '<script type="application/ld+json">' + _json.dumps({"@conte
 GUIDES = [
  dict(file="interview-question-bank.html", name="Dynamics 365 Interview Question Bank",
       short="286 Dynamics 365 interview questions with model answers, follow-ups and traps, from fundamentals to architect level.",
-      price=249, url=TOPMATE + "/2464169", pages="70-page PDF", tag="New",
+      price=249, usd=12, url=TOPMATE + "/2464169", pages="70-page PDF", tag="New",
       bullets=["Dataverse, data model and security (85 questions)","Model-driven apps, JavaScript, Client API and PCF","Plugins, and choosing between business rules, JavaScript, plugins and Power Automate","Integration, the Web API and ALM","Data migration and 12 real-world scenarios","45 project-round questions in the chains interviewers follow","Architect design scenarios and a full mock interview"],
       samples=[
        ("What's the difference between Append and Append To?","Append is on the record being attached (the child). Append To is on the record receiving it (the parent). To attach a note to a loan, you need Append on notes and Append To on loans."),
@@ -1117,7 +1117,7 @@ GUIDES = [
        ("If I hide a field on the form, is the data secure?","No. It's still available through views, Excel export, the Web API and flows. Only column security protects it.")]),
  dict(file="interview-cheat-sheet.html", name="Dynamics 365 Interview Prep Cheat Sheet",
       short="22 pages of Dynamics 365 interview notes in the order you learn the platform, plus bonus pages on PCF and ALM, and 12 test-yourself questions.",
-      price=49, url=TOPMATE + "/2460840", pages="22 pages + 2 bonus pages (PDF, version 2)", tag="Version 2",
+      price=49, usd=5, url=TOPMATE + "/2460840", pages="22 pages + 2 bonus pages (PDF, version 2)", tag="Version 2",
       bullets=["Dataverse basics, calculated and rollup fields, security model, processes","Power Automate: triggers, error handling and limits","Business rules and JavaScript in depth","C# for plugins, the SDK, querying and the Web API","Plugins end to end and custom workflow activities","Integration (Azure Functions, SSIS, ADF) and CI/CD with Azure DevOps","Bonus: PCF controls, and environment variables and connection references"],
       samples=[
        ("Which plugin stage lets you change a value without an extra Update call?","Pre-operation (stage 20): set the value on the Target and it's saved with the record."),
@@ -1127,13 +1127,14 @@ GUIDES = [
 
 def guide_card(g):
     return f'''<div class="card"><span class="case-tag">{g["tag"]}</span><h3><a href="{g["file"]}">{g["name"]}</a></h3>
-<p>{g["short"]}</p><p><b>₹{g["price"]}</b> · {g["pages"]}</p>
+<p>{g["short"]}</p><p><b>₹{g["price"]}</b> in India · <b>${g["usd"]}</b> outside India · {g["pages"]}</p>
 <p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate</a> <a class="btn ghost" href="{g["file"]}">What's inside</a></p></div>'''
 
 for g in GUIDES:
     product_ld = ld({"@type":"Product","name":g["name"],"description":g["short"],"image":"https://datris.tech/assets/og.png",
         "brand":{"@type":"Brand","name":"DATRIS Labs"},"author":PERSON,"category":"Interview preparation guide (PDF)",
-        "offers":{"@type":"Offer","price":str(g["price"]),"priceCurrency":"INR","availability":"https://schema.org/InStock","url":g["url"]}})
+        "offers":[{"@type":"Offer","price":str(g["price"]),"priceCurrency":"INR","eligibleRegion":{"@type":"Country","name":"IN"},"availability":"https://schema.org/InStock","url":g["url"]},
+                   {"@type":"Offer","price":str(g["usd"]),"priceCurrency":"USD","availability":"https://schema.org/InStock","url":g["url"]}]})
     faq_ld = ld({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["samples"]]})
     samples = "".join(f'<details class="card"><summary><b>{q}</b></summary><p>{a}</p></details>' for q,a in g["samples"])
     other = [x for x in GUIDES if x is not g][0]
@@ -1141,8 +1142,8 @@ for g in GUIDES:
 <p class="eyebrow">DATRIS Labs guide · {g["pages"]}</p>
 <h1>{g["name"]}</h1>
 <p class="lead">{g["short"]}</p>
-<p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate · ₹{g["price"]}</a> <a class="btn ghost" href="#sample">Read sample questions</a></p>
-<p class="note">Instant PDF download. Written by Karthik Ithakota, Dynamics 365 and Power Platform Solution Architect, from 7 years on Dynamics 365 CE projects, and checked against Microsoft Learn.</p>
+<p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate · ₹{g["price"]} / ${g["usd"]}</a> <a class="btn ghost" href="#sample">Read sample questions</a></p>
+<p class="note">₹{g["price"]} in India, ${g["usd"]} everywhere else; Topmate shows your local currency at checkout. Instant PDF download. Written by Karthik Ithakota, Dynamics 365 and Power Platform Solution Architect, from 7 years on Dynamics 365 CE projects, and checked against Microsoft Learn.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -1159,7 +1160,7 @@ for g in GUIDES:
 
 <section class="block"><div class="wrap cta-box">
 <h2>Get the full {("question bank" if "Bank" in g["name"] else "cheat sheet")}</h2>
-<p class="lead">₹{g["price"]} on Topmate, instant PDF download. Also see the <a href="{other["file"]}">{other["name"]}</a> (₹{other["price"]}).</p>
+<p class="lead">₹{g["price"]} in India or ${g["usd"]} outside India, instant PDF download on Topmate. Also see the <a href="{other["file"]}">{other["name"]}</a> (₹{other["price"]} / ${other["usd"]}).</p>
 <p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate</a> <a class="btn ghost" href="guides.html">All guides</a></p>
 </div></section>""", head_extra=product_ld + "\n" + faq_ld)
 
