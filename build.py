@@ -17,7 +17,7 @@ ORG_LD = """<script type="application/ld+json">
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
-HANDBOOK = """<section class="block"><div class="wrap">
+HANDBOOK = """<section class="block handbook-top"><div class="wrap">
 <aside class="handbook" aria-label="The Integration Handbook">
 <p class="handbook-tag">Early Edition &middot; PDF</p>
 <h2>Dataverse + Azure: <span>The Integration Handbook</span></h2>
@@ -246,7 +246,8 @@ def logo_marquee():
 def svc_icon(k): return f'<div class="tech-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg></div>'
 page("index.html", "Home",
      "DATRIS Tech: Dynamics 365, Power Platform, Azure integration, data migration, data engineering and AI. Consulting, training and AI pilots.",
-     f"""<section class="hero"><div class="wrap">
+     f"""<div class="book-bar"><div class="wrap">New book: <b>The Integration Handbook</b> &middot; Dynamics 365 + Azure, from zero &middot; <a href="https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf" data-goatcounter-click="handbook-sample-datris-bar">Read Chapter 1 free</a> &middot; <a href="https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=bar&amp;utm_campaign=handbook" data-goatcounter-click="handbook-buy-datris-bar">Get the book &rarr;</a></div></div>
+<section class="hero"><div class="wrap">
 <div class="hero-copy" aria-live="polite">
 <p class="eyebrow" id="hc-eye">Microsoft Dynamics 365 &middot; Data &middot; AI</p>
 <h1 id="hc-h1">Turn customer data into intelligent action</h1>
@@ -256,6 +257,7 @@ page("index.html", "Home",
 </div>
 <div class="hero-visual">{arch_diagram()}<p class="hv-cap">How CRM, data engineering and AI connect. Hover a box to learn more, click it to see the matching program.</p></div>
 </div></section>
+<!--HANDBOOK-->
 
 <section class="trust"><div class="wrap stats">
 <div><b>3</b><span>practices: CRM, data engineering, AI</span></div>
@@ -384,7 +386,7 @@ page("index.html", "Home",
 </div>
 </div></section>
 
-<!--HANDBOOK--><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <p class="eyebrow">Insights</p>
 <h2>Learn from our free series</h2>
 <p class="section-intro">Long-form guides written from real Dynamics 365 projects.</p>
@@ -634,6 +636,7 @@ page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Onli
 <p class="lead">Separate programs for each discipline, from Dynamics 365 to data engineering and AI, taught by consultants who deliver this work. Each is built around one realistic lending project. You build every piece yourself, break it on purpose, fix it, and learn to explain it in an interview.</p>
 <p class="btn-row"><a class="btn" href="contact.html">Book a free guidance call</a> <a class="btn ghost" href="#programs">Compare programs</a></p>
 </div></section>
+<!--HANDBOOK-->
 
 <section class="block"><div class="wrap">
 <div class="highlights">
@@ -762,7 +765,7 @@ page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Onli
 </div>
 </div></section>
 
-<!--HANDBOOK--><section class="block"><div class="wrap">
+<section class="block"><div class="wrap">
 <p class="eyebrow">FAQs</p>
 <h2>Questions people ask</h2>
 <div class="faq">

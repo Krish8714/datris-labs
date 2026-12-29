@@ -481,3 +481,7 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .handbook .handbook-offer { font-size: 15px; margin: 0; }
 .handbook .handbook-offer b { color: #fff; }
 @media (max-width: 700px) { .handbook { padding: 24px 22px; } }
+.handbook-top { padding: 32px 0; }
+.book-bar { background: #1c1545; color: #e6e3f7; text-align: center; font-size: 15px; padding: 10px 0; }
+.book-bar b { color: #fff; }
+.book-bar a { color: #cdbbff; font-weight: 700; }
