@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataverse + Azure: The Integration Handbook (Dynamics 365 Integration Book) | DATRIS Tech</title>
+<meta name="description" content="A practical book on connecting Dynamics 365 and Dataverse to Azure: Azure Functions, Service Bus, retries, security, testing and CI/CD, explained from zero in 17 chapters.">
+<meta property="og:title" content="Dataverse + Azure: The Integration Handbook (Dynamics 365 Integration Book) | DATRIS Tech">
+<meta property="og:description" content="A practical book on connecting Dynamics 365 and Dataverse to Azure: Azure Functions, Service Bus, retries, security, testing and CI/CD, explained from zero in 17 chapters.">
+<meta property="og:image" content="https://datris.tech/assets/integration-handbook-cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://datris.tech/integration-handbook.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://datris.tech/integration-handbook.html">
+<link rel="alternate" hreflang="x-default" href="https://datris.tech/integration-handbook.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Book", "Product"], "name": "Dataverse + Azure: The Integration Handbook", "description": "A practical book on connecting Dynamics 365 and Dataverse to Azure: Azure Functions, Service Bus, retries, security, testing and CI/CD, explained from zero in 17 chapters.", "image": "https://datris.tech/assets/integration-handbook-cover.jpg", "url": "https://datris.tech/integration-handbook.html", "author": {"@type": "Person", "name": "Karthik Ithakota", "url": "https://datris.tech/about.html", "jobTitle": "Dynamics 365 & Power Platform Solution Architect", "worksFor": {"@type": "Organization", "name": "DATRIS Tech", "url": "https://datris.tech/"}, "hasCredential": ["Microsoft Certified: Power Platform Solution Architect Expert", "Microsoft Certified: Agentic AI Business Solutions Architect Expert", "Microsoft Certified: Power Platform Developer Associate"], "knowsAbout": ["Microsoft Dynamics 365", "Dataverse", "Power Platform", "Dataverse plugins", "Azure Functions", "Azure Service Bus", "Data migration", "Copilot Studio"], "sameAs": ["https://www.linkedin.com/in/karthik-ithakota-5a1188149/", "https://krish8714.github.io/", "https://github.com/Krish8714", "https://topmate.io/karthik.ithakota", "https://www.xrmtoolbox.com/plugins/Krish8714.DataverseHealthCheck/"]}, "bookEdition": "Early Edition", "bookFormat": "https://schema.org/EBook", "numberOfPages": 167, "inLanguage": "en", "datePublished": "2026-12-28", "about": ["Microsoft Dataverse", "Dynamics 365", "Azure Functions", "Azure Service Bus"], "offers": {"@type": "Offer", "price": "999", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is this book for?", "acceptedAnswer": {"@type": "Answer", "text": "Dynamics 365 and Power Platform developers who want to learn Azure integration, and .NET or Azure developers who are new to Dataverse. It starts with a zero-knowledge primer and goes up to architecture decisions."}}, {"@type": "Question", "name": "Do I need to know Azure already?", "acceptedAnswer": {"@type": "Answer", "text": "No. The primer explains the basics first, and Chapter 1 builds one integration step by step. Some C# helps, because the samples are written in C#."}}, {"@type": "Question", "name": "Has the code been tested?", "acceptedAnswer": {"@type": "Answer", "text": "All C# samples are compile-checked on .NET 10. They have not been run against a live Dataverse or Azure environment, so try them in a development environment first."}}, {"@type": "Question", "name": "What format is it?", "acceptedAnswer": {"@type": "Answer", "text": "A 167-page PDF with text and code. It has no screenshots."}}, {"@type": "Question", "name": "What does Early Edition mean?", "acceptedAnswer": {"@type": "Answer", "text": "You get the full book now. Every update is free, including the final edition."}}, {"@type": "Question", "name": "Can I read some of it first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chapter 1 is free to read in full, with no sign-up."}}]}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=7a4cda9c">
+<script>window.goatcounter = { path: function(p) { return 'datris.tech' + p; } };</script>
+<script data-goatcounter="https://krish8714.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name"><b>DATRIS</b><span>TECH</span></span><small class="brand-tag">Innovation meets people</small></span></a>
+<nav class="nav">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="use-cases.html">Use cases</a>
+<a href="training.html">Academy</a>
+<a href="tools.html">Free tools</a>
+<a href="guides.html">Guides</a>
+<a href="about.html">About</a>
+<a class="nav-cta" href="contact.html">Get in touch</a>
+</nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap book-hero">
+<img src="assets/integration-handbook-cover.jpg" alt="Cover of Dataverse + Azure: The Integration Handbook by Karthik Ithakota" width="800" height="1200">
+<div><p class="eyebrow">Book · Early Edition · 167-page PDF</p>
+<h1>Dataverse + Azure: The Integration Handbook</h1>
+<p class="lead">Learn to connect Dynamics 365 to Azure the way real projects need it: from your first webhook to queues, retries, security, testing and CI/CD. Explained from zero, with one lending project all the way through.</p>
+<p class="price">₹999 <small>· first 20 buyers get 50% off with code <b>EARLY20</b></small></p>
+<p class="btn-row"><a class="btn" href="https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=bookpage&amp;utm_campaign=handbook" data-goatcounter-click="handbook-buy-bookpage">Get the handbook</a> <a class="btn ghost" href="https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf" data-goatcounter-click="handbook-sample-bookpage">Read Chapter 1 free</a></p>
+<p class="note">Instant PDF download on Topmate. Every update is free. By Karthik Ithakota.</p></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">What you will learn</p>
+<h2>Move data between Dynamics 365 and Azure, safely</h2>
+<ul class="ticks big"><li>Send Dataverse events to Azure Functions with webhooks and Service Bus</li><li>Handle slow APIs, timeouts, retries and failed messages</li><li>Stop duplicate records with alternate keys and upsert</li><li>Log in without passwords, using managed identity</li><li>Test locally, then deploy with CI/CD</li><li>Decide when to use a plugin, a flow, Logic Apps or a Function</li></ul>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">Contents</p>
+<h2>17 chapters, a primer and a capstone project</h2>
+<div class="grid two"><div class="card"><h3>Start from zero</h3><ul class="book-toc"><li>The zero-knowledge primer</li><li>Why Azure Functions, and when</li><li>1. Your first CRM to Azure Function integration</li><li>2. How it really works: under the hood</li></ul></div><div class="card"><h3>Build it for production</h3><ul class="book-toc"><li>3. Durable Functions, explained for CRM people</li><li>4. Security, queues and observability</li><li>5. Infrastructure as code, CI/CD and the architect's playbook</li><li>6. Real-world scenarios: thinking like an architect</li><li>7. Alternate keys and upsert</li><li>8. Timeouts, retries and circuit breakers</li><li>9. Testing and local development</li></ul></div><div class="card"><h3>Design like an architect</h3><ul class="book-toc"><li>10. Choosing the right tool, and when not to use Functions</li><li>11. Inbound security and private networking</li><li>12. Reading data and delta sync</li><li>13. Custom connectors for Power Automate and Power Apps</li></ul></div><div class="card"><h3>Complete the platform</h3><ul class="book-toc"><li>14. Solutions and ALM for Dataverse</li><li>15. The Dataverse security model</li><li>16. The loan journey: model-driven app and business process flow</li><li>17. Power Pages and Copilot Studio</li><li>Capstone: build the loan system end to end</li><li>Appendix: throttling and batching</li></ul></div></div>
+<p class="section-intro" style="margin-top:20px">Also included: a fast-track guide, and a map to exams AB-400 and AB-100.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">About the author</p>
+<h2>Karthik Ithakota</h2>
+<p class="section-intro">Microsoft Certified Power Platform Solution Architect Expert, Agentic AI Business Solutions Architect Expert and Power Platform Developer Associate. He writes the free <a href="https://krish8714.github.io/series/azure-functions-dynamics-365/">Azure Functions with Dynamics 365</a> series.</p>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">FAQs</p>
+<h2>Before you buy</h2>
+<div class="faq"><details><summary>Who is this book for?</summary><p>Dynamics 365 and Power Platform developers who want to learn Azure integration, and .NET or Azure developers who are new to Dataverse. It starts with a zero-knowledge primer and goes up to architecture decisions.</p></details><details><summary>Do I need to know Azure already?</summary><p>No. The primer explains the basics first, and Chapter 1 builds one integration step by step. Some C# helps, because the samples are written in C#.</p></details><details><summary>Has the code been tested?</summary><p>All C# samples are compile-checked on .NET 10. They have not been run against a live Dataverse or Azure environment, so try them in a development environment first.</p></details><details><summary>What format is it?</summary><p>A 167-page PDF with text and code. It has no screenshots.</p></details><details><summary>What does Early Edition mean?</summary><p>You get the full book now. Every update is free, including the final edition.</p></details><details><summary>Can I read some of it first?</summary><p>Yes. Chapter 1 is free to read in full, with no sign-up.</p></details></div>
+</div></section>
+
+<section class="block"><div class="wrap cta-box">
+<h2>Start with the free chapter</h2>
+<p class="lead">Build your first Dynamics 365 to Azure Function integration, then decide.</p>
+<p class="btn-row"><a class="btn" href="https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf" data-goatcounter-click="handbook-sample-bookpage-end">Read Chapter 1 free</a> <a class="btn ghost" href="https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=bookpage&amp;utm_campaign=handbook" data-goatcounter-click="handbook-buy-bookpage-end">Get the handbook</a></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name"><b>DATRIS</b><span>TECH</span></span><small class="brand-tag">Innovation meets people</small></span></a>
+<p>CRM, Data and AI, built for real projects. A Microsoft-focused consulting firm for CRM, data engineering and AI, with DATRIS Labs as its training arm. Serving clients worldwide.</p></div>
+<div><h4>Services</h4><a href="services.html">Solution design and reviews</a><a href="services.html">Plugins and integrations</a><a href="services.html">Data migration</a><a href="services.html#from-scratch">Data engineering</a><a href="services.html#from-scratch">AI development</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="about.html#mission">Mission and values</a><a href="use-cases.html">Use cases</a><a href="training.html">DATRIS Labs</a><a href="https://krish8714.github.io/">Insights and series</a><a href="contact.html">Contact</a></div>
+<div><h4>Contact</h4><a href="mailto:datrislabs@gmail.com">datrislabs@gmail.com</a><a href="https://www.linkedin.com/in/karthik-ithakota-5a1188149/">LinkedIn</a><span>Remote &middot; Serving clients worldwide</span><span>Based in India (UTC+5:30)</span></div>
+</div><div class="wrap footer-base">&copy; 2026 DATRIS Tech. All rights reserved. &middot; <a href="privacy.html">Privacy policy</a></div></footer>
+<script src="assets/site.js?v=7a4cda9c" defer></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ TOPMATE = "https://topmate.io/karthik.ithakota"
 HANDBOOK = """<section class="block handbook-top"><div class="wrap">
 <aside class="handbook" aria-label="The Integration Handbook">
 <p class="handbook-tag">Early Edition &middot; PDF</p>
-<h2>Dataverse + Azure: <span>The Integration Handbook</span></h2>
+<h2><a href="integration-handbook.html">Dataverse + Azure: <span>The Integration Handbook</span></a></h2>
 <p>Learn to connect Dynamics 365 to Azure from zero: queues, retries, security, testing and CI/CD, in 17 chapters with real CRM scenarios and a capstone project.</p>
 <p class="btn-row"><a class="btn" href="https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf" data-goatcounter-click="handbook-sample-datris-__P__">Read Chapter 1 free</a> <a class="btn ghost" href="https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=__P__&amp;utm_campaign=handbook" data-goatcounter-click="handbook-buy-datris-__P__">Get the handbook</a></p>
 <p class="handbook-offer">First 20 buyers get 50% off with code <b>EARLY20</b>. Every future update is free.</p>
@@ -95,7 +95,7 @@ def page(file, title, description, body, head_extra=""):
 <meta name="description" content="{description}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://datris.tech/assets/og.png">
+<meta property="og:image" content="https://datris.tech/assets/{"integration-handbook-cover.jpg" if file == "integration-handbook.html" else "og.png"}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="en_GB">
@@ -1180,6 +1180,70 @@ for g in GUIDES:
 <p class="btn-row"><a class="btn" href="{g["url"]}">Buy on Topmate</a> <a class="btn ghost" href="guides.html">All guides</a></p>
 </div></section>""", head_extra=product_ld + "\n" + faq_ld)
 
+# ---- The Integration Handbook: book page ----
+BOOK_URL = "https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=bookpage&amp;utm_campaign=handbook"
+BOOK_SAMPLE = "https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf"
+BOOK_SHORT = "A practical book on connecting Dynamics 365 and Dataverse to Azure: Azure Functions, Service Bus, retries, security, testing and CI/CD, explained from zero in 17 chapters."
+BOOK_PARTS = [
+ ("Start from zero", ["The zero-knowledge primer", "Why Azure Functions, and when", "1. Your first CRM to Azure Function integration", "2. How it really works: under the hood"]),
+ ("Build it for production", ["3. Durable Functions, explained for CRM people", "4. Security, queues and observability", "5. Infrastructure as code, CI/CD and the architect's playbook", "6. Real-world scenarios: thinking like an architect", "7. Alternate keys and upsert", "8. Timeouts, retries and circuit breakers", "9. Testing and local development"]),
+ ("Design like an architect", ["10. Choosing the right tool, and when not to use Functions", "11. Inbound security and private networking", "12. Reading data and delta sync", "13. Custom connectors for Power Automate and Power Apps"]),
+ ("Complete the platform", ["14. Solutions and ALM for Dataverse", "15. The Dataverse security model", "16. The loan journey: model-driven app and business process flow", "17. Power Pages and Copilot Studio", "Capstone: build the loan system end to end", "Appendix: throttling and batching"]),
+]
+BOOK_FAQ = [
+ ("Who is this book for?", "Dynamics 365 and Power Platform developers who want to learn Azure integration, and .NET or Azure developers who are new to Dataverse. It starts with a zero-knowledge primer and goes up to architecture decisions."),
+ ("Do I need to know Azure already?", "No. The primer explains the basics first, and Chapter 1 builds one integration step by step. Some C# helps, because the samples are written in C#."),
+ ("Has the code been tested?", "All C# samples are compile-checked on .NET 10. They have not been run against a live Dataverse or Azure environment, so try them in a development environment first."),
+ ("What format is it?", "A 167-page PDF with text and code. It has no screenshots."),
+ ("What does Early Edition mean?", "You get the full book now. Every update is free, including the final edition."),
+ ("Can I read some of it first?", "Yes. Chapter 1 is free to read in full, with no sign-up."),
+]
+page("integration-handbook.html", "Dataverse + Azure: The Integration Handbook (Dynamics 365 Integration Book)", BOOK_SHORT, f"""<section class="page-head"><div class="wrap book-hero">
+<img src="assets/integration-handbook-cover.jpg" alt="Cover of Dataverse + Azure: The Integration Handbook by Karthik Ithakota" width="800" height="1200">
+<div><p class="eyebrow">Book · Early Edition · 167-page PDF</p>
+<h1>Dataverse + Azure: The Integration Handbook</h1>
+<p class="lead">Learn to connect Dynamics 365 to Azure the way real projects need it: from your first webhook to queues, retries, security, testing and CI/CD. Explained from zero, with one lending project all the way through.</p>
+<p class="price">₹999 <small>· first 20 buyers get 50% off with code <b>EARLY20</b></small></p>
+<p class="btn-row"><a class="btn" href="{BOOK_URL}" data-goatcounter-click="handbook-buy-bookpage">Get the handbook</a> <a class="btn ghost" href="{BOOK_SAMPLE}" data-goatcounter-click="handbook-sample-bookpage">Read Chapter 1 free</a></p>
+<p class="note">Instant PDF download on Topmate. Every update is free. By Karthik Ithakota.</p></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">What you will learn</p>
+<h2>Move data between Dynamics 365 and Azure, safely</h2>
+<ul class="ticks big"><li>Send Dataverse events to Azure Functions with webhooks and Service Bus</li><li>Handle slow APIs, timeouts, retries and failed messages</li><li>Stop duplicate records with alternate keys and upsert</li><li>Log in without passwords, using managed identity</li><li>Test locally, then deploy with CI/CD</li><li>Decide when to use a plugin, a flow, Logic Apps or a Function</li></ul>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">Contents</p>
+<h2>17 chapters, a primer and a capstone project</h2>
+<div class="grid two">{"".join(f'<div class="card"><h3>{h}</h3><ul class="book-toc">' + "".join(f"<li>{c}</li>" for c in cs) + "</ul></div>" for h, cs in BOOK_PARTS)}</div>
+<p class="section-intro" style="margin-top:20px">Also included: a fast-track guide, and a map to exams AB-400 and AB-100.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">About the author</p>
+<h2>Karthik Ithakota</h2>
+<p class="section-intro">Microsoft Certified Power Platform Solution Architect Expert, Agentic AI Business Solutions Architect Expert and Power Platform Developer Associate. He writes the free <a href="https://krish8714.github.io/series/azure-functions-dynamics-365/">Azure Functions with Dynamics 365</a> series.</p>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+<p class="eyebrow">FAQs</p>
+<h2>Before you buy</h2>
+<div class="faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in BOOK_FAQ)}</div>
+</div></section>
+
+<section class="block"><div class="wrap cta-box">
+<h2>Start with the free chapter</h2>
+<p class="lead">Build your first Dynamics 365 to Azure Function integration, then decide.</p>
+<p class="btn-row"><a class="btn" href="{BOOK_SAMPLE}" data-goatcounter-click="handbook-sample-bookpage-end">Read Chapter 1 free</a> <a class="btn ghost" href="{BOOK_URL}" data-goatcounter-click="handbook-buy-bookpage-end">Get the handbook</a></p>
+</div></section>""", head_extra=ld({"@type": ["Book", "Product"], "name": "Dataverse + Azure: The Integration Handbook", "description": BOOK_SHORT,
+  "image": "https://datris.tech/assets/integration-handbook-cover.jpg", "url": "https://datris.tech/integration-handbook.html",
+  "author": PERSON, "bookEdition": "Early Edition", "bookFormat": "https://schema.org/EBook", "numberOfPages": 167, "inLanguage": "en", "datePublished": "2026-12-28",
+  "about": ["Microsoft Dataverse", "Dynamics 365", "Azure Functions", "Azure Service Bus"],
+  "offers": {"@type": "Offer", "price": "999", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}})
+  + "\n" + ld({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in BOOK_FAQ]}))
+
 page("guides.html", "Guides",
      "Dynamics 365 interview guides by Karthik Ithakota: a 286-question interview question bank with model answers, and a 22-page interview prep cheat sheet.",
      f"""<section class="page-head"><div class="wrap">
@@ -1187,7 +1251,9 @@ page("guides.html", "Guides",
 <h1>Dynamics 365 interview guides</h1>
 <p class="lead">Practical PDFs from real Dynamics 365 projects, checked against Microsoft Learn. Instant download on Topmate.</p>
 </div></section>
-<section class="block"><div class="wrap"><div class="grid two">{"".join(guide_card(g) for g in GUIDES)}</div>
+<section class="block"><div class="wrap"><div class="grid two"><div class="card"><span class="case-tag">Early Edition</span><h3><a href="integration-handbook.html">Dataverse + Azure: The Integration Handbook</a></h3>
+<p>{BOOK_SHORT}</p><p><b>₹999</b> · 167-page PDF</p>
+<p class="btn-row"><a class="btn" href="{BOOK_URL}">Buy on Topmate</a> <a class="btn ghost" href="integration-handbook.html">What's inside</a></p></div>{"".join(guide_card(g) for g in GUIDES)}</div>
 <p class="section-intro" style="margin-top:24px">Prefer to practise out loud? Book a <a href="{TOPMATE}">mock interview</a>, or a <a href="{TOPMATE}/2462469">free 20-minute career-switch call</a>.</p></div></section>""",
      head_extra=ld({"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":"https://datris.tech/"+g["file"],"name":g["name"]} for i,g in enumerate(GUIDES)]}))
 
