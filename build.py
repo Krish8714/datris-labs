@@ -95,7 +95,7 @@ def page(file, title, description, body, head_extra=""):
 <meta name="description" content="{description}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://datris.tech/assets/{"integration-handbook-cover.jpg" if file == "integration-handbook.html" else "og.png"}">
+<meta property="og:image" content="https://datris.tech/assets/{"integration-handbook-cover.jpg?v=2" if file == "integration-handbook.html" else "og.png"}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="en_GB">
@@ -1199,7 +1199,7 @@ BOOK_FAQ = [
  ("Can I read some of it first?", "Yes. Chapter 1 is free to read in full, with no sign-up."),
 ]
 page("integration-handbook.html", "Dataverse + Azure: The Integration Handbook (Dynamics 365 Integration Book)", BOOK_SHORT, f"""<section class="page-head"><div class="wrap book-hero">
-<img src="assets/integration-handbook-cover.jpg" alt="Cover of Dataverse + Azure: The Integration Handbook by Karthik Ithakota" width="800" height="1200">
+<img src="assets/integration-handbook-cover.jpg?v=2" alt="Cover of Dataverse + Azure: The Integration Handbook by Karthik Ithakota" width="800" height="1200">
 <div><p class="eyebrow">Book · Early Edition · 167-page PDF</p>
 <h1>Dataverse + Azure: The Integration Handbook</h1>
 <p class="lead">Learn to connect Dynamics 365 to Azure the way real projects need it: from your first webhook to queues, retries, security, testing and CI/CD. Explained from zero, with one lending project all the way through.</p>
@@ -1239,7 +1239,7 @@ page("integration-handbook.html", "Dataverse + Azure: The Integration Handbook (
 <p class="lead">Build your first Dynamics 365 to Azure Function integration, then decide.</p>
 <p class="btn-row"><a class="btn" href="{BOOK_SAMPLE}" data-goatcounter-click="handbook-sample-bookpage-end">Read Chapter 1 free</a> <a class="btn ghost" href="{BOOK_URL}" data-goatcounter-click="handbook-buy-bookpage-end">Get the handbook</a></p>
 </div></section>""", head_extra=ld({"@type": ["Book", "Product"], "name": "Dataverse + Azure: The Integration Handbook", "description": BOOK_SHORT,
-  "image": "https://datris.tech/assets/integration-handbook-cover.jpg", "url": "https://datris.tech/integration-handbook.html",
+  "image": "https://datris.tech/assets/integration-handbook-cover.jpg?v=2", "url": "https://datris.tech/integration-handbook.html",
   "author": PERSON, "bookEdition": "Early Edition", "bookFormat": "https://schema.org/EBook", "numberOfPages": 167, "inLanguage": "en", "datePublished": "2026-12-28",
   "about": ["Microsoft Dataverse", "Dynamics 365", "Azure Functions", "Azure Service Bus"],
   "offers": [{"@type": "Offer", "price": "999", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "IN"}, "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}, {"@type": "Offer", "price": "20", "priceCurrency": "USD", "eligibleRegion": {"@type": "Country", "name": "US"}, "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}]})
