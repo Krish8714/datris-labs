@@ -1203,7 +1203,8 @@ page("integration-handbook.html", "Dataverse + Azure: The Integration Handbook (
 <div><p class="eyebrow">Book · Early Edition · 167-page PDF</p>
 <h1>Dataverse + Azure: The Integration Handbook</h1>
 <p class="lead">Learn to connect Dynamics 365 to Azure the way real projects need it: from your first webhook to queues, retries, security, testing and CI/CD. Explained from zero, with one lending project all the way through.</p>
-<p class="price">₹999 <small>· first 20 buyers get 50% off with code <b>EARLY20</b></small></p>
+<p class="price">₹999 <small>in India</small> · $20 <small>in the US</small></p>
+<p class="note"><b>First 20 buyers get 50% off with code EARLY20.</b> Topmate shows your local price at checkout.</p>
 <p class="btn-row"><a class="btn" href="{BOOK_URL}" data-goatcounter-click="handbook-buy-bookpage">Get the handbook</a> <a class="btn ghost" href="{BOOK_SAMPLE}" data-goatcounter-click="handbook-sample-bookpage">Read Chapter 1 free</a></p>
 <p class="note">Instant PDF download on Topmate. Every update is free. By Karthik Ithakota.</p></div>
 </div></section>
@@ -1241,7 +1242,7 @@ page("integration-handbook.html", "Dataverse + Azure: The Integration Handbook (
   "image": "https://datris.tech/assets/integration-handbook-cover.jpg", "url": "https://datris.tech/integration-handbook.html",
   "author": PERSON, "bookEdition": "Early Edition", "bookFormat": "https://schema.org/EBook", "numberOfPages": 167, "inLanguage": "en", "datePublished": "2026-12-28",
   "about": ["Microsoft Dataverse", "Dynamics 365", "Azure Functions", "Azure Service Bus"],
-  "offers": {"@type": "Offer", "price": "999", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}})
+  "offers": [{"@type": "Offer", "price": "999", "priceCurrency": "INR", "eligibleRegion": {"@type": "Country", "name": "IN"}, "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}, {"@type": "Offer", "price": "20", "priceCurrency": "USD", "eligibleRegion": {"@type": "Country", "name": "US"}, "availability": "https://schema.org/InStock", "url": "https://topmate.io/karthik.ithakota/2490645"}]})
   + "\n" + ld({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in BOOK_FAQ]}))
 
 page("guides.html", "Guides",
@@ -1252,7 +1253,7 @@ page("guides.html", "Guides",
 <p class="lead">Practical PDFs from real Dynamics 365 projects, checked against Microsoft Learn. Instant download on Topmate.</p>
 </div></section>
 <section class="block"><div class="wrap"><div class="grid two"><div class="card"><span class="case-tag">Early Edition</span><h3><a href="integration-handbook.html">Dataverse + Azure: The Integration Handbook</a></h3>
-<p>{BOOK_SHORT}</p><p><b>₹999</b> · 167-page PDF</p>
+<p>{BOOK_SHORT}</p><p><b>₹999</b> in India · <b>$20</b> in the US · 167-page PDF</p>
 <p class="btn-row"><a class="btn" href="{BOOK_URL}">Buy on Topmate</a> <a class="btn ghost" href="integration-handbook.html">What's inside</a></p></div>{"".join(guide_card(g) for g in GUIDES)}</div>
 <p class="section-intro" style="margin-top:24px">Prefer to practise out loud? Book a <a href="{TOPMATE}">mock interview</a>, or a <a href="{TOPMATE}/2462469">free 20-minute career-switch call</a>.</p></div></section>""",
      head_extra=ld({"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":"https://datris.tech/"+g["file"],"name":g["name"]} for i,g in enumerate(GUIDES)]}))
