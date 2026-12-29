@@ -17,6 +17,18 @@ ORG_LD = """<script type="application/ld+json">
 BLOG = "https://krish8714.github.io/"
 TOPMATE = "https://topmate.io/karthik.ithakota"
 
+HANDBOOK = """<section class="block"><div class="wrap">
+<aside class="handbook" aria-label="The Integration Handbook">
+<p class="handbook-tag">Early Edition &middot; PDF</p>
+<h2>Dataverse + Azure: <span>The Integration Handbook</span></h2>
+<p>Learn to connect Dynamics 365 to Azure from zero: queues, retries, security, testing and CI/CD, in 17 chapters with real CRM scenarios and a capstone project.</p>
+<p class="btn-row"><a class="btn" href="https://krish8714.github.io/files/integration-handbook-sample-chapter-1.pdf" data-goatcounter-click="handbook-sample-datris-__P__">Read Chapter 1 free</a> <a class="btn ghost" href="https://topmate.io/karthik.ithakota/2490645?utm_source=datris&amp;utm_medium=__P__&amp;utm_campaign=handbook" data-goatcounter-click="handbook-buy-datris-__P__">Get the handbook</a></p>
+<p class="handbook-offer">First 20 buyers get 50% off with code <b>EARLY20</b>. Every future update is free.</p>
+</aside>
+</div></section>
+
+"""
+
 
 import json as _json0
 ABOUT_LD = '<script type="application/ld+json">' + _json0.dumps({"@context":"https://schema.org","@type":"Person","name":"Karthik Ithakota","url":"https://datris.tech/about.html",
@@ -119,6 +131,7 @@ def page(file, title, description, body, head_extra=""):
 </body>
 </html>
 """
+    html = html.replace("<!--HANDBOOK-->", HANDBOOK.replace("__P__", {"index.html": "home", "training.html": "academy"}.get(file, "page")))
     (ROOT / file).write_text(html, encoding="utf-8")
 
 
@@ -371,7 +384,7 @@ page("index.html", "Home",
 </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<!--HANDBOOK--><section class="block"><div class="wrap">
 <p class="eyebrow">Insights</p>
 <h2>Learn from our free series</h2>
 <p class="section-intro">Long-form guides written from real Dynamics 365 projects.</p>
@@ -749,7 +762,7 @@ page("training.html", "Dynamics 365 CRM, Power Platform and Azure Training (Onli
 </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<!--HANDBOOK--><section class="block"><div class="wrap">
 <p class="eyebrow">FAQs</p>
 <h2>Questions people ask</h2>
 <div class="faq">

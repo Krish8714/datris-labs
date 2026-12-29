@@ -468,3 +468,16 @@ ul.ticks.big li { font-size: 17px; margin-bottom: 10px; }
 .arch .edge-t.ext { fill: var(--navy); font-weight: 700; }
 .arch .band.rail { fill: #eef3f9; }
 .arch .rail-t { font: 600 13px Inter, system-ui, sans-serif; fill: var(--navy-deep); }
+
+/* handbook promo */
+.handbook { background: linear-gradient(135deg, #0f1433, #2a1a55); color: #fff; border-radius: var(--radius); padding: 32px 36px; }
+.handbook h2 { color: #fff; margin: 0 0 10px; }
+.handbook h2 span { color: #b79bff; }
+.handbook p { color: #d9d8ec; margin: 0 0 18px; }
+.handbook .handbook-tag { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #cdbbff; margin: 0 0 8px; }
+.handbook .btn { background: #b79bff; border-color: #b79bff; color: #14102b; }
+.handbook .btn.ghost { background: transparent; color: #fff; }
+.handbook .btn:hover { background: #cdbbff; border-color: #cdbbff; color: #14102b; }
+.handbook .handbook-offer { font-size: 15px; margin: 0; }
+.handbook .handbook-offer b { color: #fff; }
+@media (max-width: 700px) { .handbook { padding: 24px 22px; } }
